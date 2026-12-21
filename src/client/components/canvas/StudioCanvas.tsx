@@ -321,7 +321,12 @@ export function StudioCanvas() {
       const abs = getAbsolutePosition(draggedNode, nodeById);
       const dims = getNodeDimensions(draggedNode);
       const center = { x: abs.x + dims.width / 2, y: abs.y + dims.height / 2 };
-      const enclosing = findDeepestEnclosingGroup(center, nodes, draggedNode.id);
+      const enclosing = findDeepestEnclosingGroup(
+        center,
+        nodes,
+        draggedNode.id,
+        draggedNode.data.nodeType === 'group' ? dims : undefined
+      );
       setHoveredGroupId(enclosing?.group.id || null);
     },
     [nodes, setHoveredGroupId]
@@ -359,6 +364,8 @@ export function StudioCanvas() {
         edgeTypes={edgeTypes}
         connectionMode={ConnectionMode.Loose}
         connectionRadius={36}
+        elevateNodesOnSelect={false}
+        elevateEdgesOnSelect={true}
         connectionLineType={ConnectionLineType.SmoothStep}
         connectionLineStyle={{
           stroke: '#0078D4',

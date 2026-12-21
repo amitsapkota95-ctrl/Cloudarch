@@ -123,8 +123,15 @@ export function LeftSidebar() {
     e.dataTransfer.effectAllowed = 'copy';
   };
 
-  const onDragStartPrimitive = (e: DragEvent, kind: 'group' | 'note') => {
-    e.dataTransfer.setData('application/x-studio-primitive', JSON.stringify({ kind, groupKind: 'vnet' }));
+  const onDragStartPrimitive = (
+    e: DragEvent,
+    kind: 'group' | 'note',
+    groupKind?: 'resource-group' | 'vnet' | 'subnet'
+  ) => {
+    e.dataTransfer.setData(
+      'application/x-studio-primitive',
+      JSON.stringify({ kind, groupKind: groupKind || 'vnet' })
+    );
     e.dataTransfer.effectAllowed = 'copy';
   };
 
@@ -230,15 +237,37 @@ export function LeftSidebar() {
             {!normalizedQuery && (
               <div className="mb-3 grid grid-cols-2 gap-1.5">
                 <button
+                  id="add-rg-btn"
+                  type="button"
+                  draggable
+                  onDragStart={(e) => onDragStartPrimitive(e, 'group', 'resource-group')}
+                  onClick={() => void addGroupNode(quickPlaceOffset(), 'resource-group')}
+                  className="flex items-center justify-center gap-1.5 rounded-md border border-dashed border-[#CBD5E1] bg-[#FAFAFA] px-2 py-1.5 text-[11.5px] font-medium text-[#334155] hover:border-[#0078D4] hover:text-[#0078D4] transition-colors cursor-grab"
+                >
+                  <Box className="h-3.5 w-3.5" />
+                  Resource Group
+                </button>
+                <button
                   id="add-group-btn"
                   type="button"
                   draggable
-                  onDragStart={(e) => onDragStartPrimitive(e, 'group')}
+                  onDragStart={(e) => onDragStartPrimitive(e, 'group', 'vnet')}
                   onClick={() => void addGroupNode(quickPlaceOffset(), 'vnet')}
                   className="flex items-center justify-center gap-1.5 rounded-md border border-dashed border-[#CBD5E1] bg-[#FAFAFA] px-2 py-1.5 text-[11.5px] font-medium text-[#334155] hover:border-[#0078D4] hover:text-[#0078D4] transition-colors cursor-grab"
                 >
                   <Box className="h-3.5 w-3.5" />
-                  VNet / Group
+                  Virtual Network
+                </button>
+                <button
+                  id="add-subnet-btn"
+                  type="button"
+                  draggable
+                  onDragStart={(e) => onDragStartPrimitive(e, 'group', 'subnet')}
+                  onClick={() => void addGroupNode(quickPlaceOffset(), 'subnet')}
+                  className="flex items-center justify-center gap-1.5 rounded-md border border-dashed border-[#CBD5E1] bg-[#FAFAFA] px-2 py-1.5 text-[11.5px] font-medium text-[#334155] hover:border-[#0078D4] hover:text-[#0078D4] transition-colors cursor-grab"
+                >
+                  <Box className="h-3.5 w-3.5" />
+                  Subnet
                 </button>
                 <button
                   id="add-note-btn"

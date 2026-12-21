@@ -74,7 +74,7 @@ export function isDescendantOf(
  * Ensures parents always precede children (supporting 2, 3, 4+ nested Azure group levels)
  * and assigns deterministic zIndex layering:
  * - groups: depth (0, 1, 2, ...)
- * - edges: 10 (via CSS)
+ * - edges: 10 (via CSS, elevated to 25 when selected)
  * - services & notes: 20 + depth
  */
 export function sortNodesTopologically(nodes: StudioNode[]): StudioNode[] {
@@ -99,26 +99,44 @@ export function sortNodesTopologically(nodes: StudioNode[]): StudioNode[] {
 }
 
 /**
- * Finds the deepest nested Group container enclosing a given world-space point,
- * converting the target point into parent-relative coordinates.
+ * Finds the deepest nested Group container enclosing a given world-space point.
+ * - Excludes the dragged node and all its descendants (prevents cycles).
+ * - If draggedGroupDims is provided (dragging a group), rejects target groups smaller than the dragged group.
+ * - Tie-breaks overlapping equal-depth groups by smallest area.
  */
 export function findDeepestEnclosingGroup(
   worldPoint: { x: number; y: number },
   nodes: StudioNode[],
-  excludeNodeId?: string
+  excludeNodeId?: string,
+  draggedGroupDims?: { width: number; height: number }
 ): { group: StudioNode; groupAbsPos: { x: number; y: number } } | null {
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  let best: { group: StudioNode; groupAbsPos: { x: number; y: number }; depth: number } | null =
-    null;
+  const draggedArea = draggedGroupDims ? draggedGroupDims.width * draggedGroupDims.height : 0;
+
+  let best: {
+    group: StudioNode;
+    groupAbsPos: { x: number; y: number };
+    depth: number;
+    area: number;
+  } | null = null;
 
   for (const node of nodes) {
     if (node.data.nodeType !== 'group') continue;
-    if (excludeNodeId && (node.id === excludeNodeId || isDescendantOf(node.id, excludeNodeId, nodeById))) {
+    if (
+      excludeNodeId &&
+      (node.id === excludeNodeId || isDescendantOf(node.id, excludeNodeId, nodeById))
+    ) {
       continue;
     }
 
     const abs = getAbsolutePosition(node, nodeById);
     const { width, height } = getNodeDimensions(node);
+    const area = width * height;
+
+    // Prevent a large container (e.g., Resource Group) from accidentally nesting inside a smaller one (e.g., Subnet)
+    if (draggedArea > 0 && area <= draggedArea * 1.05) {
+      continue;
+    }
 
     if (
       worldPoint.x >= abs.x + 6 &&
@@ -127,11 +145,53 @@ export function findDeepestEnclosingGroup(
       worldPoint.y <= abs.y + height - 6
     ) {
       const depth = getNodeDepth(node, nodeById);
-      if (!best || depth > best.depth) {
-        best = { group: node, groupAbsPos: abs, depth };
+      if (
+        !best ||
+        depth > best.depth ||
+        (depth === best.depth && area < best.area)
+      ) {
+        best = { group: node, groupAbsPos: abs, depth, area };
       }
     }
   }
 
   return best ? { group: best.group, groupAbsPos: best.groupAbsPos } : null;
+}
+
+/**
+ * Computes lossless parent-relative (or world-space) coordinates when reparenting or detaching a node,
+ * so the node stays at the exact same visual position on screen.
+ */
+export function computeReparentedPosition(
+  nodes: StudioNode[],
+  nodeId: string,
+  nextParentId: string | undefined
+): { x: number; y: number } | null {
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const target = nodeById.get(nodeId);
+  if (!target) return null;
+
+  const currentAbs = getAbsolutePosition(target, nodeById);
+  if (!nextParentId) {
+    return { x: Math.round(currentAbs.x), y: Math.round(currentAbs.y) };
+  }
+
+  const nextParent = nodeById.get(nextParentId);
+  if (!nextParent) {
+    return { x: Math.round(currentAbs.x), y: Math.round(currentAbs.y) };
+  }
+
+  const parentAbs = getAbsolutePosition(nextParent, nodeById);
+  const parentDims = getNodeDimensions(nextParent);
+  const relX = Math.round(currentAbs.x - parentAbs.x);
+  const relY = Math.round(currentAbs.y - parentAbs.y);
+
+  // If the node was visually outside the chosen inspector target group, place it cleanly inside its interior
+  const isInside =
+    relX >= 8 &&
+    relY >= 40 &&
+    relX <= parentDims.width - 40 &&
+    relY <= parentDims.height - 30;
+
+  return isInside ? { x: relX, y: relY } : { x: 32, y: 60 };
 }

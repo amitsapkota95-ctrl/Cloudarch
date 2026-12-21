@@ -1,7 +1,10 @@
 import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk.bundled.js';
 import type { StudioEdge, StudioNode } from '../types/canvas';
+import { getNodeDimensions, isDescendantOf } from './geometry';
 
-let elkPromise: Promise<InstanceType<(typeof import('elkjs/lib/elk.bundled.js'))['default']>> | null = null;
+let elkPromise: Promise<
+  InstanceType<(typeof import('elkjs/lib/elk.bundled.js'))['default']>
+> | null = null;
 
 async function getElk() {
   if (!elkPromise) {
@@ -12,33 +15,13 @@ async function getElk() {
 
 export type LayoutDirection = 'RIGHT' | 'DOWN';
 
-function getNodeSize(node: StudioNode): { width: number; height: number } {
-  const measuredW = node.measured?.width;
-  const measuredH = node.measured?.height;
-  const styleW = typeof node.style?.width === 'number' ? node.style.width : undefined;
-  const styleH = typeof node.style?.height === 'number' ? node.style.height : undefined;
-
-  if (node.data.nodeType === 'group') {
-    return {
-      width: node.width ?? styleW ?? measuredW ?? 520,
-      height: node.height ?? styleH ?? measuredH ?? 340,
-    };
-  }
-  if (node.data.nodeType === 'note') {
-    return {
-      width: node.width ?? styleW ?? measuredW ?? 224,
-      height: node.height ?? styleH ?? measuredH ?? 116,
-    };
-  }
-  return {
-    width: node.width ?? styleW ?? measuredW ?? 204,
-    height: node.height ?? styleH ?? measuredH ?? 78,
-  };
-}
-
 /**
- * Runs hierarchical ELK auto-layout on the current canvas while preserving
- * the exact coordinates of pinned nodes (isPinned === true).
+ * Runs hierarchical ELK auto-layout across arbitrary Azure nesting depths
+ * (Tenant/Subscription -> RG -> VNet -> Subnets -> Services) and cross-RG VNet Peering:
+ * - Preserves exact coordinates of pinned service/note nodes.
+ * - Preserves outer (x, y) of pinned Group containers while STILL laying out unpinned children inside them
+ *   (expanding the container only if needed so children never overflow).
+ * - Filters out ancestor<->descendant edges so compound ELK layout never throws.
  */
 export async function computeElkLayout(
   nodes: StudioNode[],
@@ -52,15 +35,35 @@ export async function computeElkLayout(
 
   for (const node of nodes) {
     nodeById.set(node.id, node);
-    const parentKey = node.parentId && nodes.some((n) => n.id === node.parentId) ? node.parentId : null;
+  }
+
+  for (const node of nodes) {
+    const parentKey = node.parentId && nodeById.has(node.parentId) ? node.parentId : null;
     const list = childrenByParent.get(parentKey) || [];
     list.push(node);
     childrenByParent.set(parentKey, list);
   }
 
+  // Determine whether a group contains any unpinned descendants (so pinned RGs still lay out unpinned internals!)
+  const hasUnpinnedDescendant = (nodeId: string): boolean => {
+    const kids = childrenByParent.get(nodeId) || [];
+    for (const kid of kids) {
+      if (!kid.data.isPinned) return true;
+      if (kid.data.nodeType === 'group' && hasUnpinnedDescendant(kid.id)) return true;
+    }
+    return false;
+  };
+
+  const shouldIncludeInElk = (node: StudioNode): boolean => {
+    if (!node.data.isPinned) return true;
+    // Include pinned groups if they have unpinned children inside OR participate in VNet Peering layout
+    if (node.data.nodeType === 'group' && hasUnpinnedDescendant(node.id)) return true;
+    return false;
+  };
+
   const buildElkNode = (node: StudioNode): ElkNode => {
-    const { width, height } = getNodeSize(node);
-    const children = (childrenByParent.get(node.id) || []).filter((c) => !c.data.isPinned);
+    const { width, height } = getNodeDimensions(node);
+    const eligibleChildren = (childrenByParent.get(node.id) || []).filter(shouldIncludeInElk);
 
     const elkNode: ElkNode = {
       id: node.id,
@@ -72,33 +75,42 @@ export async function computeElkLayout(
       elkNode.layoutOptions = {
         'elk.algorithm': 'layered',
         'elk.direction': direction,
-        'elk.padding': '[top=58,left=36,bottom=36,right=36]',
-        'elk.spacing.nodeNode': '42',
-        'elk.layered.spacing.nodeNodeBetweenLayers': '68',
+        'elk.padding': '[top=54,left=28,bottom=28,right=28]',
+        'elk.spacing.nodeNode': '36',
+        'elk.layered.spacing.nodeNodeBetweenLayers': '60',
         'elk.nodeSize.constraints': 'MINIMUM_SIZE',
-        'elk.nodeSize.minimum': '(420, 260)',
+        'elk.nodeSize.minimum': '(240, 140)',
       };
-      if (children.length > 0) {
-        elkNode.children = children.map(buildElkNode);
+      if (eligibleChildren.length > 0) {
+        elkNode.children = eligibleChildren.map(buildElkNode);
       }
     }
 
     return elkNode;
   };
 
-  // Unpinned top-level nodes enter the ELK graph (excluding sticky notes that are pinned)
-  const unpinnedRoots = (childrenByParent.get(null) || []).filter((n) => !n.data.isPinned);
+  const eligibleRoots = (childrenByParent.get(null) || []).filter(shouldIncludeInElk);
+  if (eligibleRoots.length === 0) return nodes;
+
   const includedIds = new Set<string>();
   const collectIds = (elkN: ElkNode) => {
     includedIds.add(elkN.id);
     for (const c of elkN.children || []) collectIds(c);
   };
 
-  const rootChildren = unpinnedRoots.map(buildElkNode);
+  const rootChildren = eligibleRoots.map(buildElkNode);
   for (const rc of rootChildren) collectIds(rc);
 
+  // Exclude self-loops and ancestor<->descendant edges (which ELK layered compound graphs reject)
   const elkEdges: ElkExtendedEdge[] = edges
-    .filter((e) => includedIds.has(e.source) && includedIds.has(e.target))
+    .filter((e) => {
+      if (e.source === e.target) return false;
+      if (!includedIds.has(e.source) || !includedIds.has(e.target)) return false;
+      if (isDescendantOf(e.source, e.target, nodeById) || isDescendantOf(e.target, e.source, nodeById)) {
+        return false;
+      }
+      return true;
+    })
     .map((e) => ({
       id: e.id,
       sources: [e.source],
@@ -112,8 +124,8 @@ export async function computeElkLayout(
       'elk.direction': direction,
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
       'elk.edgeRouting': 'ORTHOGONAL',
-      'elk.spacing.nodeNode': '54',
-      'elk.layered.spacing.nodeNodeBetweenLayers': '86',
+      'elk.spacing.nodeNode': '48',
+      'elk.layered.spacing.nodeNodeBetweenLayers': '80',
       'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
       'elk.padding': '[top=40,left=40,bottom=40,right=40]',
@@ -125,7 +137,10 @@ export async function computeElkLayout(
   const elk = await getElk();
   const laidOut = await elk.layout(graph);
 
-  const nextPositions = new Map<string, { x: number; y: number; width?: number; height?: number }>();
+  const nextPositions = new Map<
+    string,
+    { x: number; y: number; width?: number; height?: number }
+  >();
   const walkResult = (elkNode: ElkNode, isRoot = false) => {
     if (!isRoot && elkNode.x !== undefined && elkNode.y !== undefined) {
       nextPositions.set(elkNode.id, {
@@ -142,15 +157,29 @@ export async function computeElkLayout(
   walkResult(laidOut, true);
 
   return nodes.map((node) => {
-    if (node.data.isPinned) {
-      return node;
-    }
     const computed = nextPositions.get(node.id);
     if (!computed) return node;
 
     if (node.data.nodeType === 'group') {
-      const nextW = Math.max(computed.width ?? 420, 360);
-      const nextH = Math.max(computed.height ?? 260, 220);
+      const currentDims = getNodeDimensions(node);
+      if (node.data.isPinned) {
+        // Keep pinned container's outer position, only expand size if laid-out children need more room
+        const nextW = Math.max(currentDims.width, computed.width ?? currentDims.width);
+        const nextH = Math.max(currentDims.height, computed.height ?? currentDims.height);
+        return {
+          ...node,
+          width: nextW,
+          height: nextH,
+          style: {
+            ...node.style,
+            width: nextW,
+            height: nextH,
+          },
+        };
+      }
+
+      const nextW = Math.max(computed.width ?? currentDims.width, 240);
+      const nextH = Math.max(computed.height ?? currentDims.height, 140);
       return {
         ...node,
         position: { x: computed.x, y: computed.y },
@@ -162,6 +191,10 @@ export async function computeElkLayout(
           height: nextH,
         },
       };
+    }
+
+    if (node.data.isPinned) {
+      return node;
     }
 
     return {

@@ -15,10 +15,11 @@ type PickerOption =
   | { kind: 'custom'; name: string };
 
 const GROUP_ICON_IDS = new Set([
+  'tenant-properties',
+  'subscriptions',
+  'resource-groups',
   'virtual-networks',
   'subnet',
-  'resource-groups',
-  'subscriptions',
   'network-security-groups',
   'app-service-environments',
   'management-groups',

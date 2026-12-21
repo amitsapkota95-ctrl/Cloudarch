@@ -23,12 +23,35 @@ import {
 import { api } from '../lib/api';
 import { computeElkLayout, type LayoutDirection } from '../lib/elkLayout';
 import {
+  computeReparentedPosition,
   findDeepestEnclosingGroup,
   getAbsolutePosition,
   getNodeDimensions,
   sortNodesTopologically,
 } from '../lib/geometry';
 import type { CanvasTool, StudioEdge, StudioNode } from '../types/canvas';
+
+const CONTAINER_ICON_IDS = new Set([
+  'tenant-properties',
+  'management-groups',
+  'subscriptions',
+  'resource-groups',
+  'virtual-networks',
+  'subnet',
+  'network-security-groups',
+  'app-service-environments',
+  'availability-sets',
+]);
+
+function inferGroupKindFromIconId(iconId: string): ComponentMetadata['groupKind'] {
+  if (iconId === 'tenant-properties') return 'tenant';
+  if (iconId === 'subscriptions' || iconId === 'management-groups') return 'subscription';
+  if (iconId === 'resource-groups') return 'resource-group';
+  if (iconId === 'virtual-networks') return 'vnet';
+  if (iconId === 'subnet') return 'subnet';
+  if (iconId === 'availability-sets') return 'zone';
+  return 'boundary';
+}
 
 export type SaveStatus = 'saved' | 'saving' | 'dirty' | 'error';
 
@@ -462,6 +485,34 @@ export const useStudioStore = create<StudioState>()(
       },
 
       onConnect: (connection) => {
+        const allNodes = get().nodes;
+        const srcNode = allNodes.find((n) => n.id === connection.source);
+        const tgtNode = allNodes.find((n) => n.id === connection.target);
+        const srcType = (srcNode?.data.component?.service_type || '').toLowerCase();
+        const tgtType = (tgtNode?.data.component?.service_type || '').toLowerCase();
+        const srcIcon = srcNode?.data.component?.icon_id || '';
+        const tgtIcon = tgtNode?.data.component?.icon_id || '';
+
+        const isSrcVnet = srcIcon === 'virtual-networks' || srcType === 'microsoft.network/virtualnetworks';
+        const isTgtVnet = tgtIcon === 'virtual-networks' || tgtType === 'microsoft.network/virtualnetworks';
+        const isSrcPe = srcIcon === 'private-endpoints' || srcType === 'microsoft.network/privateendpoints';
+        const isTgtPe = tgtIcon === 'private-endpoints' || tgtType === 'microsoft.network/privateendpoints';
+        const isSrcApp = srcIcon === 'app-services' || srcIcon === 'function-apps' || srcType.startsWith('microsoft.web/sites');
+        const isTgtSubnetOrVnet = isTgtVnet || tgtIcon === 'subnet' || tgtType.includes('/subnets');
+
+        let autoLabel: string | undefined;
+        let autoAnimated = false;
+        if (isSrcVnet && isTgtVnet) {
+          autoLabel = 'VNet Peering';
+          autoAnimated = true;
+        } else if (isSrcPe || isTgtPe) {
+          autoLabel = 'Private Link';
+          autoAnimated = true;
+        } else if (isSrcApp && isTgtSubnetOrVnet) {
+          autoLabel = 'VNet Integration';
+          autoAnimated = true;
+        }
+
         const newEdge: StudioEdge = {
           id: `edge-${crypto.randomUUID().slice(0, 10)}`,
           source: connection.source,
@@ -469,12 +520,13 @@ export const useStudioStore = create<StudioState>()(
           sourceHandle: connection.sourceHandle || undefined,
           targetHandle: connection.targetHandle || undefined,
           type: 'architecture',
-          animated: false,
+          label: autoLabel,
+          animated: autoAnimated,
           markerEnd: {
             type: MarkerType.ArrowClosed,
             width: 14,
             height: 14,
-            color: '#64748B',
+            color: autoAnimated ? '#0078D4' : '#64748B',
           },
           data: {
             sourceKind: 'manual',
@@ -746,7 +798,12 @@ export const useStudioStore = create<StudioState>()(
         const dims = getNodeDimensions(target);
         const center = { x: abs.x + dims.width / 2, y: abs.y + dims.height / 2 };
 
-        const enclosing = findDeepestEnclosingGroup(center, allNodes, nodeId);
+        const enclosing = findDeepestEnclosingGroup(
+          center,
+          allNodes,
+          nodeId,
+          target.data.nodeType === 'group' ? dims : undefined
+        );
         const nextParentId = enclosing?.group.id;
 
         if (nextParentId === target.parentId) {
@@ -783,26 +840,11 @@ export const useStudioStore = create<StudioState>()(
       },
 
       addServiceFromPalette: async (icon, position, parentNodeId = null) => {
-        const isGroup =
-          icon.id === 'virtual-networks' ||
-          icon.id === 'resource-groups' ||
-          icon.id === 'subscriptions' ||
-          icon.id === 'subnet';
+        const isGroup = CONTAINER_ICON_IDS.has(icon.id);
 
         const meta: ComponentMetadata = {
           tags: { env: 'prod' },
-          ...(isGroup
-            ? {
-                groupKind:
-                  icon.id === 'virtual-networks'
-                    ? 'vnet'
-                    : icon.id === 'resource-groups'
-                      ? 'resource-group'
-                      : icon.id === 'subscriptions'
-                        ? 'subscription'
-                        : 'subnet',
-              }
-            : {}),
+          ...(isGroup ? { groupKind: inferGroupKindFromIconId(icon.id) } : {}),
         };
 
         const { component } = await api.createComponent({
@@ -815,8 +857,8 @@ export const useStudioStore = create<StudioState>()(
 
         const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
         const nodeType = isGroup ? 'group' : 'service';
-        const width = isGroup ? 460 : 196;
-        const height = isGroup ? 280 : 68;
+        const width = isGroup ? (icon.id === 'subnet' ? 320 : 460) : 196;
+        const height = isGroup ? (icon.id === 'subnet' ? 190 : 280) : 68;
         const newNode: StudioNode = {
           id: nodeId,
           type: nodeType,
@@ -845,16 +887,12 @@ export const useStudioStore = create<StudioState>()(
       },
 
       addComponentFromInventory: (component, position, parentNodeId = null) => {
-        const isGroup =
-          component.icon_id === 'virtual-networks' ||
-          component.icon_id === 'resource-groups' ||
-          component.icon_id === 'subscriptions' ||
-          component.icon_id === 'subnet';
+        const isGroup = CONTAINER_ICON_IDS.has(component.icon_id);
 
         const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
         const nodeType = isGroup ? 'group' : 'service';
-        const width = isGroup ? 460 : 196;
-        const height = isGroup ? 280 : 68;
+        const width = isGroup ? (component.icon_id === 'subnet' ? 320 : 460) : 196;
+        const height = isGroup ? (component.icon_id === 'subnet' ? 190 : 280) : 68;
         const newNode: StudioNode = {
           id: nodeId,
           type: nodeType,
@@ -883,6 +921,7 @@ export const useStudioStore = create<StudioState>()(
 
       addGroupNode: async (position, kind = 'vnet', name, size, parentNodeId = null) => {
         const iconByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'tenant-properties',
           subscription: 'subscriptions',
           'resource-group': 'resource-groups',
           vnet: 'virtual-networks',
@@ -891,6 +930,7 @@ export const useStudioStore = create<StudioState>()(
           boundary: 'resource-groups',
         };
         const labelByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'External Entra Tenant',
           subscription: 'sub-production',
           'resource-group': 'rg-workload-prod',
           vnet: 'vnet-spoke-prod',
@@ -898,24 +938,40 @@ export const useStudioStore = create<StudioState>()(
           zone: 'Availability Zone 1',
           boundary: 'Trust Boundary',
         };
+        const serviceTypeByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'microsoft.directory/tenants',
+          subscription: 'microsoft.resources/subscriptions',
+          'resource-group': 'microsoft.resources/resourcegroups',
+          vnet: 'microsoft.network/virtualnetworks',
+          subnet: 'microsoft.network/virtualnetworks/subnets',
+          zone: 'microsoft.compute/availabilitysets',
+          boundary: 'microsoft.resources/boundary',
+        };
 
         const { component } = await api.createComponent({
           name: name || labelByKind[kind],
           icon_id: iconByKind[kind] || 'resource-groups',
-          service_type:
-            kind === 'vnet'
-              ? 'microsoft.network/virtualnetworks'
-              : kind === 'resource-group'
-                ? 'microsoft.resources/resourcegroups'
-                : 'microsoft.resources/boundary',
-          sku: kind === 'vnet' ? '10.10.0.0/16' : null,
+          service_type: serviceTypeByKind[kind] || 'microsoft.resources/boundary',
+          sku: kind === 'vnet' ? '10.10.0.0/16' : kind === 'subnet' ? '10.10.1.0/24' : null,
           region: 'eastus2',
           metadata_json: serializeMetadata({ groupKind: kind }),
         });
 
         const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
-        const width = size?.width ?? 480;
-        const height = size?.height ?? 300;
+        const width =
+          size?.width ??
+          (kind === 'resource-group' || kind === 'subscription' || kind === 'tenant'
+            ? 640
+            : kind === 'subnet'
+              ? 300
+              : 460);
+        const height =
+          size?.height ??
+          (kind === 'resource-group' || kind === 'subscription' || kind === 'tenant'
+            ? 420
+            : kind === 'subnet'
+              ? 180
+              : 280);
         const groupNode: StudioNode = {
           id: nodeId,
           type: 'group',
@@ -1017,12 +1073,18 @@ export const useStudioStore = create<StudioState>()(
       },
 
       updateNodePlacement: (nodeId, patch) => {
-        const updated = get().nodes.map((n) => {
+        const currentNodes = get().nodes;
+        const updated = currentNodes.map((n) => {
           if (n.id !== nodeId) return n;
+          const parentChanged = 'parentId' in patch && patch.parentId !== n.parentId;
           const nextParentId = 'parentId' in patch ? patch.parentId : n.parentId;
+          const computedPos =
+            parentChanged && !patch.position
+              ? computeReparentedPosition(currentNodes, nodeId, nextParentId)
+              : null;
           return {
             ...n,
-            position: patch.position ?? n.position,
+            position: patch.position ?? computedPos ?? n.position,
             parentId: nextParentId,
             data: {
               ...n.data,

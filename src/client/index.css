@@ -72,9 +72,10 @@
   border-radius: 9999px;
 }
 
-/* In Select mode, show the 4 primary center handles cleanly when hovering or selecting any Service card */
-.react-flow__node-service:hover .react-flow__handle.primary-handle,
-.react-flow__node-service.selected .react-flow__handle.primary-handle {
+/* In Select mode, show the 4 primary center handles cleanly when hovering/selecting a Service card OR selecting a Group container (VNet Peering!) */
+.react-flow__node-service:hover > .studio-node > .react-flow__handle.primary-handle,
+.react-flow__node-service.selected > .studio-node > .react-flow__handle.primary-handle,
+.react-flow__node-group.selected > .studio-node > .react-flow__handle.primary-handle {
   opacity: 1;
 }
 
@@ -105,9 +106,13 @@
   background-color: #0078D4 !important;
 }
 
-/* Layering: nested groups (0..9) < edge paths (10) < service/note cards (20+) < edge labels (30) */
+/* Layering: nested groups (0..9) < edge paths (10) < service/note cards (20+) < selected edge (25) < edge labels (30) < handles (35) */
 .react-flow__edges {
   z-index: 10 !important;
+}
+
+.react-flow__edge.selected {
+  z-index: 25 !important;
 }
 
 .react-flow__edgelabel-renderer {

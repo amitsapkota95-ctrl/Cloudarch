@@ -50,6 +50,36 @@ async function getBreadcrumbs(db: D1Database, diagramId: string): Promise<Diagra
   return trail;
 }
 
+function sortRecordsTopologically<
+  T extends { id: string; parent_node_id: string | null; node_type: string },
+>(items: T[]): T[] {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const depthCache = new Map<string, number>();
+
+  const getDepth = (id: string): number => {
+    if (depthCache.has(id)) return depthCache.get(id)!;
+    const visited = new Set<string>([id]);
+    let depth = 0;
+    let current = byId.get(id);
+    while (current?.parent_node_id && byId.has(current.parent_node_id) && !visited.has(current.parent_node_id)) {
+      visited.add(current.parent_node_id);
+      current = byId.get(current.parent_node_id);
+      depth++;
+    }
+    depthCache.set(id, depth);
+    return depth;
+  };
+
+  return [...items].sort((a, b) => {
+    const ag = a.node_type === 'group' ? 0 : 1;
+    const bg = b.node_type === 'group' ? 0 : 1;
+    if (ag !== bg) return ag - bg;
+    const depthDiff = getDepth(a.id) - getDepth(b.id);
+    if (depthDiff !== 0) return depthDiff;
+    return a.id.localeCompare(b.id);
+  });
+}
+
 // Helper: load diagram graph (diagram metadata, breadcrumbs, hydrated nodes, edges)
 async function handleGetDiagramGraph(c: Context<{ Bindings: Env }>) {
   const id = c.req.param('id');
@@ -75,8 +105,7 @@ async function handleGetDiagramGraph(c: Context<{ Bindings: Env }>) {
         (SELECT COUNT(DISTINCT dn2.diagram_id) FROM diagram_nodes dn2 WHERE dn2.component_id = comp.id) AS comp_usage_count
       FROM diagram_nodes n
       LEFT JOIN components comp ON comp.id = n.component_id
-      WHERE n.diagram_id = ?
-      ORDER BY CASE WHEN n.node_type = 'group' THEN 0 ELSE 1 END, n.id ASC`
+      WHERE n.diagram_id = ?`
     )
       .bind(id)
       .all<Record<string, unknown>>(),
@@ -85,7 +114,7 @@ async function handleGetDiagramGraph(c: Context<{ Bindings: Env }>) {
       .all<DiagramEdgeRecord>(),
   ]);
 
-  const nodes: DiagramNodeRecord[] = (nodesRes.results || []).map((row) => ({
+  const rawNodes: DiagramNodeRecord[] = (nodesRes.results || []).map((row) => ({
     id: String(row.id),
     diagram_id: String(row.diagram_id),
     component_id: row.component_id ? String(row.component_id) : null,
@@ -112,6 +141,8 @@ async function handleGetDiagramGraph(c: Context<{ Bindings: Env }>) {
         }
       : null,
   }));
+
+  const nodes = sortRecordsTopologically(rawNodes);
 
   const payload: DiagramDetailResponse = {
     diagram,
@@ -141,11 +172,7 @@ async function handlePutDiagramGraph(c: Context<{ Bindings: Env }>) {
     c.env.DB.prepare('DELETE FROM diagram_nodes WHERE diagram_id = ?').bind(diagramId),
   ];
 
-  const sortedNodes = [...(body.nodes || [])].sort((a, b) => {
-    if (a.node_type === 'group' && b.node_type !== 'group') return -1;
-    if (a.node_type !== 'group' && b.node_type === 'group') return 1;
-    return 0;
-  });
+  const sortedNodes = sortRecordsTopologically(body.nodes || []);
 
   for (const n of sortedNodes) {
     statements.push(

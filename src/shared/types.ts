@@ -16,7 +16,7 @@ export interface ComponentMetadata {
   subscriptionId?: string;
   resourceGroup?: string;
   notes?: string;
-  groupKind?: 'subscription' | 'resource-group' | 'vnet' | 'subnet' | 'zone' | 'boundary';
+  groupKind?: 'tenant' | 'subscription' | 'resource-group' | 'vnet' | 'subnet' | 'zone' | 'boundary';
   tone?: 'neutral' | 'azure' | 'amber' | 'slate';
 }
 

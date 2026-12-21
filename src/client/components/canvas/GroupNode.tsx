@@ -9,6 +9,7 @@ import { ModelPickerPopover } from './ModelPickerPopover';
 import { PerimeterHandles } from './PerimeterHandles';
 
 const GROUP_KIND_LABEL: Record<string, string> = {
+  tenant: 'Entra Tenant',
   subscription: 'Subscription',
   'resource-group': 'Resource Group',
   vnet: 'Virtual Network',

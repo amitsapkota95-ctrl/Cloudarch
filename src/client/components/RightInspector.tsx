@@ -17,6 +17,7 @@ import {
   parseMetadata,
   serializeMetadata,
 } from '../../shared/types';
+import { isDescendantOf } from '../lib/geometry';
 import { useStudioStore } from '../store/useStudioStore';
 
 export function RightInspector() {
@@ -140,9 +141,36 @@ export function RightInspector() {
                 setEdgeLabel(e.target.value);
                 updateEdge(selectedEdge.id, { label: e.target.value });
               }}
-              placeholder="e.g. HTTPS / Private Link"
+              placeholder="e.g. VNet Peering / Private Link"
               className="h-8 w-full rounded-md border border-[#E5E7EB] px-2.5 text-[12.5px] text-[#0F172A] focus:border-[#0078D4] focus:outline-none"
             />
+            <div className="mt-2 flex flex-wrap gap-1">
+              {['VNet Peering', 'Private Link', 'VNet Integration', 'HTTPS / WAF', 'Diagnostics'].map(
+                (preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setEdgeLabel(preset);
+                      updateEdge(selectedEdge.id, {
+                        label: preset,
+                        animated:
+                          preset === 'VNet Peering' ||
+                          preset === 'Private Link' ||
+                          preset === 'VNet Integration',
+                      });
+                    }}
+                    className={`rounded-full border px-2 py-0.5 text-[10.5px] transition-colors cursor-pointer ${
+                      edgeLabel === preset
+                        ? 'border-[#0078D4] bg-[#0078D4]/[0.08] font-medium text-[#0078D4]'
+                        : 'border-[#E5E7EB] bg-[#FAFAFA] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]'
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                )
+              )}
+            </div>
           </div>
 
           <label className="flex items-center justify-between rounded-lg border border-[#E5E7EB] px-3 py-2.5 cursor-pointer">
@@ -189,8 +217,12 @@ export function RightInspector() {
   const icon = comp ? iconMap.get(comp.icon_id) || iconMap.get('generic-azure') : iconMap.get('generic-azure');
   const isNote = selectedNode.data.nodeType === 'note';
   const isGroup = selectedNode.data.nodeType === 'group';
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
   const availableGroups = nodes.filter(
-    (n) => n.data.nodeType === 'group' && n.id !== selectedNode.id
+    (n) =>
+      n.data.nodeType === 'group' &&
+      n.id !== selectedNode.id &&
+      !isDescendantOf(n.id, selectedNode.id, nodeById)
   );
   const candidateChildDiagrams = diagrams.filter((d) => d.id !== activeDiagram?.id);
 
@@ -586,8 +618,8 @@ export function RightInspector() {
               </div>
             </div>
 
-            {/* Parent Group Container Selector (for services) */}
-            {!isGroup && availableGroups.length > 0 && (
+            {/* Parent Group Container Selector (for services and nested groups like VNet -> RG, Subnet -> VNet) */}
+            {availableGroups.length > 0 && (
               <div>
                 <label className="mb-1 block text-[11px] font-medium text-[#475569]">
                   Parent Group Container
@@ -598,7 +630,6 @@ export function RightInspector() {
                     const nextParent = e.target.value || undefined;
                     updateNodePlacement(selectedNode.id, {
                       parentId: nextParent,
-                      position: nextParent ? { x: 40, y: 72 } : { x: 80, y: 80 },
                     });
                   }}
                   className="h-8 w-full rounded-md border border-[#E5E7EB] bg-white px-2 text-[12px] text-[#0F172A] focus:border-[#0078D4] focus:outline-none"
