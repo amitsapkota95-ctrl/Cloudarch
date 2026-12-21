@@ -143,6 +143,7 @@ interface StudioState {
     }
   ) => Promise<void>;
   duplicateNode: (nodeId: string, asPlaceholder?: boolean) => string | null;
+  unlinkNodeComponent: (nodeId: string) => Promise<void>;
   reparentNodeOnDragStop: (nodeId: string) => void;
 
   addServiceFromPalette: (
@@ -783,6 +784,41 @@ export const useStudioStore = create<StudioState>()(
         });
         scheduleAutoSave(get, set);
         return nextId;
+      },
+
+      unlinkNodeComponent: async (nodeId) => {
+        const target = get().nodes.find((n) => n.id === nodeId);
+        const comp = target?.data.component;
+        if (!target || !comp) return;
+
+        const { component: freshComp } = await api.createComponent({
+          name: `${comp.name} (Copy)`,
+          icon_id: comp.icon_id,
+          service_type: comp.service_type,
+          sku: comp.sku,
+          region: comp.region,
+          azure_resource_id: null,
+          metadata_json: comp.metadata_json,
+        });
+
+        set({
+          nodes: get().nodes.map((n) =>
+            n.id === nodeId
+              ? {
+                  ...n,
+                  data: {
+                    ...n.data,
+                    componentId: freshComp.id,
+                    component: { ...freshComp, usage_count: 1 },
+                    isPlaceholder: false,
+                  },
+                }
+              : n
+          ),
+        });
+        await get().saveCanvasNow();
+        await get().refreshInventory();
+        get().showToast(`Made "${freshComp.name}" an independent component`, 'success');
       },
 
       reparentNodeOnDragStop: (nodeId) => {

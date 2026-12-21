@@ -9,6 +9,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Unlink,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -35,6 +36,7 @@ export function RightInspector() {
   const setSelection = useStudioStore((s) => s.setSelection);
   const updateComponent = useStudioStore((s) => s.updateComponent);
   const updateNodePlacement = useStudioStore((s) => s.updateNodePlacement);
+  const unlinkNodeComponent = useStudioStore((s) => s.unlinkNodeComponent);
   const removeNodeFromDiagram = useStudioStore((s) => s.removeNodeFromDiagram);
   const deleteComponentEverywhere = useStudioStore((s) => s.deleteComponentEverywhere);
   const createDiagram = useStudioStore((s) => s.createDiagram);
@@ -64,6 +66,7 @@ export function RightInspector() {
   const [iconPickerOpen, setIconPickerOpen] = useState(false);
   const [iconSearch, setIconSearch] = useState('');
   const [edgeLabel, setEdgeLabel] = useState('');
+  const [unlinking, setUnlinking] = useState(false);
 
   useEffect(() => {
     setIconPickerOpen(false);
@@ -78,7 +81,12 @@ export function RightInspector() {
       setPortalUrl(meta.portalUrl || '');
       setNotes(meta.notes || '');
     }
-  }, [selectedNode?.id, selectedNode?.data.component?.updated_at]);
+  }, [
+    selectedNode?.id,
+    selectedNode?.data.componentId,
+    selectedNode?.data.component?.name,
+    selectedNode?.data.component?.updated_at,
+  ]);
 
   useEffect(() => {
     if (selectedEdge) {
@@ -335,15 +343,62 @@ export function RightInspector() {
 
       {/* Inspector Body */}
       <div className="studio-scroll flex-1 space-y-4 overflow-y-auto p-4">
-        {/* Shared inventory notice */}
-        {comp && (comp.usage_count ?? 1) > 1 && (
-          <div className="flex items-start gap-2 rounded-lg border border-[#0078D4]/25 bg-[#0078D4]/[0.05] px-3 py-2 text-[11.5px] text-[#0F172A]">
-            <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0078D4]" />
-            <span>
-              Shared across <strong>{comp.usage_count} diagrams</strong>. Updating metadata syncs every instance via D1.
-            </span>
-          </div>
-        )}
+        {/* Shared / Linked component notice + 1-click Unlink */}
+        {comp && (() => {
+          const sameCanvasCount = nodes.filter((n) => n.data.componentId === comp.id).length;
+          const diagramCount = comp.usage_count ?? 1;
+          const isLinked = sameCanvasCount > 1 || diagramCount > 1;
+          if (!isLinked) return null;
+
+          const isSameCanvasDup = sameCanvasCount > 1;
+          return (
+            <div
+              id="inspector-linked-banner"
+              className={`rounded-lg border px-3 py-2.5 text-[11.5px] text-[#0F172A] ${
+                isSameCanvasDup
+                  ? 'border-amber-200 bg-amber-50/75'
+                  : 'border-[#0078D4]/25 bg-[#0078D4]/[0.05]'
+              }`}
+            >
+              <div className="flex items-start gap-2">
+                <Layers
+                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                    isSameCanvasDup ? 'text-amber-600' : 'text-[#0078D4]'
+                  }`}
+                />
+                <span className="leading-snug">
+                  {isSameCanvasDup ? (
+                    <>
+                      Linked to <strong>{sameCanvasCount} blocks</strong> on this canvas
+                      {diagramCount > 1 ? ` (across ${diagramCount} diagrams)` : ''}. Renaming edits all linked blocks together.
+                    </>
+                  ) : (
+                    <>
+                      Shared across <strong>{diagramCount} diagrams</strong>. Updating metadata syncs every instance via D1.
+                    </>
+                  )}
+                </span>
+              </div>
+              <button
+                id="inspector-unlink-btn"
+                type="button"
+                disabled={unlinking}
+                onClick={async () => {
+                  setUnlinking(true);
+                  try {
+                    await unlinkNodeComponent(selectedNode.id);
+                  } finally {
+                    setUnlinking(false);
+                  }
+                }}
+                className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[11.5px] font-medium text-[#0F172A] hover:border-[#0078D4] hover:text-[#0078D4] disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                <Unlink className="h-3.5 w-3.5" />
+                {unlinking ? 'Unlinking...' : 'Make Independent (Unlink)'}
+              </button>
+            </div>
+          );
+        })()}
 
         {/* Pin / Unpin Position */}
         <div className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2">

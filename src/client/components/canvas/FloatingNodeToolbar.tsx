@@ -11,8 +11,9 @@ import {
   PinOff,
   Trash2,
   Ungroup,
+  Unlink,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 
 interface FloatingNodeToolbarProps {
@@ -34,6 +35,7 @@ export function FloatingNodeToolbar({
   hasParent,
   componentName,
 }: FloatingNodeToolbarProps) {
+  const nodes = useStudioStore((s) => s.nodes);
   const modelPickerNodeId = useStudioStore((s) => s.modelPickerNodeId);
   const setModelPickerNodeId = useStudioStore((s) => s.setModelPickerNodeId);
   const openInspectorForNode = useStudioStore((s) => s.openInspectorForNode);
@@ -41,11 +43,21 @@ export function FloatingNodeToolbar({
   const removeNodeFromDiagram = useStudioStore((s) => s.removeNodeFromDiagram);
   const updateNodePlacement = useStudioStore((s) => s.updateNodePlacement);
   const duplicateNode = useStudioStore((s) => s.duplicateNode);
+  const unlinkNodeComponent = useStudioStore((s) => s.unlinkNodeComponent);
   const activeDiagram = useStudioStore((s) => s.activeDiagram);
   const createDiagram = useStudioStore((s) => s.createDiagram);
   const openDiagram = useStudioStore((s) => s.openDiagram);
 
   const [moreOpen, setMoreOpen] = useState(false);
+
+  const isLinkedShared = useMemo(() => {
+    const current = nodes.find((n) => n.id === nodeId);
+    const compId = current?.data.componentId;
+    if (!compId) return false;
+    const sameCanvasCount = nodes.filter((n) => n.data.componentId === compId).length;
+    const diagramCount = current.data.component?.usage_count ?? 1;
+    return sameCanvasCount > 1 || diagramCount > 1;
+  }, [nodes, nodeId]);
 
   useEffect(() => {
     if (!selected) setMoreOpen(false);
@@ -79,7 +91,7 @@ export function FloatingNodeToolbar({
           <button
             type="button"
             onClick={() => setModelPickerNodeId(pickerOpen ? null : nodeId)}
-            title="Reuse a component from the model or create a new one"
+            title="Pick an Azure service or reuse an existing component"
             className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer ${
               pickerOpen
                 ? 'bg-[#0078D4]/10 text-[#0078D4]'
@@ -144,7 +156,21 @@ export function FloatingNodeToolbar({
           </button>
 
           {moreOpen && (
-            <div className="absolute right-0 top-9 z-50 w-52 rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-lg">
+            <div className="absolute right-0 top-9 z-50 w-56 rounded-lg border border-[#E5E7EB] bg-white p-1 shadow-lg">
+              {!isPlaceholder && isLinkedShared && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    void unlinkNodeComponent(nodeId);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] font-medium text-amber-800 hover:bg-amber-50 cursor-pointer"
+                >
+                  <Unlink className="h-3.5 w-3.5 text-amber-700" />
+                  Make independent (Unlink)
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => {
@@ -154,7 +180,7 @@ export function FloatingNodeToolbar({
                 className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 <Boxes className="h-3.5 w-3.5 text-[#0078D4]" />
-                Reuse / swap component
+                Swap / link component
               </button>
 
               <button

@@ -44,12 +44,21 @@ export function LeftSidebar() {
   const manifest = useStudioStore((s) => s.manifest);
   const iconMap = useStudioStore((s) => s.iconMap);
   const inventory = useStudioStore((s) => s.inventory);
+  const nodes = useStudioStore((s) => s.nodes);
 
   const setSidebarTab = useStudioStore((s) => s.setSidebarTab);
   const addServiceFromPalette = useStudioStore((s) => s.addServiceFromPalette);
   const addComponentFromInventory = useStudioStore((s) => s.addComponentFromInventory);
   const addGroupNode = useStudioStore((s) => s.addGroupNode);
   const addNoteNode = useStudioStore((s) => s.addNoteNode);
+
+  const onCanvasComponentIds = useMemo(
+    () =>
+      new Set(
+        nodes.map((n) => n.data.componentId).filter((id): id is string => Boolean(id))
+      ),
+    [nodes]
+  );
 
   const [query, setQuery] = useState('');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
@@ -376,11 +385,16 @@ export function LeftSidebar() {
                           <span className="font-mono-meta text-[#94A3B8]">{comp.region}</span>
                         )}
                       </div>
-                      <div className="mt-1 flex items-center gap-1.5">
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center gap-0.5 rounded bg-[#F8FAFC] border border-[#E5E7EB] px-1.5 py-0.2 text-[9.5px] text-[#64748B]">
                           <Layers className="h-2.5 w-2.5" />
                           {comp.usage_count ?? 0} diagram{(comp.usage_count ?? 0) === 1 ? '' : 's'}
                         </span>
+                        {onCanvasComponentIds.has(comp.id) && (
+                          <span className="inline-flex items-center gap-0.5 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.2 text-[9.5px] font-medium text-amber-700">
+                            On canvas
+                          </span>
+                        )}
                         {comp.azure_resource_id && (
                           <span className="inline-flex items-center gap-0.5 rounded bg-[#0078D4]/[0.07] px-1.5 py-0.2 text-[9.5px] font-medium text-[#0078D4]">
                             <Cloud className="h-2.5 w-2.5" />
