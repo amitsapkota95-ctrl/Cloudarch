@@ -39,6 +39,10 @@ export default function App() {
 
       if (e.key === 'Escape') {
         const state = useStudioStore.getState();
+        if (state.pendingConnection) {
+          state.cancelPendingConnection();
+          return;
+        }
         if (state.modelPickerNodeId) {
           state.setModelPickerNodeId(null);
           return;

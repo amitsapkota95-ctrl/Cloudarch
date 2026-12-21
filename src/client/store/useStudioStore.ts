@@ -56,6 +56,7 @@ interface StudioState {
   isLayouting: boolean;
   saveStatus: SaveStatus;
   activeTool: CanvasTool;
+  pendingConnection: { nodeId: string; handleId?: string } | null;
   selectedNodeId: string | null;
   selectedEdgeId: string | null;
   inspectorOpen: boolean;
@@ -85,6 +86,9 @@ interface StudioState {
   onConnect: (connection: Connection) => void;
 
   setActiveTool: (tool: CanvasTool) => void;
+  startPendingConnection: (nodeId: string, handleId?: string) => void;
+  completePendingConnection: (targetNodeId: string, targetHandleId?: string) => void;
+  cancelPendingConnection: () => void;
   setSelection: (nodeId: string | null, edgeId: string | null, openInspector?: boolean) => void;
   setInspectorOpen: (open: boolean) => void;
   openInspectorForNode: (nodeId: string) => void;
@@ -277,6 +281,7 @@ export const useStudioStore = create<StudioState>()(
       isLayouting: false,
       saveStatus: 'saved',
       activeTool: 'select',
+      pendingConnection: null,
       selectedNodeId: null,
       selectedEdgeId: null,
       inspectorOpen: false,
@@ -337,6 +342,7 @@ export const useStudioStore = create<StudioState>()(
         }
         set({
           loading: true,
+          pendingConnection: null,
           selectedNodeId: null,
           selectedEdgeId: null,
           inspectorOpen: false,
@@ -486,9 +492,60 @@ export const useStudioStore = create<StudioState>()(
       setActiveTool: (tool) =>
         set({
           activeTool: tool,
+          pendingConnection: null,
           modelPickerNodeId: null,
           hoveredGroupId: null,
         }),
+
+      startPendingConnection: (nodeId, handleId) =>
+        set({
+          activeTool: 'arrow',
+          pendingConnection: { nodeId, handleId },
+          modelPickerNodeId: null,
+          inspectorOpen: false,
+        }),
+
+      completePendingConnection: (targetNodeId, targetHandleId) => {
+        const pending = get().pendingConnection;
+        if (!pending) return;
+        if (pending.nodeId === targetNodeId) {
+          set({ pendingConnection: null });
+          return;
+        }
+        // Smart default handle selection when user clicked a node body instead of a specific dot
+        const allNodes = get().nodes;
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        const srcNode = nodeById.get(pending.nodeId);
+        const tgtNode = nodeById.get(targetNodeId);
+
+        let srcHandle = pending.handleId;
+        let tgtHandle = targetHandleId;
+        if (srcNode && tgtNode && (!srcHandle || !tgtHandle)) {
+          const sAbs = getAbsolutePosition(srcNode, nodeById);
+          const tAbs = getAbsolutePosition(tgtNode, nodeById);
+          const sDims = getNodeDimensions(srcNode);
+          const tDims = getNodeDimensions(tgtNode);
+          const dx = tAbs.x + tDims.width / 2 - (sAbs.x + sDims.width / 2);
+          const dy = tAbs.y + tDims.height / 2 - (sAbs.y + sDims.height / 2);
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            srcHandle = srcHandle || (dx >= 0 ? 'right' : 'left');
+            tgtHandle = tgtHandle || (dx >= 0 ? 'left' : 'right');
+          } else {
+            srcHandle = srcHandle || (dy >= 0 ? 'bottom' : 'top');
+            tgtHandle = tgtHandle || (dy >= 0 ? 'top' : 'bottom');
+          }
+        }
+
+        get().onConnect({
+          source: pending.nodeId,
+          target: targetNodeId,
+          sourceHandle: srcHandle || null,
+          targetHandle: tgtHandle || null,
+        });
+        set({ pendingConnection: null, activeTool: 'select' });
+      },
+
+      cancelPendingConnection: () => set({ pendingConnection: null }),
 
       setSelection: (nodeId, edgeId, openInspector) => {
         const nextInspector =

@@ -1,12 +1,13 @@
 import {
   Background,
   BackgroundVariant,
+  ConnectionLineType,
   ConnectionMode,
   ReactFlow,
   type ReactFlowInstance,
   SelectionMode,
 } from '@xyflow/react';
-import { Layers, Plus, Smartphone } from 'lucide-react';
+import { ArrowLeft, Layers, Plus, Smartphone } from 'lucide-react';
 import {
   type DragEvent,
   type PointerEvent as ReactPointerEvent,
@@ -46,14 +47,20 @@ export function StudioCanvas() {
   const nodes = useStudioStore((s) => s.nodes);
   const edges = useStudioStore((s) => s.edges);
   const activeDiagram = useStudioStore((s) => s.activeDiagram);
+  const breadcrumbs = useStudioStore((s) => s.breadcrumbs);
   const loading = useStudioStore((s) => s.loading);
   const activeTool = useStudioStore((s) => s.activeTool);
+  const pendingConnection = useStudioStore((s) => s.pendingConnection);
+
   const onNodesChange = useStudioStore((s) => s.onNodesChange);
   const onEdgesChange = useStudioStore((s) => s.onEdgesChange);
   const onConnect = useStudioStore((s) => s.onConnect);
   const setSelection = useStudioStore((s) => s.setSelection);
   const setHoveredGroupId = useStudioStore((s) => s.setHoveredGroupId);
   const setModelPickerNodeId = useStudioStore((s) => s.setModelPickerNodeId);
+  const startPendingConnection = useStudioStore((s) => s.startPendingConnection);
+  const completePendingConnection = useStudioStore((s) => s.completePendingConnection);
+  const cancelPendingConnection = useStudioStore((s) => s.cancelPendingConnection);
   const openDiagram = useStudioStore((s) => s.openDiagram);
   const createPlaceholderNode = useStudioStore((s) => s.createPlaceholderNode);
   const reparentNodeOnDragStop = useStudioStore((s) => s.reparentNodeOnDragStop);
@@ -66,8 +73,10 @@ export function StudioCanvas() {
   const rfInstance = useRef<ReactFlowInstance<StudioNode, StudioEdge> | null>(null);
   const lastDiagramId = useRef<string | null>(null);
   const [drawDraft, setDrawDraft] = useState<DrawDraft | null>(null);
+  const [cursorScreen, setCursorScreen] = useState<{ x: number; y: number } | null>(null);
 
   const isDrawTool = activeTool === 'box' || activeTool === 'group' || activeTool === 'text';
+  const isArrowMode = activeTool === 'arrow' || Boolean(pendingConnection);
 
   const nodeTypes = useMemo(
     () => ({
@@ -95,6 +104,38 @@ export function StudioCanvas() {
       return () => clearTimeout(timer);
     }
   }, [activeDiagram, loading]);
+
+  // Track cursor for live rubber-band line during click-to-connect
+  const handleContainerPointerMove = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (!pendingConnection || !containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      setCursorScreen({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    },
+    [pendingConnection]
+  );
+
+  // Compute screen coordinates of pending connection start node/handle
+  const pendingStartScreen = useMemo(() => {
+    if (!pendingConnection || !rfInstance.current || !containerRef.current) return null;
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+    const srcNode = nodeById.get(pendingConnection.nodeId);
+    if (!srcNode) return null;
+
+    const abs = getAbsolutePosition(srcNode, nodeById);
+    const dims = getNodeDimensions(srcNode);
+    let flowX = abs.x + dims.width / 2;
+    let flowY = abs.y + dims.height / 2;
+    const h = pendingConnection.handleId || '';
+    if (h.startsWith('top')) flowY = abs.y;
+    else if (h.startsWith('bottom')) flowY = abs.y + dims.height;
+    else if (h.startsWith('left')) flowX = abs.x;
+    else if (h.startsWith('right')) flowX = abs.x + dims.width;
+
+    const screen = rfInstance.current.flowToScreenPosition({ x: flowX, y: flowY });
+    const rect = containerRef.current.getBoundingClientRect();
+    return { x: screen.x - rect.left, y: screen.y - rect.top };
+  }, [pendingConnection, nodes, cursorScreen]);
 
   // Drag-and-drop from collapsible LeftSidebar (Palette / Inventory)
   const handleDragOver = useCallback(
@@ -242,8 +283,8 @@ export function StudioCanvas() {
       const rawH = Math.abs(drawDraft.currentFlow.y - drawDraft.startFlow.y);
 
       const isClickPlacement = rawW < 18 && rawH < 18;
-      const defaultW = activeTool === 'group' ? 380 : activeTool === 'text' ? 232 : 188;
-      const defaultH = activeTool === 'group' ? 220 : activeTool === 'text' ? 112 : 64;
+      const defaultW = activeTool === 'group' ? 380 : activeTool === 'text' ? 232 : 196;
+      const defaultH = activeTool === 'group' ? 220 : activeTool === 'text' ? 112 : 66;
 
       const finalW = isClickPlacement ? defaultW : Math.max(snap12(rawW), activeTool === 'group' ? 200 : 148);
       const finalH = isClickPlacement ? defaultH : Math.max(snap12(rawH), activeTool === 'group' ? 120 : 52);
@@ -298,11 +339,14 @@ export function StudioCanvas() {
     [nodes]
   );
 
+  const parentBreadcrumb = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 2] : null;
+
   return (
     <div
       ref={containerRef}
+      onPointerMove={handleContainerPointerMove}
       className={`relative h-full w-full flex-1 bg-[#FAFAFA] ${
-        activeTool === 'arrow' ? 'arrow-mode' : ''
+        isArrowMode ? 'arrow-mode' : ''
       }`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
@@ -314,6 +358,14 @@ export function StudioCanvas() {
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         connectionMode={ConnectionMode.Loose}
+        connectionRadius={36}
+        connectionLineType={ConnectionLineType.SmoothStep}
+        connectionLineStyle={{
+          stroke: '#0078D4',
+          strokeWidth: 2,
+          strokeDasharray: '5 4',
+        }}
+        nodesDraggable={!isArrowMode}
         onInit={(instance) => {
           rfInstance.current = instance;
         }}
@@ -323,16 +375,30 @@ export function StudioCanvas() {
         onNodeDrag={handleNodeDrag}
         onNodeDragStop={handleNodeDragStop}
         onNodeClick={(_, node) => {
+          if (pendingConnection) {
+            completePendingConnection(node.id);
+            return;
+          }
+          if (activeTool === 'arrow') {
+            startPendingConnection(node.id);
+            return;
+          }
           setSelection(node.id, null);
         }}
         onEdgeClick={(_, edge) => {
+          cancelPendingConnection();
           setSelection(null, edge.id, true);
         }}
         onPaneClick={() => {
+          if (pendingConnection) {
+            cancelPendingConnection();
+            return;
+          }
           setSelection(null, null, false);
           setModelPickerNodeId(null);
         }}
         onNodeDoubleClick={(_, node) => {
+          if (isArrowMode) return;
           if (node.data.isPlaceholder) {
             setModelPickerNodeId(node.id);
           } else if (node.data.childDiagramId) {
@@ -356,6 +422,24 @@ export function StudioCanvas() {
         <Background variant={BackgroundVariant.Dots} gap={20} size={1.15} color="#D5DAE2" />
         <CanvasBottomHud />
       </ReactFlow>
+
+      {/* Live rubber-band preview line during click-to-connect */}
+      {pendingConnection && pendingStartScreen && cursorScreen && (
+        <svg className="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible">
+          <line
+            x1={pendingStartScreen.x}
+            y1={pendingStartScreen.y}
+            x2={cursorScreen.x}
+            y2={cursorScreen.y}
+            stroke="#0078D4"
+            strokeWidth={2}
+            strokeDasharray="6 4"
+            strokeLinecap="round"
+          />
+          <circle cx={pendingStartScreen.x} cy={pendingStartScreen.y} r={4} fill="#0078D4" />
+          <circle cx={cursorScreen.x} cy={cursorScreen.y} r={4} fill="#FFFFFF" stroke="#0078D4" strokeWidth={2} />
+        </svg>
+      )}
 
       {/* Revision.app Floating Left Tool Rail */}
       <CanvasToolRail />
@@ -416,7 +500,17 @@ export function StudioCanvas() {
               Press <kbd className="font-mono-meta rounded border border-[#E5E7EB] bg-[#F8FAFC] px-1">B</kbd> to draw a component box,{' '}
               <kbd className="font-mono-meta rounded border border-[#E5E7EB] bg-[#F8FAFC] px-1">G</kbd> for a dashed group, or sync live resources from Azure.
             </p>
-            <div className="mt-4 flex items-center justify-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              {parentBreadcrumb && (
+                <button
+                  type="button"
+                  onClick={() => void openDiagram(parentBreadcrumb.id)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-3 py-1.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back to {parentBreadcrumb.title}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => useStudioStore.getState().setActiveTool('box')}

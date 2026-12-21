@@ -5,6 +5,7 @@ import { useStudioStore } from '../../store/useStudioStore';
 export function CanvasBottomHud() {
   const saveStatus = useStudioStore((s) => s.saveStatus);
   const activeTool = useStudioStore((s) => s.activeTool);
+  const pendingConnection = useStudioStore((s) => s.pendingConnection);
   const { zoom } = useViewport();
   const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow();
 
@@ -39,15 +40,19 @@ export function CanvasBottomHud() {
           )}
         </div>
 
-        {/* Active drawing mode hint pill */}
-        {activeTool !== 'select' && (
+        {/* Active drawing / connect mode hint pill */}
+        {pendingConnection ? (
+          <div className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#0078D4] bg-[#0078D4] px-3 text-[11px] font-medium text-white shadow-xs">
+            Click any target service or anchor dot to connect · Esc to cancel
+          </div>
+        ) : activeTool !== 'select' ? (
           <div className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#0078D4]/30 bg-[#0078D4]/[0.06] px-2.5 text-[11px] font-medium text-[#0078D4]">
             {activeTool === 'box' && 'Click or drag to draw a component box · Esc to cancel'}
             {activeTool === 'group' && 'Click or drag to draw a dashed group · Esc to cancel'}
-            {activeTool === 'arrow' && 'Drag from any perimeter anchor dot to connect · Esc to exit'}
+            {activeTool === 'arrow' && 'Click or drag between any two services or anchor dots · Esc to exit'}
             {activeTool === 'text' && 'Click or drag to place a note · Esc to cancel'}
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* Bottom-right horizontal zoom & fit pill */}

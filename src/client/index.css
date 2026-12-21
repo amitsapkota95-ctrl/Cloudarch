@@ -51,18 +51,34 @@
   text-align: left !important;
 }
 
-/* Revision.app Perimeter Anchor Handles */
+/* Revision.app Perimeter Anchor Handles (layered ABOVE NodeResizer so borders never block dots!) */
 .react-flow__handle.perimeter-handle {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 9999px;
-  border: 1.5px solid #93C5FD;
+  border: 1.5px solid #60A5FA;
   background-color: #FFFFFF;
   opacity: 0;
+  z-index: 35 !important;
+  cursor: crosshair !important;
   transition: transform 110ms ease, border-color 110ms ease, background-color 110ms ease, opacity 120ms ease;
 }
 
-.react-flow__node-service:hover .react-flow__handle.perimeter-handle,
+/* Generous 22x22 invisible hit area so grabbing/clicking a dot never misses and pans the canvas */
+.react-flow__handle.perimeter-handle::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+}
+
+/* In Select mode, show the 4 primary center handles cleanly when hovering or selecting any Service card */
+.react-flow__node-service:hover .react-flow__handle.primary-handle,
+.react-flow__node-service.selected .react-flow__handle.primary-handle {
+  opacity: 1;
+}
+
+/* In Arrow mode or during an active connection, show ALL perimeter anchor dots across services and groups */
 .arrow-mode .studio-node .react-flow__handle.perimeter-handle,
 .react-flow__handle.perimeter-handle.is-arrow-mode,
 .react-flow__handle.perimeter-handle.connectingfrom,
@@ -70,8 +86,16 @@
   opacity: 1;
 }
 
+.react-flow__handle.perimeter-handle.is-pending-source {
+  opacity: 1 !important;
+  border-color: #0078D4 !important;
+  background-color: #0078D4 !important;
+  box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.25);
+  transform: scale(1.35);
+}
+
 .arrow-mode .studio-node:hover .react-flow__handle.perimeter-handle {
-  border-color: #60A5FA;
+  border-color: #0078D4;
   background-color: #EFF6FF;
 }
 
