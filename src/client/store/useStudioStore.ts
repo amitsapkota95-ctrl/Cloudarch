@@ -21,7 +21,11 @@ import {
   serializeMetadata,
 } from '../../shared/types';
 import { api } from '../lib/api';
-import { computeElkLayout, type LayoutDirection } from '../lib/elkLayout';
+import {
+  assignOptimalEdgeHandles,
+  computeElkLayout,
+  type LayoutDirection,
+} from '../lib/elkLayout';
 import {
   computeReparentedPosition,
   findDeepestEnclosingGroup,
@@ -1779,10 +1783,13 @@ export const useStudioStore = create<StudioState>()(
       runAutoLayout: async (direction = 'RIGHT') => {
         set({ isLayouting: true });
         try {
-          const nextNodes = await computeElkLayout(get().nodes, get().edges, direction);
-          set({ nodes: sortNodesTopologically(nextNodes) });
+          const laidOutNodes = sortNodesTopologically(
+            await computeElkLayout(get().nodes, get().edges, direction)
+          );
+          const routedEdges = assignOptimalEdgeHandles(laidOutNodes, get().edges);
+          set({ nodes: laidOutNodes, edges: routedEdges });
           await get().saveCanvasNow();
-          const pinnedCount = nextNodes.filter((n) => n.data.isPinned).length;
+          const pinnedCount = laidOutNodes.filter((n) => n.data.isPinned).length;
           get().showToast(
             pinnedCount > 0
               ? `ELK layout applied (${pinnedCount} pinned node${pinnedCount > 1 ? 's' : ''} preserved)`

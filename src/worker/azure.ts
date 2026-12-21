@@ -790,8 +790,23 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
       }
     }
 
-    // 13. Generic subnet containment fallback
-    if (!parentByAzureId.has(idLower) && !isGroupServiceType(typeLower)) {
+    // 13. Generic subnet containment fallback (Microsoft WAF Rule: never nest PaaS services inside a Subnet)
+    const paasOutsideSubnet =
+      typeLower === 'microsoft.storage/storageaccounts' ||
+      typeLower === 'microsoft.keyvault/vaults' ||
+      typeLower === 'microsoft.sql/servers' ||
+      typeLower === 'microsoft.sql/servers/databases' ||
+      typeLower === 'microsoft.documentdb/databaseaccounts' ||
+      typeLower === 'microsoft.cognitiveservices/accounts' ||
+      typeLower === 'microsoft.web/sites' ||
+      typeLower === 'microsoft.web/serverfarms' ||
+      typeLower === 'microsoft.containerregistry/registries' ||
+      typeLower === 'microsoft.servicebus/namespaces' ||
+      typeLower === 'microsoft.eventhub/namespaces' ||
+      typeLower === 'microsoft.operationalinsights/workspaces' ||
+      typeLower === 'microsoft.insights/components';
+
+    if (!parentByAzureId.has(idLower) && !isGroupServiceType(typeLower) && !paasOutsideSubnet) {
       const subnetProp = props.subnet as { id?: string } | undefined;
       if (subnetProp?.id) {
         const containerId = resolveContainerTarget(subnetProp.id);
@@ -821,7 +836,51 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
     }
   }
 
-  return { visibleResources, parentByAzureId, edges };
+  // Microsoft WAF Rule: avoid duplicate overlapping arrows for reciprocal VNet Peerings.
+  // Collapse A->B + B->A peerings into one clean directional arrow annotated "VNet Peering (2-way)" (Hub -> Spoke if detected).
+  const peeringPairs = new Map<string, DiscoveredEdge[]>();
+  const nonPeeringEdges: DiscoveredEdge[] = [];
+  for (const edge of edges) {
+    if (edge.category !== 'vnetPeering') {
+      nonPeeringEdges.push(edge);
+      continue;
+    }
+    const pairKey =
+      edge.sourceAzureId < edge.targetAzureId
+        ? `${edge.sourceAzureId}<>${edge.targetAzureId}`
+        : `${edge.targetAzureId}<>${edge.sourceAzureId}`;
+    const list = peeringPairs.get(pairKey) || [];
+    list.push(edge);
+    peeringPairs.set(pairKey, list);
+  }
+
+  const dedupedPeeringEdges: DiscoveredEdge[] = [];
+  for (const pairList of peeringPairs.values()) {
+    if (pairList.length === 1) {
+      dedupedPeeringEdges.push(pairList[0]);
+      continue;
+    }
+    const a = pairList[0].sourceAzureId;
+    const b = pairList[0].targetAzureId;
+    const aName = (visibleById.get(a)?.name || '').toLowerCase();
+    const bName = (visibleById.get(b)?.name || '').toLowerCase();
+    const aIsHub = aName.includes('hub') && !bName.includes('hub');
+    const bIsHub = bName.includes('hub') && !aName.includes('hub');
+    const [src, tgt] = aIsHub ? [a, b] : bIsHub ? [b, a] : a < b ? [a, b] : [b, a];
+    dedupedPeeringEdges.push({
+      sourceAzureId: src,
+      targetAzureId: tgt,
+      label: 'VNet Peering (2-way)',
+      animated: true,
+      category: 'vnetPeering',
+    });
+  }
+
+  return {
+    visibleResources,
+    parentByAzureId,
+    edges: [...nonPeeringEdges, ...dedupedPeeringEdges],
+  };
 }
 
 /**

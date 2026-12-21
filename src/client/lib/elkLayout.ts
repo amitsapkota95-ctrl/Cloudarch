@@ -1,6 +1,6 @@
 import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk.bundled.js';
 import type { StudioEdge, StudioNode } from '../types/canvas';
-import { getNodeDimensions, isDescendantOf } from './geometry';
+import { getAbsolutePosition, getNodeDimensions, isDescendantOf } from './geometry';
 
 let elkPromise: Promise<
   InstanceType<(typeof import('elkjs/lib/elk.bundled.js'))['default']>
@@ -14,6 +14,57 @@ async function getElk() {
 }
 
 export type LayoutDirection = 'RIGHT' | 'DOWN';
+
+/**
+ * Assigns clean directional perimeter handles (right->left, bottom->top, etc.)
+ * based on post-layout absolute node centers so synced and auto-laid-out arrows
+ * flow cleanly without U-turns. Preserves explicitly-placed handles on manual edges.
+ */
+export function assignOptimalEdgeHandles(
+  nodes: StudioNode[],
+  edges: StudioEdge[]
+): StudioEdge[] {
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const centers = new Map<string, { cx: number; cy: number }>();
+
+  for (const n of nodes) {
+    const abs = getAbsolutePosition(n, nodeById);
+    const dims = getNodeDimensions(n);
+    centers.set(n.id, {
+      cx: abs.x + dims.width / 2,
+      cy: abs.y + dims.height / 2,
+    });
+  }
+
+  return edges.map((edge) => {
+    const isAzureSync = edge.data?.sourceKind === 'azure_sync';
+    const hasCustomHandles = Boolean(edge.sourceHandle && edge.targetHandle);
+    if (!isAzureSync && hasCustomHandles) return edge;
+
+    const s = centers.get(edge.source);
+    const t = centers.get(edge.target);
+    if (!s || !t) return edge;
+
+    const dx = t.cx - s.cx;
+    const dy = t.cy - s.cy;
+
+    let sourceHandle: string;
+    let targetHandle: string;
+    if (Math.abs(dx) >= Math.abs(dy) * 0.75) {
+      sourceHandle = dx >= 0 ? 'right' : 'left';
+      targetHandle = dx >= 0 ? 'left' : 'right';
+    } else {
+      sourceHandle = dy >= 0 ? 'bottom' : 'top';
+      targetHandle = dy >= 0 ? 'top' : 'bottom';
+    }
+
+    return {
+      ...edge,
+      sourceHandle,
+      targetHandle,
+    };
+  });
+}
 
 /**
  * Runs hierarchical ELK auto-layout across arbitrary Azure nesting depths

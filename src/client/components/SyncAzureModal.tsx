@@ -89,6 +89,7 @@ export function SyncAzureModal() {
         await refreshInventory();
         if (syncRes.diagramId) {
           await openDiagram(syncRes.diagramId);
+          await runAutoLayout('RIGHT');
         }
         showToast(
           `Synced ${syncRes.componentsUpserted} Azure components & ${syncRes.edgesDiscovered} edges`,
@@ -126,7 +127,7 @@ export function SyncAzureModal() {
                 Sync Azure Tenant (<code className="font-mono-meta text-[12px]">/api/sync/azure</code>)
               </h2>
               <p className="text-[11.5px] text-[#64748B]">
-                Dual-KQL Resource Graph discovery · preserves pinned nodes &amp; manual edges
+                Dual-KQL Resource Graph discovery · Microsoft WAF layout · preserves pinned nodes &amp; manual edges
               </p>
             </div>
           </div>
@@ -195,10 +196,10 @@ export function SyncAzureModal() {
                 className="h-8 w-full rounded-md border border-[#E5E7EB] bg-white px-2.5 text-[12px] text-[#0F172A] focus:border-[#0078D4] focus:outline-none"
               >
                 <option value="auto">Auto Subscription &amp; RG C4 hierarchy</option>
+                <option value="new">Full Architecture on Single Canvas</option>
                 {activeDiagram && (
                   <option value="current">Merge into &ldquo;{activeDiagram.title}&rdquo;</option>
                 )}
-                <option value="new">Create single new diagram</option>
               </select>
             </div>
 
