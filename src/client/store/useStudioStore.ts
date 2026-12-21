@@ -1,0 +1,1158 @@
+import {
+  addEdge,
+  applyEdgeChanges,
+  applyNodeChanges,
+  type Connection,
+  type EdgeChange,
+  MarkerType,
+  type NodeChange,
+} from '@xyflow/react';
+import { temporal } from 'zundo';
+import { create } from 'zustand';
+import {
+  type AzureIconManifestItem,
+  type ComponentMetadata,
+  type ComponentRecord,
+  type DiagramBreadcrumb,
+  type DiagramEdgeRecord,
+  type DiagramNodeRecord,
+  type DiagramSummary,
+  type SaveCanvasPayload,
+  serializeMetadata,
+} from '../../shared/types';
+import { api } from '../lib/api';
+import { computeElkLayout, type LayoutDirection } from '../lib/elkLayout';
+import {
+  findDeepestEnclosingGroup,
+  getAbsolutePosition,
+  getNodeDimensions,
+  sortNodesTopologically,
+} from '../lib/geometry';
+import type { CanvasTool, StudioEdge, StudioNode } from '../types/canvas';
+
+export type SaveStatus = 'saved' | 'saving' | 'dirty' | 'error';
+
+export interface ToastMessage {
+  id: number;
+  kind: 'info' | 'success' | 'error';
+  text: string;
+}
+
+interface StudioState {
+  // Persisted canvas state (tracked by zundo temporal history)
+  nodes: StudioNode[];
+  edges: StudioEdge[];
+
+  // Metadata & workspace state
+  diagrams: DiagramSummary[];
+  activeDiagram: DiagramSummary | null;
+  breadcrumbs: DiagramBreadcrumb[];
+  inventory: ComponentRecord[];
+  manifest: AzureIconManifestItem[];
+  iconMap: Map<string, AzureIconManifestItem>;
+
+  // Revision.app draw-first UI state
+  loading: boolean;
+  isLayouting: boolean;
+  saveStatus: SaveStatus;
+  activeTool: CanvasTool;
+  selectedNodeId: string | null;
+  selectedEdgeId: string | null;
+  inspectorOpen: boolean;
+  modelPickerNodeId: string | null;
+  hoveredGroupId: string | null;
+  sidebarOpen: boolean;
+  sidebarTab: 'palette' | 'inventory';
+  syncModalOpen: boolean;
+  reelModalOpen: boolean;
+  toast: ToastMessage | null;
+
+  // Actions
+  bootstrap: () => Promise<void>;
+  refreshDiagrams: () => Promise<void>;
+  refreshInventory: () => Promise<void>;
+  openDiagram: (diagramId: string) => Promise<void>;
+  createDiagram: (
+    title: string,
+    parentDiagramId?: string | null,
+    linkFromNodeId?: string | null
+  ) => Promise<DiagramSummary>;
+  renameDiagram: (diagramId: string, title: string) => Promise<void>;
+  deleteDiagram: (diagramId: string) => Promise<void>;
+
+  onNodesChange: (changes: NodeChange<StudioNode>[]) => void;
+  onEdgesChange: (changes: EdgeChange<StudioEdge>[]) => void;
+  onConnect: (connection: Connection) => void;
+
+  setActiveTool: (tool: CanvasTool) => void;
+  setSelection: (nodeId: string | null, edgeId: string | null, openInspector?: boolean) => void;
+  setInspectorOpen: (open: boolean) => void;
+  openInspectorForNode: (nodeId: string) => void;
+  setModelPickerNodeId: (nodeId: string | null) => void;
+  setHoveredGroupId: (groupId: string | null) => void;
+  setSidebarOpen: (open: boolean) => void;
+  setSidebarTab: (tab: 'palette' | 'inventory') => void;
+  setSyncModalOpen: (open: boolean) => void;
+  setReelModalOpen: (open: boolean) => void;
+  showToast: (text: string, kind?: ToastMessage['kind']) => void;
+  clearToast: () => void;
+
+  // Draw-first Revision.app workflow actions
+  createPlaceholderNode: (
+    nodeType: 'service' | 'group',
+    bounds: { x: number; y: number; width: number; height: number },
+    parentNodeId?: string | null
+  ) => string;
+  bindNodeToComponent: (nodeId: string, component: ComponentRecord) => void;
+  createAndBindComponent: (
+    nodeId: string,
+    payload: {
+      name: string;
+      iconId: string;
+      serviceType?: string | null;
+      sku?: string | null;
+      region?: string | null;
+      groupKind?: ComponentMetadata['groupKind'];
+    }
+  ) => Promise<void>;
+  duplicateNode: (nodeId: string, asPlaceholder?: boolean) => string | null;
+  reparentNodeOnDragStop: (nodeId: string) => void;
+
+  addServiceFromPalette: (
+    icon: AzureIconManifestItem,
+    position: { x: number; y: number },
+    parentNodeId?: string | null
+  ) => Promise<void>;
+  addComponentFromInventory: (
+    component: ComponentRecord,
+    position: { x: number; y: number },
+    parentNodeId?: string | null
+  ) => void;
+  addGroupNode: (
+    position: { x: number; y: number },
+    kind?: ComponentMetadata['groupKind'],
+    name?: string,
+    size?: { width: number; height: number },
+    parentNodeId?: string | null
+  ) => Promise<void>;
+  addNoteNode: (
+    position: { x: number; y: number },
+    size?: { width: number; height: number },
+    parentNodeId?: string | null
+  ) => Promise<void>;
+
+  updateComponent: (componentId: string, patch: Partial<ComponentRecord>) => Promise<void>;
+  updateNodePlacement: (
+    nodeId: string,
+    patch: Partial<{
+      isPinned: boolean;
+      childDiagramId: string | null;
+      parentId: string | undefined;
+      position: { x: number; y: number };
+    }>
+  ) => void;
+  removeNodeFromDiagram: (nodeId: string) => void;
+  deleteComponentEverywhere: (componentId: string) => Promise<void>;
+
+  updateEdge: (edgeId: string, patch: Partial<{ label: string; animated: boolean }>) => void;
+  reverseEdge: (edgeId: string) => void;
+  deleteEdge: (edgeId: string) => void;
+
+  runAutoLayout: (direction?: LayoutDirection) => Promise<void>;
+  saveCanvasNow: () => Promise<void>;
+}
+
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let toastCounter = 0;
+
+function toStudioNodes(records: DiagramNodeRecord[]): StudioNode[] {
+  const validIds = new Set(records.map((r) => r.id));
+
+  const mapped: StudioNode[] = records.map((rec) => {
+    const parentId =
+      rec.parent_node_id && validIds.has(rec.parent_node_id) ? rec.parent_node_id : undefined;
+    const width =
+      rec.width ??
+      (rec.node_type === 'group' ? 520 : rec.node_type === 'note' ? 224 : 196);
+    const height =
+      rec.height ??
+      (rec.node_type === 'group' ? 320 : rec.node_type === 'note' ? 116 : 68);
+
+    return {
+      id: rec.id,
+      type: rec.node_type,
+      position: { x: rec.pos_x, y: rec.pos_y },
+      parentId,
+      width,
+      height,
+      style: { width, height },
+      data: {
+        nodeType: rec.node_type,
+        componentId: rec.component_id,
+        component: rec.component || null,
+        childDiagramId: rec.child_diagram_id,
+        isPinned: Boolean(rec.is_pinned),
+        isPlaceholder: !rec.component_id && rec.node_type !== 'note',
+      },
+    };
+  });
+
+  return sortNodesTopologically(mapped);
+}
+
+function toStudioEdges(records: DiagramEdgeRecord[]): StudioEdge[] {
+  return records.map((rec) => ({
+    id: rec.id,
+    source: rec.source_node_id,
+    target: rec.target_node_id,
+    sourceHandle: rec.source_handle || undefined,
+    targetHandle: rec.target_handle || undefined,
+    type: 'architecture',
+    label: rec.label || undefined,
+    animated: Boolean(rec.animated),
+    markerEnd: {
+      type: MarkerType.ArrowClosed,
+      width: 14,
+      height: 14,
+      color: rec.source === 'azure_sync' ? '#0078D4' : '#64748B',
+    },
+    data: {
+      sourceKind: rec.source || 'manual',
+    },
+  }));
+}
+
+function toSavePayload(nodes: StudioNode[], edges: StudioEdge[]): SaveCanvasPayload {
+  const ordered = sortNodesTopologically(nodes);
+  return {
+    nodes: ordered.map((n) => {
+      const dims = getNodeDimensions(n);
+      return {
+        id: n.id,
+        component_id: n.data.componentId,
+        parent_node_id: n.parentId || null,
+        node_type: n.data.nodeType,
+        pos_x: Math.round(n.position.x),
+        pos_y: Math.round(n.position.y),
+        width: Math.round(dims.width),
+        height: Math.round(dims.height),
+        child_diagram_id: n.data.childDiagramId || null,
+        is_pinned: n.data.isPinned ? 1 : 0,
+      };
+    }),
+    edges: edges.map((e) => ({
+      id: e.id,
+      source_node_id: e.source,
+      target_node_id: e.target,
+      source_handle: e.sourceHandle ?? null,
+      target_handle: e.targetHandle ?? null,
+      label: typeof e.label === 'string' && e.label.trim() ? e.label.trim() : null,
+      animated: e.animated ? 1 : 0,
+      source: e.data?.sourceKind || 'manual',
+    })),
+  };
+}
+
+function scheduleAutoSave(get: () => StudioState, set: (partial: Partial<StudioState>) => void) {
+  set({ saveStatus: 'dirty' });
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    void get().saveCanvasNow();
+  }, 600);
+}
+
+export const useStudioStore = create<StudioState>()(
+  temporal(
+    (set, get) => ({
+      nodes: [],
+      edges: [],
+      diagrams: [],
+      activeDiagram: null,
+      breadcrumbs: [],
+      inventory: [],
+      manifest: [],
+      iconMap: new Map(),
+
+      loading: true,
+      isLayouting: false,
+      saveStatus: 'saved',
+      activeTool: 'select',
+      selectedNodeId: null,
+      selectedEdgeId: null,
+      inspectorOpen: false,
+      modelPickerNodeId: null,
+      hoveredGroupId: null,
+      sidebarOpen: false, // Revision.app airy canvas default (toggleable via top-left panel button or Cmd+K)
+      sidebarTab: 'palette',
+      syncModalOpen: false,
+      reelModalOpen: false,
+      toast: null,
+
+      bootstrap: async () => {
+        set({ loading: true });
+        try {
+          const [manifest, diagramsRes, inventoryRes] = await Promise.all([
+            api.fetchIconManifest(),
+            api.listDiagrams(),
+            api.listComponents(),
+          ]);
+
+          const iconMap = new Map<string, AzureIconManifestItem>();
+          for (const item of manifest) {
+            iconMap.set(item.id, item);
+          }
+
+          set({
+            manifest,
+            iconMap,
+            diagrams: diagramsRes.diagrams,
+            inventory: inventoryRes.components,
+          });
+
+          const firstDiagram =
+            diagramsRes.diagrams.find((d) => !d.parent_diagram_id) || diagramsRes.diagrams[0];
+          if (firstDiagram) {
+            await get().openDiagram(firstDiagram.id);
+          }
+        } catch (err) {
+          get().showToast((err as Error).message, 'error');
+        } finally {
+          set({ loading: false });
+        }
+      },
+
+      refreshDiagrams: async () => {
+        const res = await api.listDiagrams();
+        set({ diagrams: res.diagrams });
+      },
+
+      refreshInventory: async () => {
+        const res = await api.listComponents();
+        set({ inventory: res.components });
+      },
+
+      openDiagram: async (diagramId: string) => {
+        if (get().saveStatus === 'dirty' && get().activeDiagram) {
+          await get().saveCanvasNow();
+        }
+        set({
+          loading: true,
+          selectedNodeId: null,
+          selectedEdgeId: null,
+          inspectorOpen: false,
+          modelPickerNodeId: null,
+          hoveredGroupId: null,
+        });
+        try {
+          const detail = await api.getDiagram(diagramId);
+          set({
+            activeDiagram: detail.diagram,
+            breadcrumbs: detail.breadcrumbs,
+            nodes: toStudioNodes(detail.nodes),
+            edges: toStudioEdges(detail.edges),
+            saveStatus: 'saved',
+          });
+          useStudioStore.temporal.getState().clear();
+        } catch (err) {
+          get().showToast((err as Error).message, 'error');
+        } finally {
+          set({ loading: false });
+        }
+      },
+
+      createDiagram: async (title, parentDiagramId = null, linkFromNodeId = null) => {
+        const { diagram } = await api.createDiagram({
+          title,
+          parent_diagram_id: parentDiagramId,
+          link_from_node_id: linkFromNodeId,
+        });
+
+        if (linkFromNodeId) {
+          set({
+            nodes: get().nodes.map((n) =>
+              n.id === linkFromNodeId
+                ? { ...n, data: { ...n.data, childDiagramId: diagram.id } }
+                : n
+            ),
+          });
+        }
+
+        await get().refreshDiagrams();
+        get().showToast(`Created "${diagram.title}"`, 'success');
+        return diagram;
+      },
+
+      renameDiagram: async (diagramId, title) => {
+        const { diagram } = await api.renameDiagram(diagramId, { title });
+        await get().refreshDiagrams();
+        if (get().activeDiagram?.id === diagramId) {
+          set({
+            activeDiagram: diagram,
+            breadcrumbs: get().breadcrumbs.map((b) =>
+              b.id === diagramId ? { ...b, title: diagram.title } : b
+            ),
+          });
+        }
+        get().showToast('Diagram renamed', 'success');
+      },
+
+      deleteDiagram: async (diagramId) => {
+        await api.deleteDiagram(diagramId);
+        await get().refreshDiagrams();
+        const remaining = get().diagrams;
+        if (get().activeDiagram?.id === diagramId) {
+          if (remaining.length > 0) {
+            await get().openDiagram(remaining[0].id);
+          } else {
+            const fresh = await get().createDiagram('New Architecture');
+            await get().openDiagram(fresh.id);
+          }
+        }
+        get().showToast('Diagram deleted', 'info');
+      },
+
+      onNodesChange: (changes) => {
+        const prev = get().nodes;
+        let next = applyNodeChanges(changes, prev);
+
+        // Spec rule: Dragging any node manually automatically sets is_pinned = 1
+        const finishedDragIds = new Set<string>();
+        for (const c of changes) {
+          if (c.type === 'position' && c.dragging === false) {
+            finishedDragIds.add(c.id);
+          }
+        }
+        if (finishedDragIds.size > 0) {
+          next = next.map((node) =>
+            finishedDragIds.has(node.id) && !node.data.isPinned
+              ? { ...node, data: { ...node.data, isPinned: true } }
+              : node
+          );
+        }
+
+        const meaningfulChange = changes.some(
+          (c) => c.type === 'position' || c.type === 'remove' || c.type === 'dimensions'
+        );
+        set({ nodes: next });
+        if (meaningfulChange) {
+          const shouldSave = changes.some(
+            (c) =>
+              c.type === 'remove' ||
+              (c.type === 'position' && c.dragging === false) ||
+              (c.type === 'dimensions' && c.resizing === false)
+          );
+          if (shouldSave) {
+            scheduleAutoSave(get, set);
+          }
+        }
+      },
+
+      onEdgesChange: (changes) => {
+        const next = applyEdgeChanges(changes, get().edges);
+        set({ edges: next });
+        if (changes.some((c) => c.type === 'remove')) {
+          scheduleAutoSave(get, set);
+        }
+      },
+
+      onConnect: (connection) => {
+        const newEdge: StudioEdge = {
+          id: `edge-${crypto.randomUUID().slice(0, 10)}`,
+          source: connection.source,
+          target: connection.target,
+          sourceHandle: connection.sourceHandle || undefined,
+          targetHandle: connection.targetHandle || undefined,
+          type: 'architecture',
+          animated: false,
+          markerEnd: {
+            type: MarkerType.ArrowClosed,
+            width: 14,
+            height: 14,
+            color: '#64748B',
+          },
+          data: {
+            sourceKind: 'manual',
+          },
+        };
+        set({
+          edges: addEdge(newEdge, get().edges),
+          selectedEdgeId: newEdge.id,
+          selectedNodeId: null,
+          inspectorOpen: true,
+        });
+        scheduleAutoSave(get, set);
+      },
+
+      setActiveTool: (tool) =>
+        set({
+          activeTool: tool,
+          modelPickerNodeId: null,
+          hoveredGroupId: null,
+        }),
+
+      setSelection: (nodeId, edgeId, openInspector) => {
+        const nextInspector =
+          openInspector !== undefined
+            ? openInspector
+            : edgeId !== null
+              ? true
+              : nodeId === null
+                ? false
+                : get().inspectorOpen;
+        set({
+          selectedNodeId: nodeId,
+          selectedEdgeId: edgeId,
+          inspectorOpen: nextInspector,
+          ...(nodeId === null ? { modelPickerNodeId: null } : {}),
+        });
+      },
+
+      setInspectorOpen: (open) => set({ inspectorOpen: open }),
+
+      openInspectorForNode: (nodeId) =>
+        set({
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+          inspectorOpen: true,
+          modelPickerNodeId: null,
+        }),
+
+      setModelPickerNodeId: (nodeId) => set({ modelPickerNodeId: nodeId }),
+      setHoveredGroupId: (groupId) => set({ hoveredGroupId: groupId }),
+      setSidebarOpen: (open) => set({ sidebarOpen: open }),
+      setSidebarTab: (tab) => set({ sidebarTab: tab }),
+      setSyncModalOpen: (open) => set({ syncModalOpen: open }),
+      setReelModalOpen: (open) => set({ reelModalOpen: open }),
+
+      showToast: (text, kind = 'info') => {
+        toastCounter += 1;
+        const id = toastCounter;
+        set({ toast: { id, kind, text } });
+        setTimeout(() => {
+          if (get().toast?.id === id) {
+            set({ toast: null });
+          }
+        }, 3600);
+      },
+      clearToast: () => set({ toast: null }),
+
+      createPlaceholderNode: (nodeType, bounds, parentNodeId = null) => {
+        const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const width = Math.max(Math.round(bounds.width), nodeType === 'group' ? 220 : 148);
+        const height = Math.max(Math.round(bounds.height), nodeType === 'group' ? 130 : 54);
+
+        const placeholder: StudioNode = {
+          id: nodeId,
+          type: nodeType,
+          position: { x: Math.round(bounds.x), y: Math.round(bounds.y) },
+          parentId: parentNodeId || undefined,
+          width,
+          height,
+          style: { width, height },
+          selected: true,
+          data: {
+            nodeType,
+            componentId: null,
+            component: null,
+            childDiagramId: null,
+            isPinned: true,
+            isPlaceholder: true,
+          },
+        };
+
+        const cleared = get().nodes.map((n) => (n.selected ? { ...n, selected: false } : n));
+        set({
+          nodes: sortNodesTopologically([...cleared, placeholder]),
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+          inspectorOpen: false,
+          modelPickerNodeId: nodeId,
+          activeTool: 'select',
+          hoveredGroupId: null,
+        });
+        scheduleAutoSave(get, set);
+        return nodeId;
+      },
+
+      bindNodeToComponent: (nodeId, component) => {
+        set({
+          nodes: get().nodes.map((n) =>
+            n.id === nodeId
+              ? {
+                  ...n,
+                  data: {
+                    ...n.data,
+                    componentId: component.id,
+                    component,
+                    isPlaceholder: false,
+                  },
+                }
+              : n
+          ),
+          modelPickerNodeId: null,
+        });
+        void get().saveCanvasNow().then(() => get().refreshInventory());
+      },
+
+      createAndBindComponent: async (nodeId, payload) => {
+        const targetNode = get().nodes.find((n) => n.id === nodeId);
+        const isGroup = targetNode?.data.nodeType === 'group';
+        const meta: ComponentMetadata = {
+          tags: { env: 'prod' },
+          ...(isGroup ? { groupKind: payload.groupKind || 'boundary' } : {}),
+        };
+
+        const { component } = await api.createComponent({
+          name: payload.name.trim() || 'Azure Resource',
+          icon_id: payload.iconId || (isGroup ? 'resource-groups' : 'generic-azure'),
+          service_type: payload.serviceType ?? null,
+          sku: payload.sku ?? null,
+          region: payload.region ?? 'eastus2',
+          metadata_json: serializeMetadata(meta),
+        });
+
+        set({
+          nodes: get().nodes.map((n) =>
+            n.id === nodeId
+              ? {
+                  ...n,
+                  data: {
+                    ...n.data,
+                    componentId: component.id,
+                    component: { ...component, usage_count: 1 },
+                    isPlaceholder: false,
+                  },
+                }
+              : n
+          ),
+          modelPickerNodeId: null,
+        });
+        await get().saveCanvasNow();
+        await get().refreshInventory();
+      },
+
+      duplicateNode: (nodeId, asPlaceholder = true) => {
+        const source = get().nodes.find((n) => n.id === nodeId);
+        if (!source) return null;
+        const dims = getNodeDimensions(source);
+        const nextId = `node-${crypto.randomUUID().slice(0, 10)}`;
+
+        const copy: StudioNode = {
+          id: nextId,
+          type: source.type,
+          position: {
+            x: Math.round(source.position.x + dims.width + 24),
+            y: Math.round(source.position.y),
+          },
+          parentId: source.parentId,
+          width: dims.width,
+          height: dims.height,
+          style: { width: dims.width, height: dims.height },
+          selected: true,
+          data: asPlaceholder && source.data.nodeType !== 'note'
+            ? {
+                nodeType: source.data.nodeType,
+                componentId: null,
+                component: null,
+                childDiagramId: null,
+                isPinned: true,
+                isPlaceholder: true,
+              }
+            : {
+                ...source.data,
+                childDiagramId: null,
+                isPinned: true,
+              },
+        };
+
+        const cleared = get().nodes.map((n) => (n.selected ? { ...n, selected: false } : n));
+        set({
+          nodes: sortNodesTopologically([...cleared, copy]),
+          selectedNodeId: nextId,
+          selectedEdgeId: null,
+          modelPickerNodeId: copy.data.isPlaceholder ? nextId : null,
+        });
+        scheduleAutoSave(get, set);
+        return nextId;
+      },
+
+      reparentNodeOnDragStop: (nodeId) => {
+        const allNodes = get().nodes;
+        const target = allNodes.find((n) => n.id === nodeId);
+        if (!target) {
+          set({ hoveredGroupId: null });
+          return;
+        }
+
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        const abs = getAbsolutePosition(target, nodeById);
+        const dims = getNodeDimensions(target);
+        const center = { x: abs.x + dims.width / 2, y: abs.y + dims.height / 2 };
+
+        const enclosing = findDeepestEnclosingGroup(center, allNodes, nodeId);
+        const nextParentId = enclosing?.group.id;
+
+        if (nextParentId === target.parentId) {
+          set({ hoveredGroupId: null });
+          return;
+        }
+
+        const nextPos = enclosing
+          ? {
+              x: Math.round(abs.x - enclosing.groupAbsPos.x),
+              y: Math.round(abs.y - enclosing.groupAbsPos.y),
+            }
+          : {
+              x: Math.round(abs.x),
+              y: Math.round(abs.y),
+            };
+
+        const updated = allNodes.map((n) =>
+          n.id === nodeId
+            ? {
+                ...n,
+                parentId: nextParentId,
+                position: nextPos,
+                data: { ...n.data, isPinned: true },
+              }
+            : n
+        );
+
+        set({
+          nodes: sortNodesTopologically(updated),
+          hoveredGroupId: null,
+        });
+        scheduleAutoSave(get, set);
+      },
+
+      addServiceFromPalette: async (icon, position, parentNodeId = null) => {
+        const isGroup =
+          icon.id === 'virtual-networks' ||
+          icon.id === 'resource-groups' ||
+          icon.id === 'subscriptions' ||
+          icon.id === 'subnet';
+
+        const meta: ComponentMetadata = {
+          tags: { env: 'prod' },
+          ...(isGroup
+            ? {
+                groupKind:
+                  icon.id === 'virtual-networks'
+                    ? 'vnet'
+                    : icon.id === 'resource-groups'
+                      ? 'resource-group'
+                      : icon.id === 'subscriptions'
+                        ? 'subscription'
+                        : 'subnet',
+              }
+            : {}),
+        };
+
+        const { component } = await api.createComponent({
+          name: icon.name,
+          icon_id: icon.id,
+          service_type: icon.serviceType,
+          region: 'eastus2',
+          metadata_json: serializeMetadata(meta),
+        });
+
+        const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const nodeType = isGroup ? 'group' : 'service';
+        const width = isGroup ? 460 : 196;
+        const height = isGroup ? 280 : 68;
+        const newNode: StudioNode = {
+          id: nodeId,
+          type: nodeType,
+          position: { x: Math.round(position.x), y: Math.round(position.y) },
+          parentId: parentNodeId || undefined,
+          width,
+          height,
+          style: { width, height },
+          data: {
+            nodeType,
+            componentId: component.id,
+            component: { ...component, usage_count: 1 },
+            childDiagramId: null,
+            isPinned: false,
+            isPlaceholder: false,
+          },
+        };
+
+        set({
+          nodes: sortNodesTopologically([...get().nodes, newNode]),
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+        });
+        await get().saveCanvasNow();
+        await get().refreshInventory();
+      },
+
+      addComponentFromInventory: (component, position, parentNodeId = null) => {
+        const isGroup =
+          component.icon_id === 'virtual-networks' ||
+          component.icon_id === 'resource-groups' ||
+          component.icon_id === 'subscriptions' ||
+          component.icon_id === 'subnet';
+
+        const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const nodeType = isGroup ? 'group' : 'service';
+        const width = isGroup ? 460 : 196;
+        const height = isGroup ? 280 : 68;
+        const newNode: StudioNode = {
+          id: nodeId,
+          type: nodeType,
+          position: { x: Math.round(position.x), y: Math.round(position.y) },
+          parentId: parentNodeId || undefined,
+          width,
+          height,
+          style: { width, height },
+          data: {
+            nodeType,
+            componentId: component.id,
+            component,
+            childDiagramId: null,
+            isPinned: false,
+            isPlaceholder: false,
+          },
+        };
+
+        set({
+          nodes: sortNodesTopologically([...get().nodes, newNode]),
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+        });
+        void get().saveCanvasNow().then(() => get().refreshInventory());
+      },
+
+      addGroupNode: async (position, kind = 'vnet', name, size, parentNodeId = null) => {
+        const iconByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          subscription: 'subscriptions',
+          'resource-group': 'resource-groups',
+          vnet: 'virtual-networks',
+          subnet: 'subnet',
+          zone: 'availability-sets',
+          boundary: 'resource-groups',
+        };
+        const labelByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          subscription: 'sub-production',
+          'resource-group': 'rg-workload-prod',
+          vnet: 'vnet-spoke-prod',
+          subnet: 'snet-app-tier',
+          zone: 'Availability Zone 1',
+          boundary: 'Trust Boundary',
+        };
+
+        const { component } = await api.createComponent({
+          name: name || labelByKind[kind],
+          icon_id: iconByKind[kind] || 'resource-groups',
+          service_type:
+            kind === 'vnet'
+              ? 'microsoft.network/virtualnetworks'
+              : kind === 'resource-group'
+                ? 'microsoft.resources/resourcegroups'
+                : 'microsoft.resources/boundary',
+          sku: kind === 'vnet' ? '10.10.0.0/16' : null,
+          region: 'eastus2',
+          metadata_json: serializeMetadata({ groupKind: kind }),
+        });
+
+        const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const width = size?.width ?? 480;
+        const height = size?.height ?? 300;
+        const groupNode: StudioNode = {
+          id: nodeId,
+          type: 'group',
+          position: { x: Math.round(position.x), y: Math.round(position.y) },
+          parentId: parentNodeId || undefined,
+          width,
+          height,
+          style: { width, height },
+          data: {
+            nodeType: 'group',
+            componentId: component.id,
+            component: { ...component, usage_count: 1 },
+            childDiagramId: null,
+            isPinned: false,
+            isPlaceholder: false,
+          },
+        };
+
+        set({
+          nodes: sortNodesTopologically([...get().nodes, groupNode]),
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+        });
+        await get().saveCanvasNow();
+        await get().refreshInventory();
+      },
+
+      addNoteNode: async (position, size, parentNodeId = null) => {
+        const { component } = await api.createComponent({
+          name: 'Note',
+          icon_id: 'generic-azure',
+          service_type: 'studio.note',
+          metadata_json: serializeMetadata({
+            notes: 'Capture architecture notes, constraints, or callouts here.',
+            tone: 'amber',
+          }),
+        });
+
+        const nodeId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const width = size?.width ?? 232;
+        const height = size?.height ?? 112;
+        const noteNode: StudioNode = {
+          id: nodeId,
+          type: 'note',
+          position: { x: Math.round(position.x), y: Math.round(position.y) },
+          parentId: parentNodeId || undefined,
+          width,
+          height,
+          style: { width, height },
+          data: {
+            nodeType: 'note',
+            componentId: component.id,
+            component,
+            childDiagramId: null,
+            isPinned: true,
+            isPlaceholder: false,
+          },
+        };
+
+        set({
+          nodes: sortNodesTopologically([...get().nodes, noteNode]),
+          selectedNodeId: nodeId,
+          selectedEdgeId: null,
+          inspectorOpen: true,
+          activeTool: 'select',
+        });
+        await get().saveCanvasNow();
+      },
+
+      updateComponent: async (componentId, patch) => {
+        set({
+          nodes: get().nodes.map((n) =>
+            n.data.componentId === componentId && n.data.component
+              ? {
+                  ...n,
+                  data: {
+                    ...n.data,
+                    component: { ...n.data.component, ...patch },
+                  },
+                }
+              : n
+          ),
+          inventory: get().inventory.map((c) => (c.id === componentId ? { ...c, ...patch } : c)),
+        });
+
+        try {
+          const { component } = await api.updateComponent(componentId, patch);
+          set({
+            nodes: get().nodes.map((n) =>
+              n.data.componentId === componentId
+                ? { ...n, data: { ...n.data, component } }
+                : n
+            ),
+            inventory: get().inventory.map((c) => (c.id === componentId ? component : c)),
+          });
+        } catch (err) {
+          get().showToast((err as Error).message, 'error');
+        }
+      },
+
+      updateNodePlacement: (nodeId, patch) => {
+        const updated = get().nodes.map((n) => {
+          if (n.id !== nodeId) return n;
+          const nextParentId = 'parentId' in patch ? patch.parentId : n.parentId;
+          return {
+            ...n,
+            position: patch.position ?? n.position,
+            parentId: nextParentId,
+            data: {
+              ...n.data,
+              isPinned: patch.isPinned !== undefined ? patch.isPinned : n.data.isPinned,
+              childDiagramId:
+                patch.childDiagramId !== undefined ? patch.childDiagramId : n.data.childDiagramId,
+            },
+          };
+        });
+        set({ nodes: sortNodesTopologically(updated) });
+        scheduleAutoSave(get, set);
+      },
+
+      removeNodeFromDiagram: (nodeId) => {
+        const allNodes = get().nodes;
+        const removedNode = allNodes.find((n) => n.id === nodeId);
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        const removedAbs = removedNode ? getAbsolutePosition(removedNode, nodeById) : { x: 0, y: 0 };
+
+        const nextNodes = allNodes
+          .filter((n) => n.id !== nodeId)
+          .map((n) => {
+            if (n.parentId === nodeId && removedNode) {
+              return {
+                ...n,
+                parentId: removedNode.parentId,
+                position: {
+                  x: n.position.x + (removedNode.parentId ? removedNode.position.x : removedAbs.x),
+                  y: n.position.y + (removedNode.parentId ? removedNode.position.y : removedAbs.y),
+                },
+              };
+            }
+            return n;
+          });
+        const nextEdges = get().edges.filter((e) => e.source !== nodeId && e.target !== nodeId);
+        set({
+          nodes: sortNodesTopologically(nextNodes),
+          edges: nextEdges,
+          selectedNodeId: get().selectedNodeId === nodeId ? null : get().selectedNodeId,
+          modelPickerNodeId: get().modelPickerNodeId === nodeId ? null : get().modelPickerNodeId,
+          inspectorOpen: get().selectedNodeId === nodeId ? false : get().inspectorOpen,
+        });
+        void get().saveCanvasNow().then(() => get().refreshInventory());
+      },
+
+      deleteComponentEverywhere: async (componentId) => {
+        await api.deleteComponent(componentId);
+        const removedIds = new Set(
+          get()
+            .nodes.filter((n) => n.data.componentId === componentId)
+            .map((n) => n.id)
+        );
+        set({
+          nodes: get().nodes.filter((n) => !removedIds.has(n.id)),
+          edges: get().edges.filter(
+            (e) => !removedIds.has(e.source) && !removedIds.has(e.target)
+          ),
+          inventory: get().inventory.filter((c) => c.id !== componentId),
+          selectedNodeId: null,
+          inspectorOpen: false,
+          modelPickerNodeId: null,
+        });
+        get().showToast('Deleted component from all diagrams', 'info');
+      },
+
+      updateEdge: (edgeId, patch) => {
+        set({
+          edges: get().edges.map((e) =>
+            e.id === edgeId
+              ? {
+                  ...e,
+                  label: patch.label !== undefined ? patch.label || undefined : e.label,
+                  animated: patch.animated !== undefined ? patch.animated : e.animated,
+                }
+              : e
+          ),
+        });
+        scheduleAutoSave(get, set);
+      },
+
+      reverseEdge: (edgeId) => {
+        set({
+          edges: get().edges.map((e) =>
+            e.id === edgeId
+              ? {
+                  ...e,
+                  source: e.target,
+                  target: e.source,
+                  sourceHandle: e.targetHandle,
+                  targetHandle: e.sourceHandle,
+                }
+              : e
+          ),
+        });
+        scheduleAutoSave(get, set);
+      },
+
+      deleteEdge: (edgeId) => {
+        set({
+          edges: get().edges.filter((e) => e.id !== edgeId),
+          selectedEdgeId: get().selectedEdgeId === edgeId ? null : get().selectedEdgeId,
+          inspectorOpen: get().selectedEdgeId === edgeId ? false : get().inspectorOpen,
+        });
+        scheduleAutoSave(get, set);
+      },
+
+      runAutoLayout: async (direction = 'RIGHT') => {
+        set({ isLayouting: true });
+        try {
+          const nextNodes = await computeElkLayout(get().nodes, get().edges, direction);
+          set({ nodes: sortNodesTopologically(nextNodes) });
+          await get().saveCanvasNow();
+          const pinnedCount = nextNodes.filter((n) => n.data.isPinned).length;
+          get().showToast(
+            pinnedCount > 0
+              ? `ELK layout applied (${pinnedCount} pinned node${pinnedCount > 1 ? 's' : ''} preserved)`
+              : 'ELK auto-layout applied',
+            'success'
+          );
+        } catch (err) {
+          get().showToast(`Auto-layout failed: ${(err as Error).message}`, 'error');
+        } finally {
+          set({ isLayouting: false });
+        }
+      },
+
+      saveCanvasNow: async () => {
+        const active = get().activeDiagram;
+        if (!active) return;
+        if (saveTimer) {
+          clearTimeout(saveTimer);
+          saveTimer = null;
+        }
+        set({ saveStatus: 'saving' });
+        try {
+          await api.saveCanvas(active.id, toSavePayload(get().nodes, get().edges));
+          set({ saveStatus: 'saved' });
+        } catch (err) {
+          set({ saveStatus: 'error' });
+          get().showToast(`Save failed: ${(err as Error).message}`, 'error');
+        }
+      },
+    }),
+    {
+      limit: 50,
+      partialize: (state) => ({
+        nodes: state.nodes,
+        edges: state.edges,
+      }),
+      equality: (past, curr) => {
+        if (past.nodes.length !== curr.nodes.length || past.edges.length !== curr.edges.length) {
+          return false;
+        }
+        for (let i = 0; i < past.nodes.length; i++) {
+          const a = past.nodes[i];
+          const b = curr.nodes[i];
+          if (
+            a.id !== b.id ||
+            a.position.x !== b.position.x ||
+            a.position.y !== b.position.y ||
+            a.width !== b.width ||
+            a.height !== b.height ||
+            a.parentId !== b.parentId ||
+            a.data.componentId !== b.data.componentId ||
+            a.data.isPinned !== b.data.isPinned ||
+            a.data.childDiagramId !== b.data.childDiagramId
+          ) {
+            return false;
+          }
+        }
+        for (let i = 0; i < past.edges.length; i++) {
+          const a = past.edges[i];
+          const b = curr.edges[i];
+          if (
+            a.id !== b.id ||
+            a.source !== b.source ||
+            a.target !== b.target ||
+            a.sourceHandle !== b.sourceHandle ||
+            a.targetHandle !== b.targetHandle ||
+            a.label !== b.label ||
+            a.animated !== b.animated
+          ) {
+            return false;
+          }
+        }
+        return true;
+      },
+    }
+  )
+);

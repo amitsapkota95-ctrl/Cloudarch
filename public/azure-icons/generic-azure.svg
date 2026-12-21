@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="azGenericGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3CCBF4"/>
+      <stop offset="55%" stop-color="#0078D4"/>
+      <stop offset="100%" stop-color="#005BA1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="url(#azGenericGrad)" fill-opacity="0.12" stroke="#0078D4" stroke-width="1.5"/>
+  <path d="M19.5 33H33.5C36.5376 33 39 30.5376 39 27.5C39 24.6641 36.854 22.3304 34.0953 22.0322C33.3635 17.4827 29.4239 14 24.6667 14C19.6537 14 15.5419 17.8617 15.1489 22.7755C12.2392 23.3831 10 25.9631 10 29.05C10 31.2315 11.7685 33 13.95 33H19.5Z" fill="url(#azGenericGrad)"/>
+  <circle cx="24" cy="25" r="2.25" fill="#FFFFFF"/>
+</svg>

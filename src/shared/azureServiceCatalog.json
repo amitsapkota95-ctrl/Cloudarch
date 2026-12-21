@@ -1,0 +1,305 @@
+{
+  "bySlug": {
+    "virtual-machine": {
+      "serviceType": "microsoft.compute/virtualmachines",
+      "aliases": ["vm", "compute", "iaas", "ec2", "server"]
+    },
+    "vm-scale-sets": {
+      "serviceType": "microsoft.compute/virtualmachinescalesets",
+      "aliases": ["vmss", "scaleset", "autoscaling"]
+    },
+    "kubernetes-services": {
+      "serviceType": "microsoft.containerservice/managedclusters",
+      "aliases": ["aks", "k8s", "kubernetes", "cluster", "containers"]
+    },
+    "worker-container-app": {
+      "serviceType": "microsoft.app/containerapps",
+      "aliases": ["aca", "container apps", "serverless containers"]
+    },
+    "container-apps-environments": {
+      "serviceType": "microsoft.app/managedenvironments",
+      "aliases": ["aca env", "container apps env"]
+    },
+    "container-instances": {
+      "serviceType": "microsoft.containerinstance/containergroups",
+      "aliases": ["aci", "container group"]
+    },
+    "container-registries": {
+      "serviceType": "microsoft.containerregistry/registries",
+      "aliases": ["acr", "docker registry", "oci"]
+    },
+    "app-services": {
+      "serviceType": "microsoft.web/sites",
+      "aliases": ["webapp", "web app", "app service", "paas"]
+    },
+    "app-service-plans": {
+      "serviceType": "microsoft.web/serverfarms",
+      "aliases": ["asp", "serverfarm", "hosting plan"]
+    },
+    "function-apps": {
+      "serviceType": "microsoft.web/sites/functions",
+      "aliases": ["functions", "func", "serverless", "lambda"]
+    },
+    "static-apps": {
+      "serviceType": "microsoft.web/staticsites",
+      "aliases": ["swa", "static web app"]
+    },
+    "virtual-networks": {
+      "serviceType": "microsoft.network/virtualnetworks",
+      "aliases": ["vnet", "vpc", "network"]
+    },
+    "subnet": {
+      "serviceType": "microsoft.network/virtualnetworks/subnets",
+      "aliases": ["subnet", "snet", "cidr"]
+    },
+    "application-gateways": {
+      "serviceType": "microsoft.network/applicationgateways",
+      "aliases": ["appgw", "agw", "waf", "l7 lb"]
+    },
+    "front-door-and-cdn-profiles": {
+      "serviceType": "microsoft.cdn/profiles",
+      "aliases": ["afd", "front door", "cdn", "edge"]
+    },
+    "firewalls": {
+      "serviceType": "microsoft.network/azurefirewalls",
+      "aliases": ["afw", "firewall", "azfw", "egress"]
+    },
+    "load-balancers": {
+      "serviceType": "microsoft.network/loadbalancers",
+      "aliases": ["lb", "ilb", "alb", "l4"]
+    },
+    "private-endpoints": {
+      "serviceType": "microsoft.network/privateendpoints",
+      "aliases": ["pe", "private link", "privatelink"]
+    },
+    "private-link": {
+      "serviceType": "microsoft.network/privatelinkservices",
+      "aliases": ["pls", "private link service"]
+    },
+    "bastions": {
+      "serviceType": "microsoft.network/bastionhosts",
+      "aliases": ["bastion", "jumpbox", "ssh", "rdp"]
+    },
+    "virtual-network-gateways": {
+      "serviceType": "microsoft.network/virtualnetworkgateways",
+      "aliases": ["vng", "vpn", "expressroute gateway"]
+    },
+    "expressroute-circuits": {
+      "serviceType": "microsoft.network/expressroutecircuits",
+      "aliases": ["er", "expressroute", "hybrid"]
+    },
+    "network-security-groups": {
+      "serviceType": "microsoft.network/networksecuritygroups",
+      "aliases": ["nsg", "security group", "acl"]
+    },
+    "nat": {
+      "serviceType": "microsoft.network/natgateways",
+      "aliases": ["nat", "natgw", "outbound"]
+    },
+    "dns-zones": {
+      "serviceType": "microsoft.network/dnszones",
+      "aliases": ["dns", "zone", "public dns"]
+    },
+    "dns-private-resolver": {
+      "serviceType": "microsoft.network/dnsresolvers",
+      "aliases": ["private dns", "resolver"]
+    },
+    "public-ip-addresses": {
+      "serviceType": "microsoft.network/publicipaddresses",
+      "aliases": ["pip", "public ip"]
+    },
+    "network-interfaces": {
+      "serviceType": "microsoft.network/networkinterfaces",
+      "aliases": ["nic", "vnic"]
+    },
+    "route-tables": {
+      "serviceType": "microsoft.network/routetables",
+      "aliases": ["udr", "route table"]
+    },
+    "traffic-manager-profiles": {
+      "serviceType": "microsoft.network/trafficmanagerprofiles",
+      "aliases": ["tm", "traffic manager", "gslb"]
+    },
+    "web-application-firewall-policies-waf": {
+      "serviceType": "microsoft.network/applicationgatewaywebapplicationfirewallpolicies",
+      "aliases": ["waf", "waf policy"]
+    },
+    "storage-accounts": {
+      "serviceType": "microsoft.storage/storageaccounts",
+      "aliases": ["st", "blob", "adls", "storage", "files", "queue"]
+    },
+    "disks": {
+      "serviceType": "microsoft.compute/disks",
+      "aliases": ["managed disk", "ssd", "pv"]
+    },
+    "sql-database": {
+      "serviceType": "microsoft.sql/servers/databases",
+      "aliases": ["sqldb", "mssql", "azure sql"]
+    },
+    "sql-server": {
+      "serviceType": "microsoft.sql/servers",
+      "aliases": ["sql", "sql server"]
+    },
+    "sql-managed-instance": {
+      "serviceType": "microsoft.sql/managedinstances",
+      "aliases": ["sqlmi", "managed instance"]
+    },
+    "azure-cosmos-db": {
+      "serviceType": "microsoft.documentdb/databaseaccounts",
+      "aliases": ["cosmos", "cosmosdb", "nosql", "mongo"]
+    },
+    "azure-database-postgresql-server": {
+      "serviceType": "microsoft.dbforpostgresql/flexibleservers",
+      "aliases": ["postgres", "postgresql", "pg", "psql"]
+    },
+    "azure-database-mysql-server": {
+      "serviceType": "microsoft.dbformysql/flexibleservers",
+      "aliases": ["mysql"]
+    },
+    "cache-redis": {
+      "serviceType": "microsoft.cache/redis",
+      "aliases": ["redis", "cache", "in-memory"]
+    },
+    "key-vaults": {
+      "serviceType": "microsoft.keyvault/vaults",
+      "aliases": ["kv", "keyvault", "secrets", "kms", "certs"]
+    },
+    "api-management-services": {
+      "serviceType": "microsoft.apimanagement/service",
+      "aliases": ["apim", "api gateway", "api management"]
+    },
+    "azure-service-bus": {
+      "serviceType": "microsoft.servicebus/namespaces",
+      "aliases": ["sb", "servicebus", "queue", "topic", "mq"]
+    },
+    "event-hubs": {
+      "serviceType": "microsoft.eventhub/namespaces",
+      "aliases": ["eh", "eventhub", "kafka", "streaming"]
+    },
+    "event-grid-topics": {
+      "serviceType": "microsoft.eventgrid/topics",
+      "aliases": ["eg", "eventgrid", "pubsub"]
+    },
+    "logic-apps": {
+      "serviceType": "microsoft.logic/workflows",
+      "aliases": ["logic", "workflow", "integration"]
+    },
+    "data-factories": {
+      "serviceType": "microsoft.datafactory/factories",
+      "aliases": ["adf", "data factory", "etl", "pipeline"]
+    },
+    "azure-synapse-analytics": {
+      "serviceType": "microsoft.synapse/workspaces",
+      "aliases": ["synapse", "dwh", "analytics"]
+    },
+    "azure-databricks": {
+      "serviceType": "microsoft.databricks/workspaces",
+      "aliases": ["databricks", "spark", "lakehouse"]
+    },
+    "azure-openai": {
+      "serviceType": "microsoft.cognitiveservices/accounts",
+      "aliases": ["openai", "aoai", "llm", "gpt", "ai"]
+    },
+    "ai-foundry": {
+      "serviceType": "microsoft.machinelearningservices/workspaces/hub",
+      "aliases": ["foundry", "ai studio", "ai hub"]
+    },
+    "azure-machine-learning": {
+      "serviceType": "microsoft.machinelearningservices/workspaces",
+      "aliases": ["aml", "ml", "machine learning"]
+    },
+    "cognitive-search": {
+      "serviceType": "microsoft.search/searchservices",
+      "aliases": ["ai search", "search", "vector"]
+    },
+    "log-analytics-workspaces": {
+      "serviceType": "microsoft.operationalinsights/workspaces",
+      "aliases": ["law", "log analytics", "logs", "siem"]
+    },
+    "application-insights": {
+      "serviceType": "microsoft.insights/components",
+      "aliases": ["appi", "app insights", "apm", "telemetry", "otel"]
+    },
+    "monitor": {
+      "serviceType": "microsoft.insights/metricalerts",
+      "aliases": ["monitor", "alerts", "metrics", "observability"]
+    },
+    "azure-sentinel": {
+      "serviceType": "microsoft.securityinsights/onboardingstates",
+      "aliases": ["sentinel", "siem", "soar"]
+    },
+    "microsoft-defender-for-cloud": {
+      "serviceType": "microsoft.security/pricings",
+      "aliases": ["defender", "cspm", "security center"]
+    },
+    "entra-id-protection": {
+      "serviceType": "microsoft.aad/domainservices",
+      "aliases": ["entra", "aad", "identity", "idp", "oauth"]
+    },
+    "managed-identities": {
+      "serviceType": "microsoft.managedidentity/userassignedidentities",
+      "aliases": ["mi", "uami", "msi", "identity"]
+    },
+    "resource-groups": {
+      "serviceType": "microsoft.resources/resourcegroups",
+      "aliases": ["rg", "resource group", "group"]
+    },
+    "subscriptions": {
+      "serviceType": "microsoft.resources/subscriptions",
+      "aliases": ["sub", "subscription", "landing zone"]
+    },
+    "management-groups": {
+      "serviceType": "microsoft.management/managementgroups",
+      "aliases": ["mg", "management group", "governance"]
+    },
+    "recovery-services-vaults": {
+      "serviceType": "microsoft.recoveryservices/vaults",
+      "aliases": ["rsv", "backup", "asr", "dr"]
+    },
+    "app-configuration": {
+      "serviceType": "microsoft.appconfiguration/configurationstores",
+      "aliases": ["appcs", "config", "feature flags"]
+    },
+    "signalr": {
+      "serviceType": "microsoft.signalrservice/signalr",
+      "aliases": ["signalr", "websockets", "realtime"]
+    },
+    "automation-accounts": {
+      "serviceType": "microsoft.automation/automationaccounts",
+      "aliases": ["automation", "runbook"]
+    },
+    "ddos-protection-plans": {
+      "serviceType": "microsoft.network/ddosprotectionplans",
+      "aliases": ["ddos"]
+    },
+    "virtual-wans": {
+      "serviceType": "microsoft.network/virtualwans",
+      "aliases": ["vwan", "hub"]
+    },
+    "virtual-wan-hub": {
+      "serviceType": "microsoft.network/virtualhubs",
+      "aliases": ["vhub", "wan hub"]
+    },
+    "azure-devops": {
+      "serviceType": "microsoft.devops/pipelines",
+      "aliases": ["ado", "devops", "ci/cd"]
+    },
+    "iot-hub": {
+      "serviceType": "microsoft.devices/iothubs",
+      "aliases": ["iot", "iothub"]
+    }
+  },
+  "extraServiceTypeToSlug": {
+    "microsoft.network/frontdoors": "front-door-and-cdn-profiles",
+    "microsoft.cdn/profiles/afdendpoints": "front-door-and-cdn-profiles",
+    "microsoft.network/privatednszones": "dns-zones",
+    "microsoft.web/sites/slots": "app-services",
+    "microsoft.sql/servers/elasticpools": "sql-database",
+    "microsoft.dbforpostgresql/servers": "azure-database-postgresql-server",
+    "microsoft.dbformysql/servers": "azure-database-mysql-server",
+    "microsoft.cache/redisenterprise": "cache-redis",
+    "microsoft.network/firewallpolicies": "firewalls",
+    "microsoft.insights/actiongroups": "monitor",
+    "microsoft.operationalinsights/querypacks": "log-analytics-workspaces"
+  }
+}

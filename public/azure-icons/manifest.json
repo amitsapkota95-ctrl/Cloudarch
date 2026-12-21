@@ -1,0 +1,8027 @@
+[
+  {
+    "id": "ai-foundry",
+    "name": "AI Foundry",
+    "aliases": [
+      "ai",
+      "foundry",
+      "ai-machine-learning",
+      "ai studio",
+      "ai hub",
+      "hub"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": "microsoft.machinelearningservices/workspaces/hub",
+    "path": "/azure-icons/ai-machine-learning/ai-foundry.svg"
+  },
+  {
+    "id": "ai-studio",
+    "name": "AI Studio",
+    "aliases": [
+      "ai",
+      "studio",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/ai-studio.svg"
+  },
+  {
+    "id": "anomaly-detector",
+    "name": "Anomaly Detector",
+    "aliases": [
+      "anomaly",
+      "detector",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/anomaly-detector.svg"
+  },
+  {
+    "id": "azure-ai-foundry-iq",
+    "name": "Azure AI Foundry Iq",
+    "aliases": [
+      "azure",
+      "ai",
+      "foundry",
+      "iq",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/azure-ai-foundry-iq.svg"
+  },
+  {
+    "id": "azure-applied-ai-services",
+    "name": "Azure Applied AI Services",
+    "aliases": [
+      "azure",
+      "applied",
+      "ai",
+      "services",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/azure-applied-ai-services.svg"
+  },
+  {
+    "id": "azure-experimentation-studio",
+    "name": "Azure Experimentation Studio",
+    "aliases": [
+      "azure",
+      "experimentation",
+      "studio",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/azure-experimentation-studio.svg"
+  },
+  {
+    "id": "azure-machine-learning",
+    "name": "Azure Machine Learning",
+    "aliases": [
+      "azure",
+      "machine",
+      "learning",
+      "ai-machine-learning",
+      "aml",
+      "ml",
+      "machine learning",
+      "workspaces"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": "microsoft.machinelearningservices/workspaces",
+    "path": "/azure-icons/ai-machine-learning/azure-machine-learning.svg"
+  },
+  {
+    "id": "azure-object-understanding",
+    "name": "Azure Object Understanding",
+    "aliases": [
+      "azure",
+      "object",
+      "understanding",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/azure-object-understanding.svg"
+  },
+  {
+    "id": "azure-openai",
+    "name": "Azure Openai",
+    "aliases": [
+      "azure",
+      "openai",
+      "ai-machine-learning",
+      "aoai",
+      "llm",
+      "gpt",
+      "ai",
+      "accounts"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": "microsoft.cognitiveservices/accounts",
+    "path": "/azure-icons/ai-machine-learning/azure-openai.svg"
+  },
+  {
+    "id": "batch-ai",
+    "name": "Batch AI",
+    "aliases": [
+      "batch",
+      "ai",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/batch-ai.svg"
+  },
+  {
+    "id": "bonsai",
+    "name": "Bonsai",
+    "aliases": [
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/bonsai.svg"
+  },
+  {
+    "id": "bot-services",
+    "name": "Bot Services",
+    "aliases": [
+      "bot",
+      "services",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/bot-services.svg"
+  },
+  {
+    "id": "cognitive-services",
+    "name": "Cognitive Services",
+    "aliases": [
+      "cognitive",
+      "services",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/cognitive-services.svg"
+  },
+  {
+    "id": "cognitive-services-decisions",
+    "name": "Cognitive Services Decisions",
+    "aliases": [
+      "cognitive",
+      "services",
+      "decisions",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/cognitive-services-decisions.svg"
+  },
+  {
+    "id": "computer-vision",
+    "name": "Computer Vision",
+    "aliases": [
+      "computer",
+      "vision",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/computer-vision.svg"
+  },
+  {
+    "id": "content-moderators",
+    "name": "Content Moderators",
+    "aliases": [
+      "content",
+      "moderators",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/content-moderators.svg"
+  },
+  {
+    "id": "content-safety",
+    "name": "Content Safety",
+    "aliases": [
+      "content",
+      "safety",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/content-safety.svg"
+  },
+  {
+    "id": "custom-vision",
+    "name": "Custom Vision",
+    "aliases": [
+      "custom",
+      "vision",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/custom-vision.svg"
+  },
+  {
+    "id": "face-apis",
+    "name": "Face APIs",
+    "aliases": [
+      "face",
+      "apis",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/face-apis.svg"
+  },
+  {
+    "id": "form-recognizers",
+    "name": "Form Recognizers",
+    "aliases": [
+      "form",
+      "recognizers",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/form-recognizers.svg"
+  },
+  {
+    "id": "foundry-agent-service",
+    "name": "Foundry Agent Service",
+    "aliases": [
+      "foundry",
+      "agent",
+      "service",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-agent-service.svg"
+  },
+  {
+    "id": "foundry-application",
+    "name": "Foundry Application",
+    "aliases": [
+      "foundry",
+      "application",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-application.svg"
+  },
+  {
+    "id": "foundry-control-plane",
+    "name": "Foundry Control Plane",
+    "aliases": [
+      "foundry",
+      "control",
+      "plane",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-control-plane.svg"
+  },
+  {
+    "id": "foundry-labs",
+    "name": "Foundry Labs",
+    "aliases": [
+      "foundry",
+      "labs",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-labs.svg"
+  },
+  {
+    "id": "foundry-local",
+    "name": "Foundry Local",
+    "aliases": [
+      "foundry",
+      "local",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-local.svg"
+  },
+  {
+    "id": "foundry-models",
+    "name": "Foundry Models",
+    "aliases": [
+      "foundry",
+      "models",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-models.svg"
+  },
+  {
+    "id": "foundry-project",
+    "name": "Foundry Project",
+    "aliases": [
+      "foundry",
+      "project",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/foundry-project.svg"
+  },
+  {
+    "id": "frd-qa",
+    "name": "Frd Qa",
+    "aliases": [
+      "frd",
+      "qa",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/frd-qa.svg"
+  },
+  {
+    "id": "genomics",
+    "name": "Genomics",
+    "aliases": [
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/genomics.svg"
+  },
+  {
+    "id": "genomics-accounts",
+    "name": "Genomics Accounts",
+    "aliases": [
+      "genomics",
+      "accounts",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/genomics-accounts.svg"
+  },
+  {
+    "id": "immersive-readers",
+    "name": "Immersive Readers",
+    "aliases": [
+      "immersive",
+      "readers",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/immersive-readers.svg"
+  },
+  {
+    "id": "language",
+    "name": "Language",
+    "aliases": [
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/language.svg"
+  },
+  {
+    "id": "language-understanding",
+    "name": "Language Understanding",
+    "aliases": [
+      "language",
+      "understanding",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/language-understanding.svg"
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "aliases": [
+      "machine",
+      "learning",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/machine-learning.svg"
+  },
+  {
+    "id": "machine-learning-studio-classic-web-services",
+    "name": "Machine Learning Studio Classic Web Services",
+    "aliases": [
+      "machine",
+      "learning",
+      "studio",
+      "classic",
+      "web",
+      "services",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/machine-learning-studio-classic-web-services.svg"
+  },
+  {
+    "id": "machine-learning-studio-web-service-plans",
+    "name": "Machine Learning Studio Web Service Plans",
+    "aliases": [
+      "machine",
+      "learning",
+      "studio",
+      "web",
+      "service",
+      "plans",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/machine-learning-studio-web-service-plans.svg"
+  },
+  {
+    "id": "machine-learning-studio-workspaces",
+    "name": "Machine Learning Studio Workspaces",
+    "aliases": [
+      "machine",
+      "learning",
+      "studio",
+      "workspaces",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/machine-learning-studio-workspaces.svg"
+  },
+  {
+    "id": "personalizers",
+    "name": "Personalizers",
+    "aliases": [
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/personalizers.svg"
+  },
+  {
+    "id": "planetary-computer-pro",
+    "name": "Planetary Computer Pro",
+    "aliases": [
+      "planetary",
+      "computer",
+      "pro",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/planetary-computer-pro.svg"
+  },
+  {
+    "id": "qna-makers",
+    "name": "Qna Makers",
+    "aliases": [
+      "qna",
+      "makers",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/qna-makers.svg"
+  },
+  {
+    "id": "serverless-search",
+    "name": "Serverless Search",
+    "aliases": [
+      "serverless",
+      "search",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/serverless-search.svg"
+  },
+  {
+    "id": "speech-services",
+    "name": "Speech Services",
+    "aliases": [
+      "speech",
+      "services",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/speech-services.svg"
+  },
+  {
+    "id": "translator-text",
+    "name": "Translator Text",
+    "aliases": [
+      "translator",
+      "text",
+      "ai-machine-learning"
+    ],
+    "category": "AI + Machine Learning",
+    "serviceType": null,
+    "path": "/azure-icons/ai-machine-learning/translator-text.svg"
+  },
+  {
+    "id": "analysis-services",
+    "name": "Analysis Services",
+    "aliases": [
+      "analysis",
+      "services",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/analysis-services.svg"
+  },
+  {
+    "id": "azure-databricks",
+    "name": "Azure Databricks",
+    "aliases": [
+      "azure",
+      "databricks",
+      "analytics",
+      "spark",
+      "lakehouse",
+      "workspaces"
+    ],
+    "category": "Analytics",
+    "serviceType": "microsoft.databricks/workspaces",
+    "path": "/azure-icons/analytics/azure-databricks.svg"
+  },
+  {
+    "id": "azure-workbooks",
+    "name": "Azure Workbooks",
+    "aliases": [
+      "azure",
+      "workbooks",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/azure-workbooks.svg"
+  },
+  {
+    "id": "data-lake-analytics",
+    "name": "Data Lake Analytics",
+    "aliases": [
+      "data",
+      "lake",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/data-lake-analytics.svg"
+  },
+  {
+    "id": "data-lake-store-gen1",
+    "name": "Data Lake Store Gen1",
+    "aliases": [
+      "data",
+      "lake",
+      "store",
+      "gen1",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/data-lake-store-gen1.svg"
+  },
+  {
+    "id": "endpoint-analytics",
+    "name": "Endpoint Analytics",
+    "aliases": [
+      "endpoint",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/endpoint-analytics.svg"
+  },
+  {
+    "id": "event-hub-clusters",
+    "name": "Event Hub Clusters",
+    "aliases": [
+      "event",
+      "hub",
+      "clusters",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/event-hub-clusters.svg"
+  },
+  {
+    "id": "event-hubs",
+    "name": "Event Hubs",
+    "aliases": [
+      "event",
+      "hubs",
+      "analytics",
+      "eh",
+      "eventhub",
+      "kafka",
+      "streaming",
+      "namespaces"
+    ],
+    "category": "Analytics",
+    "serviceType": "microsoft.eventhub/namespaces",
+    "path": "/azure-icons/analytics/event-hubs.svg"
+  },
+  {
+    "id": "hd-insight-clusters",
+    "name": "Hd Insight Clusters",
+    "aliases": [
+      "hd",
+      "insight",
+      "clusters",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/hd-insight-clusters.svg"
+  },
+  {
+    "id": "log-analytics-workspaces",
+    "name": "Log Analytics Workspaces",
+    "aliases": [
+      "log",
+      "analytics",
+      "workspaces",
+      "law",
+      "log analytics",
+      "logs",
+      "siem"
+    ],
+    "category": "Analytics",
+    "serviceType": "microsoft.operationalinsights/workspaces",
+    "path": "/azure-icons/analytics/log-analytics-workspaces.svg"
+  },
+  {
+    "id": "power-bi-embedded",
+    "name": "Power Bi Embedded",
+    "aliases": [
+      "power",
+      "bi",
+      "embedded",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/power-bi-embedded.svg"
+  },
+  {
+    "id": "power-platform",
+    "name": "Power Platform",
+    "aliases": [
+      "power",
+      "platform",
+      "analytics"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/power-platform.svg"
+  },
+  {
+    "id": "stream-analytics-jobs",
+    "name": "Stream Analytics Jobs",
+    "aliases": [
+      "stream",
+      "analytics",
+      "jobs"
+    ],
+    "category": "Analytics",
+    "serviceType": null,
+    "path": "/azure-icons/analytics/stream-analytics-jobs.svg"
+  },
+  {
+    "id": "app-service-certificates",
+    "name": "App Service Certificates",
+    "aliases": [
+      "app",
+      "service",
+      "certificates",
+      "app-services"
+    ],
+    "category": "App Services",
+    "serviceType": null,
+    "path": "/azure-icons/app-services/app-service-certificates.svg"
+  },
+  {
+    "id": "app-service-domains",
+    "name": "App Service Domains",
+    "aliases": [
+      "app",
+      "service",
+      "domains",
+      "app-services"
+    ],
+    "category": "App Services",
+    "serviceType": null,
+    "path": "/azure-icons/app-services/app-service-domains.svg"
+  },
+  {
+    "id": "app-service-environments",
+    "name": "App Service Environments",
+    "aliases": [
+      "app",
+      "service",
+      "environments",
+      "app-services"
+    ],
+    "category": "App Services",
+    "serviceType": null,
+    "path": "/azure-icons/app-services/app-service-environments.svg"
+  },
+  {
+    "id": "app-service-plans",
+    "name": "App Service Plans",
+    "aliases": [
+      "app",
+      "service",
+      "plans",
+      "app-services",
+      "asp",
+      "serverfarm",
+      "hosting plan",
+      "serverfarms"
+    ],
+    "category": "App Services",
+    "serviceType": "microsoft.web/serverfarms",
+    "path": "/azure-icons/app-services/app-service-plans.svg"
+  },
+  {
+    "id": "cognitive-search",
+    "name": "Cognitive Search",
+    "aliases": [
+      "cognitive",
+      "search",
+      "app-services",
+      "ai search",
+      "vector",
+      "searchservices"
+    ],
+    "category": "App Services",
+    "serviceType": "microsoft.search/searchservices",
+    "path": "/azure-icons/app-services/cognitive-search.svg"
+  },
+  {
+    "id": "notification-hubs",
+    "name": "Notification Hubs",
+    "aliases": [
+      "notification",
+      "hubs",
+      "app-services"
+    ],
+    "category": "App Services",
+    "serviceType": null,
+    "path": "/azure-icons/app-services/notification-hubs.svg"
+  },
+  {
+    "id": "applens",
+    "name": "Applens",
+    "aliases": [
+      "azure-ecosystem"
+    ],
+    "category": "Azure Ecosystem",
+    "serviceType": null,
+    "path": "/azure-icons/azure-ecosystem/applens.svg"
+  },
+  {
+    "id": "azure-hybrid-center",
+    "name": "Azure Hybrid Center",
+    "aliases": [
+      "azure",
+      "hybrid",
+      "center",
+      "azure-ecosystem"
+    ],
+    "category": "Azure Ecosystem",
+    "serviceType": null,
+    "path": "/azure-icons/azure-ecosystem/azure-hybrid-center.svg"
+  },
+  {
+    "id": "collaborative-service",
+    "name": "Collaborative Service",
+    "aliases": [
+      "collaborative",
+      "service",
+      "azure-ecosystem"
+    ],
+    "category": "Azure Ecosystem",
+    "serviceType": null,
+    "path": "/azure-icons/azure-ecosystem/collaborative-service.svg"
+  },
+  {
+    "id": "abs-member",
+    "name": "Abs Member",
+    "aliases": [
+      "abs",
+      "member",
+      "blockchain"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/abs-member.svg"
+  },
+  {
+    "id": "azure-blockchain-service",
+    "name": "Azure Blockchain Service",
+    "aliases": [
+      "azure",
+      "blockchain",
+      "service"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/azure-blockchain-service.svg"
+  },
+  {
+    "id": "azure-token-service",
+    "name": "Azure Token Service",
+    "aliases": [
+      "azure",
+      "token",
+      "service",
+      "blockchain"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/azure-token-service.svg"
+  },
+  {
+    "id": "blockchain-applications",
+    "name": "Blockchain Applications",
+    "aliases": [
+      "blockchain",
+      "applications"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/blockchain-applications.svg"
+  },
+  {
+    "id": "consortium",
+    "name": "Consortium",
+    "aliases": [
+      "blockchain"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/consortium.svg"
+  },
+  {
+    "id": "outbound-connection",
+    "name": "Outbound Connection",
+    "aliases": [
+      "outbound",
+      "connection",
+      "blockchain"
+    ],
+    "category": "Blockchain",
+    "serviceType": null,
+    "path": "/azure-icons/blockchain/outbound-connection.svg"
+  },
+  {
+    "id": "aks-automatic",
+    "name": "AKS Automatic",
+    "aliases": [
+      "aks",
+      "automatic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/aks-automatic.svg"
+  },
+  {
+    "id": "application-group",
+    "name": "Application Group",
+    "aliases": [
+      "application",
+      "group",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/application-group.svg"
+  },
+  {
+    "id": "automanaged-vm",
+    "name": "Automanaged VM",
+    "aliases": [
+      "automanaged",
+      "vm",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/automanaged-vm.svg"
+  },
+  {
+    "id": "availability-sets",
+    "name": "Availability Sets",
+    "aliases": [
+      "availability",
+      "sets",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/availability-sets.svg"
+  },
+  {
+    "id": "azure-compute-galleries",
+    "name": "Azure Compute Galleries",
+    "aliases": [
+      "azure",
+      "compute",
+      "galleries"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/azure-compute-galleries.svg"
+  },
+  {
+    "id": "azure-linux",
+    "name": "Azure Linux",
+    "aliases": [
+      "azure",
+      "linux",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/azure-linux.svg"
+  },
+  {
+    "id": "azure-spring-apps",
+    "name": "Azure Spring Apps",
+    "aliases": [
+      "azure",
+      "spring",
+      "apps",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/azure-spring-apps.svg"
+  },
+  {
+    "id": "cloud-services-classic",
+    "name": "Cloud Services Classic",
+    "aliases": [
+      "cloud",
+      "services",
+      "classic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/cloud-services-classic.svg"
+  },
+  {
+    "id": "compute-fleet",
+    "name": "Compute Fleet",
+    "aliases": [
+      "compute",
+      "fleet"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/compute-fleet.svg"
+  },
+  {
+    "id": "container-services-deprecated",
+    "name": "Container Services Deprecated",
+    "aliases": [
+      "container",
+      "services",
+      "deprecated",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/container-services-deprecated.svg"
+  },
+  {
+    "id": "disk-encryption-sets",
+    "name": "Disk Encryption Sets",
+    "aliases": [
+      "disk",
+      "encryption",
+      "sets",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/disk-encryption-sets.svg"
+  },
+  {
+    "id": "disks",
+    "name": "Disks",
+    "aliases": [
+      "compute",
+      "managed disk",
+      "ssd",
+      "pv"
+    ],
+    "category": "Compute",
+    "serviceType": "microsoft.compute/disks",
+    "path": "/azure-icons/compute/disks.svg"
+  },
+  {
+    "id": "disks-classic",
+    "name": "Disks Classic",
+    "aliases": [
+      "disks",
+      "classic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/disks-classic.svg"
+  },
+  {
+    "id": "disks-snapshots",
+    "name": "Disks Snapshots",
+    "aliases": [
+      "disks",
+      "snapshots",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/disks-snapshots.svg"
+  },
+  {
+    "id": "function-apps",
+    "name": "Function Apps",
+    "aliases": [
+      "function",
+      "apps",
+      "compute",
+      "functions",
+      "func",
+      "serverless",
+      "lambda"
+    ],
+    "category": "Compute",
+    "serviceType": "microsoft.web/sites/functions",
+    "path": "/azure-icons/compute/function-apps.svg"
+  },
+  {
+    "id": "host-groups",
+    "name": "Host Groups",
+    "aliases": [
+      "host",
+      "groups",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/host-groups.svg"
+  },
+  {
+    "id": "host-pools",
+    "name": "Host Pools",
+    "aliases": [
+      "host",
+      "pools",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/host-pools.svg"
+  },
+  {
+    "id": "hosts",
+    "name": "Hosts",
+    "aliases": [
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/hosts.svg"
+  },
+  {
+    "id": "image-definitions",
+    "name": "Image Definitions",
+    "aliases": [
+      "image",
+      "definitions",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/image-definitions.svg"
+  },
+  {
+    "id": "image-templates",
+    "name": "Image Templates",
+    "aliases": [
+      "image",
+      "templates",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/image-templates.svg"
+  },
+  {
+    "id": "image-versions",
+    "name": "Image Versions",
+    "aliases": [
+      "image",
+      "versions",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/image-versions.svg"
+  },
+  {
+    "id": "images",
+    "name": "Images",
+    "aliases": [
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/images.svg"
+  },
+  {
+    "id": "maintenance-configuration",
+    "name": "Maintenance Configuration",
+    "aliases": [
+      "maintenance",
+      "configuration",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/maintenance-configuration.svg"
+  },
+  {
+    "id": "managed-service-fabric",
+    "name": "Managed Service Fabric",
+    "aliases": [
+      "managed",
+      "service",
+      "fabric",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/managed-service-fabric.svg"
+  },
+  {
+    "id": "mesh-applications",
+    "name": "Mesh Applications",
+    "aliases": [
+      "mesh",
+      "applications",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/mesh-applications.svg"
+  },
+  {
+    "id": "metrics-advisor",
+    "name": "Metrics Advisor",
+    "aliases": [
+      "metrics",
+      "advisor",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/metrics-advisor.svg"
+  },
+  {
+    "id": "os-images-classic",
+    "name": "Os Images Classic",
+    "aliases": [
+      "os",
+      "images",
+      "classic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/os-images-classic.svg"
+  },
+  {
+    "id": "restore-points",
+    "name": "Restore Points",
+    "aliases": [
+      "restore",
+      "points",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/restore-points.svg"
+  },
+  {
+    "id": "restore-points-collections",
+    "name": "Restore Points Collections",
+    "aliases": [
+      "restore",
+      "points",
+      "collections",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/restore-points-collections.svg"
+  },
+  {
+    "id": "scheduled-actions",
+    "name": "Scheduled Actions",
+    "aliases": [
+      "scheduled",
+      "actions",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/scheduled-actions.svg"
+  },
+  {
+    "id": "shared-image-galleries",
+    "name": "Shared Image Galleries",
+    "aliases": [
+      "shared",
+      "image",
+      "galleries",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/shared-image-galleries.svg"
+  },
+  {
+    "id": "stage-maps",
+    "name": "Stage Maps",
+    "aliases": [
+      "stage",
+      "maps",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/stage-maps.svg"
+  },
+  {
+    "id": "virtual-machine",
+    "name": "Virtual Machine",
+    "aliases": [
+      "virtual",
+      "machine",
+      "compute",
+      "vm",
+      "iaas",
+      "ec2",
+      "server",
+      "virtualmachines"
+    ],
+    "category": "Compute",
+    "serviceType": "microsoft.compute/virtualmachines",
+    "path": "/azure-icons/compute/virtual-machine.svg"
+  },
+  {
+    "id": "virtual-machines-classic",
+    "name": "Virtual Machines Classic",
+    "aliases": [
+      "virtual",
+      "machines",
+      "classic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/virtual-machines-classic.svg"
+  },
+  {
+    "id": "vm-images-classic",
+    "name": "VM Images Classic",
+    "aliases": [
+      "vm",
+      "images",
+      "classic",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/vm-images-classic.svg"
+  },
+  {
+    "id": "vm-scale-sets",
+    "name": "VM Scale Sets",
+    "aliases": [
+      "vm",
+      "scale",
+      "sets",
+      "compute",
+      "vmss",
+      "scaleset",
+      "autoscaling",
+      "virtualmachinescalesets"
+    ],
+    "category": "Compute",
+    "serviceType": "microsoft.compute/virtualmachinescalesets",
+    "path": "/azure-icons/compute/vm-scale-sets.svg"
+  },
+  {
+    "id": "workspaces",
+    "name": "Workspaces",
+    "aliases": [
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/workspaces.svg"
+  },
+  {
+    "id": "workspaces-00400",
+    "name": "Workspaces 00400",
+    "aliases": [
+      "workspaces",
+      "00400",
+      "compute"
+    ],
+    "category": "Compute",
+    "serviceType": null,
+    "path": "/azure-icons/compute/workspaces-00400.svg"
+  },
+  {
+    "id": "aks-network-policy",
+    "name": "AKS Network Policy",
+    "aliases": [
+      "aks",
+      "network",
+      "policy",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/aks-network-policy.svg"
+  },
+  {
+    "id": "app-services",
+    "name": "App Services",
+    "aliases": [
+      "app",
+      "services",
+      "containers",
+      "webapp",
+      "web app",
+      "app service",
+      "paas",
+      "sites"
+    ],
+    "category": "Containers",
+    "serviceType": "microsoft.web/sites",
+    "path": "/azure-icons/containers/app-services.svg"
+  },
+  {
+    "id": "azure-container-storage",
+    "name": "Azure Container Storage",
+    "aliases": [
+      "azure",
+      "container",
+      "storage",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/azure-container-storage.svg"
+  },
+  {
+    "id": "azure-red-hat-openshift",
+    "name": "Azure Red Hat Openshift",
+    "aliases": [
+      "azure",
+      "red",
+      "hat",
+      "openshift",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/azure-red-hat-openshift.svg"
+  },
+  {
+    "id": "batch-accounts",
+    "name": "Batch Accounts",
+    "aliases": [
+      "batch",
+      "accounts",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/batch-accounts.svg"
+  },
+  {
+    "id": "container-instances",
+    "name": "Container Instances",
+    "aliases": [
+      "container",
+      "instances",
+      "containers",
+      "aci",
+      "container group",
+      "containergroups"
+    ],
+    "category": "Containers",
+    "serviceType": "microsoft.containerinstance/containergroups",
+    "path": "/azure-icons/containers/container-instances.svg"
+  },
+  {
+    "id": "container-registries",
+    "name": "Container Registries",
+    "aliases": [
+      "container",
+      "registries",
+      "containers",
+      "acr",
+      "docker registry",
+      "oci"
+    ],
+    "category": "Containers",
+    "serviceType": "microsoft.containerregistry/registries",
+    "path": "/azure-icons/containers/container-registries.svg"
+  },
+  {
+    "id": "kubernetes-hub",
+    "name": "Kubernetes Hub",
+    "aliases": [
+      "kubernetes",
+      "hub",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/kubernetes-hub.svg"
+  },
+  {
+    "id": "kubernetes-services",
+    "name": "Kubernetes Services",
+    "aliases": [
+      "kubernetes",
+      "services",
+      "containers",
+      "aks",
+      "k8s",
+      "cluster",
+      "managedclusters"
+    ],
+    "category": "Containers",
+    "serviceType": "microsoft.containerservice/managedclusters",
+    "path": "/azure-icons/containers/kubernetes-services.svg"
+  },
+  {
+    "id": "service-fabric-clusters",
+    "name": "Service Fabric Clusters",
+    "aliases": [
+      "service",
+      "fabric",
+      "clusters",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/service-fabric-clusters.svg"
+  },
+  {
+    "id": "service-groups",
+    "name": "Service Groups",
+    "aliases": [
+      "service",
+      "groups",
+      "containers"
+    ],
+    "category": "Containers",
+    "serviceType": null,
+    "path": "/azure-icons/containers/service-groups.svg"
+  },
+  {
+    "id": "azure-cosmos-db",
+    "name": "Azure Cosmos DB",
+    "aliases": [
+      "azure",
+      "cosmos",
+      "db",
+      "databases",
+      "cosmosdb",
+      "nosql",
+      "mongo",
+      "databaseaccounts"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.documentdb/databaseaccounts",
+    "path": "/azure-icons/databases/azure-cosmos-db.svg"
+  },
+  {
+    "id": "azure-data-explorer-clusters",
+    "name": "Azure Data Explorer Clusters",
+    "aliases": [
+      "azure",
+      "data",
+      "explorer",
+      "clusters",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-data-explorer-clusters.svg"
+  },
+  {
+    "id": "azure-database-mariadb-server",
+    "name": "Azure Database Mariadb Server",
+    "aliases": [
+      "azure",
+      "database",
+      "mariadb",
+      "server",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-database-mariadb-server.svg"
+  },
+  {
+    "id": "azure-database-migration-services",
+    "name": "Azure Database Migration Services",
+    "aliases": [
+      "azure",
+      "database",
+      "migration",
+      "services",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-database-migration-services.svg"
+  },
+  {
+    "id": "azure-database-mysql-server",
+    "name": "Azure Database Mysql Server",
+    "aliases": [
+      "azure",
+      "database",
+      "mysql",
+      "server",
+      "databases",
+      "flexibleservers"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.dbformysql/flexibleservers",
+    "path": "/azure-icons/databases/azure-database-mysql-server.svg"
+  },
+  {
+    "id": "azure-database-postgresql-server",
+    "name": "Azure Database Postgresql Server",
+    "aliases": [
+      "azure",
+      "database",
+      "postgresql",
+      "server",
+      "databases",
+      "postgres",
+      "pg",
+      "psql"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.dbforpostgresql/flexibleservers",
+    "path": "/azure-icons/databases/azure-database-postgresql-server.svg"
+  },
+  {
+    "id": "azure-database-postgresql-server-group",
+    "name": "Azure Database Postgresql Server Group",
+    "aliases": [
+      "azure",
+      "database",
+      "postgresql",
+      "server",
+      "group",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-database-postgresql-server-group.svg"
+  },
+  {
+    "id": "azure-documentdb",
+    "name": "Azure Documentdb",
+    "aliases": [
+      "azure",
+      "documentdb",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-documentdb.svg"
+  },
+  {
+    "id": "azure-managed-redis",
+    "name": "Azure Managed Redis",
+    "aliases": [
+      "azure",
+      "managed",
+      "redis",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-managed-redis.svg"
+  },
+  {
+    "id": "azure-sql",
+    "name": "Azure SQL",
+    "aliases": [
+      "azure",
+      "sql",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-sql.svg"
+  },
+  {
+    "id": "azure-sql-edge",
+    "name": "Azure SQL Edge",
+    "aliases": [
+      "azure",
+      "sql",
+      "edge",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-sql-edge.svg"
+  },
+  {
+    "id": "azure-sql-server-stretch-databases",
+    "name": "Azure SQL Server Stretch Databases",
+    "aliases": [
+      "azure",
+      "sql",
+      "server",
+      "stretch",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-sql-server-stretch-databases.svg"
+  },
+  {
+    "id": "azure-sql-vm",
+    "name": "Azure SQL VM",
+    "aliases": [
+      "azure",
+      "sql",
+      "vm",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/azure-sql-vm.svg"
+  },
+  {
+    "id": "azure-synapse-analytics",
+    "name": "Azure Synapse Analytics",
+    "aliases": [
+      "azure",
+      "synapse",
+      "analytics",
+      "databases",
+      "dwh",
+      "workspaces"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.synapse/workspaces",
+    "path": "/azure-icons/databases/azure-synapse-analytics.svg"
+  },
+  {
+    "id": "cache-redis",
+    "name": "Cache Redis",
+    "aliases": [
+      "cache",
+      "redis",
+      "databases",
+      "in-memory"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.cache/redis",
+    "path": "/azure-icons/databases/cache-redis.svg"
+  },
+  {
+    "id": "data-factories",
+    "name": "Data Factories",
+    "aliases": [
+      "data",
+      "factories",
+      "databases",
+      "adf",
+      "data factory",
+      "etl",
+      "pipeline"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.datafactory/factories",
+    "path": "/azure-icons/databases/data-factories.svg"
+  },
+  {
+    "id": "elastic-job-agents",
+    "name": "Elastic Job Agents",
+    "aliases": [
+      "elastic",
+      "job",
+      "agents",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/elastic-job-agents.svg"
+  },
+  {
+    "id": "instance-pools",
+    "name": "Instance Pools",
+    "aliases": [
+      "instance",
+      "pools",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/instance-pools.svg"
+  },
+  {
+    "id": "managed-database",
+    "name": "Managed Database",
+    "aliases": [
+      "managed",
+      "database",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/managed-database.svg"
+  },
+  {
+    "id": "oracle-database",
+    "name": "Oracle Database",
+    "aliases": [
+      "oracle",
+      "database",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/oracle-database.svg"
+  },
+  {
+    "id": "sql-data-warehouses",
+    "name": "SQL Data Warehouses",
+    "aliases": [
+      "sql",
+      "data",
+      "warehouses",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/sql-data-warehouses.svg"
+  },
+  {
+    "id": "sql-database",
+    "name": "SQL Database",
+    "aliases": [
+      "sql",
+      "database",
+      "databases",
+      "sqldb",
+      "mssql",
+      "azure sql"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.sql/servers/databases",
+    "path": "/azure-icons/databases/sql-database.svg"
+  },
+  {
+    "id": "sql-database-fleet-manager",
+    "name": "SQL Database Fleet Manager",
+    "aliases": [
+      "sql",
+      "database",
+      "fleet",
+      "manager",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/sql-database-fleet-manager.svg"
+  },
+  {
+    "id": "sql-elastic-pools",
+    "name": "SQL Elastic Pools",
+    "aliases": [
+      "sql",
+      "elastic",
+      "pools",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/sql-elastic-pools.svg"
+  },
+  {
+    "id": "sql-managed-instance",
+    "name": "SQL Managed Instance",
+    "aliases": [
+      "sql",
+      "managed",
+      "instance",
+      "databases",
+      "sqlmi",
+      "managed instance",
+      "managedinstances"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.sql/managedinstances",
+    "path": "/azure-icons/databases/sql-managed-instance.svg"
+  },
+  {
+    "id": "sql-server",
+    "name": "SQL Server",
+    "aliases": [
+      "sql",
+      "server",
+      "databases",
+      "servers"
+    ],
+    "category": "Databases",
+    "serviceType": "microsoft.sql/servers",
+    "path": "/azure-icons/databases/sql-server.svg"
+  },
+  {
+    "id": "sql-server-registries",
+    "name": "SQL Server Registries",
+    "aliases": [
+      "sql",
+      "server",
+      "registries",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/sql-server-registries.svg"
+  },
+  {
+    "id": "ssis-lift-and-shift-ir",
+    "name": "Ssis Lift And Shift Ir",
+    "aliases": [
+      "ssis",
+      "lift",
+      "and",
+      "shift",
+      "ir",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/ssis-lift-and-shift-ir.svg"
+  },
+  {
+    "id": "virtual-clusters",
+    "name": "Virtual Clusters",
+    "aliases": [
+      "virtual",
+      "clusters",
+      "databases"
+    ],
+    "category": "Databases",
+    "serviceType": null,
+    "path": "/azure-icons/databases/virtual-clusters.svg"
+  },
+  {
+    "id": "azure-app-testing",
+    "name": "Azure App Testing",
+    "aliases": [
+      "azure",
+      "app",
+      "testing",
+      "developer-tools"
+    ],
+    "category": "Developer Tools",
+    "serviceType": null,
+    "path": "/azure-icons/developer-tools/azure-app-testing.svg"
+  },
+  {
+    "id": "api-connections",
+    "name": "API Connections",
+    "aliases": [
+      "api",
+      "connections",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/api-connections.svg"
+  },
+  {
+    "id": "api-management-services",
+    "name": "API Management Services",
+    "aliases": [
+      "api",
+      "management",
+      "services",
+      "devops",
+      "apim",
+      "api gateway",
+      "api management",
+      "service"
+    ],
+    "category": "DevOps",
+    "serviceType": "microsoft.apimanagement/service",
+    "path": "/azure-icons/devops/api-management-services.svg"
+  },
+  {
+    "id": "application-insights",
+    "name": "Application Insights",
+    "aliases": [
+      "application",
+      "insights",
+      "devops",
+      "appi",
+      "app insights",
+      "apm",
+      "telemetry",
+      "otel"
+    ],
+    "category": "DevOps",
+    "serviceType": "microsoft.insights/components",
+    "path": "/azure-icons/devops/application-insights.svg"
+  },
+  {
+    "id": "azure-devops",
+    "name": "Azure Devops",
+    "aliases": [
+      "azure",
+      "devops",
+      "ado",
+      "ci/cd",
+      "pipelines"
+    ],
+    "category": "DevOps",
+    "serviceType": "microsoft.devops/pipelines",
+    "path": "/azure-icons/devops/azure-devops.svg"
+  },
+  {
+    "id": "change-analysis",
+    "name": "Change Analysis",
+    "aliases": [
+      "change",
+      "analysis",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/change-analysis.svg"
+  },
+  {
+    "id": "cloudtest",
+    "name": "Cloudtest",
+    "aliases": [
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/cloudtest.svg"
+  },
+  {
+    "id": "code-optimization",
+    "name": "Code Optimization",
+    "aliases": [
+      "code",
+      "optimization",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/code-optimization.svg"
+  },
+  {
+    "id": "devops-starter",
+    "name": "Devops Starter",
+    "aliases": [
+      "devops",
+      "starter"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/devops-starter.svg"
+  },
+  {
+    "id": "devtest-labs",
+    "name": "Devtest Labs",
+    "aliases": [
+      "devtest",
+      "labs",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/devtest-labs.svg"
+  },
+  {
+    "id": "lab-accounts",
+    "name": "Lab Accounts",
+    "aliases": [
+      "lab",
+      "accounts",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/lab-accounts.svg"
+  },
+  {
+    "id": "lab-services",
+    "name": "Lab Services",
+    "aliases": [
+      "lab",
+      "services",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/lab-services.svg"
+  },
+  {
+    "id": "load-testing",
+    "name": "Load Testing",
+    "aliases": [
+      "load",
+      "testing",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/load-testing.svg"
+  },
+  {
+    "id": "managed-devops-pools",
+    "name": "Managed Devops Pools",
+    "aliases": [
+      "managed",
+      "devops",
+      "pools"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/managed-devops-pools.svg"
+  },
+  {
+    "id": "workspace-gateway",
+    "name": "Workspace Gateway",
+    "aliases": [
+      "workspace",
+      "gateway",
+      "devops"
+    ],
+    "category": "DevOps",
+    "serviceType": null,
+    "path": "/azure-icons/devops/workspace-gateway.svg"
+  },
+  {
+    "id": "all-resources",
+    "name": "All Resources",
+    "aliases": [
+      "all",
+      "resources",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/all-resources.svg"
+  },
+  {
+    "id": "backlog",
+    "name": "Backlog",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/backlog.svg"
+  },
+  {
+    "id": "biz-talk",
+    "name": "Biz Talk",
+    "aliases": [
+      "biz",
+      "talk",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/biz-talk.svg"
+  },
+  {
+    "id": "blob-block",
+    "name": "Blob Block",
+    "aliases": [
+      "blob",
+      "block",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/blob-block.svg"
+  },
+  {
+    "id": "blob-page",
+    "name": "Blob Page",
+    "aliases": [
+      "blob",
+      "page",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/blob-page.svg"
+  },
+  {
+    "id": "branch",
+    "name": "Branch",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/branch.svg"
+  },
+  {
+    "id": "browser",
+    "name": "Browser",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/browser.svg"
+  },
+  {
+    "id": "bug",
+    "name": "Bug",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/bug.svg"
+  },
+  {
+    "id": "builds",
+    "name": "Builds",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/builds.svg"
+  },
+  {
+    "id": "cache",
+    "name": "Cache",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cache.svg"
+  },
+  {
+    "id": "code",
+    "name": "Code",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/code.svg"
+  },
+  {
+    "id": "commit",
+    "name": "Commit",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/commit.svg"
+  },
+  {
+    "id": "controls",
+    "name": "Controls",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/controls.svg"
+  },
+  {
+    "id": "controls-horizontal",
+    "name": "Controls Horizontal",
+    "aliases": [
+      "controls",
+      "horizontal",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/controls-horizontal.svg"
+  },
+  {
+    "id": "cost-alerts",
+    "name": "Cost Alerts",
+    "aliases": [
+      "cost",
+      "alerts",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cost-alerts.svg"
+  },
+  {
+    "id": "cost-analysis",
+    "name": "Cost Analysis",
+    "aliases": [
+      "cost",
+      "analysis",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cost-analysis.svg"
+  },
+  {
+    "id": "cost-budgets",
+    "name": "Cost Budgets",
+    "aliases": [
+      "cost",
+      "budgets",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cost-budgets.svg"
+  },
+  {
+    "id": "cost-management",
+    "name": "Cost Management",
+    "aliases": [
+      "cost",
+      "management",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cost-management.svg"
+  },
+  {
+    "id": "counter",
+    "name": "Counter",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/counter.svg"
+  },
+  {
+    "id": "cubes",
+    "name": "Cubes",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/cubes.svg"
+  },
+  {
+    "id": "dashboard",
+    "name": "Dashboard",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/dashboard.svg"
+  },
+  {
+    "id": "dev-console",
+    "name": "Dev Console",
+    "aliases": [
+      "dev",
+      "console",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/dev-console.svg"
+  },
+  {
+    "id": "download",
+    "name": "Download",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/download.svg"
+  },
+  {
+    "id": "error",
+    "name": "Error",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/error.svg"
+  },
+  {
+    "id": "extensions",
+    "name": "Extensions",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/extensions.svg"
+  },
+  {
+    "id": "feature-previews",
+    "name": "Feature Previews",
+    "aliases": [
+      "feature",
+      "previews",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/feature-previews.svg"
+  },
+  {
+    "id": "file",
+    "name": "File",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/file.svg"
+  },
+  {
+    "id": "files",
+    "name": "Files",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/files.svg"
+  },
+  {
+    "id": "folder-blank",
+    "name": "Folder Blank",
+    "aliases": [
+      "folder",
+      "blank",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/folder-blank.svg"
+  },
+  {
+    "id": "folder-website",
+    "name": "Folder Website",
+    "aliases": [
+      "folder",
+      "website",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/folder-website.svg"
+  },
+  {
+    "id": "free-services",
+    "name": "Free Services",
+    "aliases": [
+      "free",
+      "services",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/free-services.svg"
+  },
+  {
+    "id": "ftp",
+    "name": "Ftp",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/ftp.svg"
+  },
+  {
+    "id": "gear",
+    "name": "Gear",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/gear.svg"
+  },
+  {
+    "id": "globe-error",
+    "name": "Globe Error",
+    "aliases": [
+      "globe",
+      "error",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/globe-error.svg"
+  },
+  {
+    "id": "globe-success",
+    "name": "Globe Success",
+    "aliases": [
+      "globe",
+      "success",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/globe-success.svg"
+  },
+  {
+    "id": "globe-warning",
+    "name": "Globe Warning",
+    "aliases": [
+      "globe",
+      "warning",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/globe-warning.svg"
+  },
+  {
+    "id": "guide",
+    "name": "Guide",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/guide.svg"
+  },
+  {
+    "id": "heart",
+    "name": "Heart",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/heart.svg"
+  },
+  {
+    "id": "help-and-support",
+    "name": "Help And Support",
+    "aliases": [
+      "help",
+      "and",
+      "support",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/help-and-support.svg"
+  },
+  {
+    "id": "image",
+    "name": "Image",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/image.svg"
+  },
+  {
+    "id": "information",
+    "name": "Information",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/information.svg"
+  },
+  {
+    "id": "input-output",
+    "name": "Input Output",
+    "aliases": [
+      "input",
+      "output",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/input-output.svg"
+  },
+  {
+    "id": "journey-hub",
+    "name": "Journey Hub",
+    "aliases": [
+      "journey",
+      "hub",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/journey-hub.svg"
+  },
+  {
+    "id": "launch-portal",
+    "name": "Launch Portal",
+    "aliases": [
+      "launch",
+      "portal",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/launch-portal.svg"
+  },
+  {
+    "id": "learn",
+    "name": "Learn",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/learn.svg"
+  },
+  {
+    "id": "load-test",
+    "name": "Load Test",
+    "aliases": [
+      "load",
+      "test",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/load-test.svg"
+  },
+  {
+    "id": "location",
+    "name": "Location",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/location.svg"
+  },
+  {
+    "id": "log-streaming",
+    "name": "Log Streaming",
+    "aliases": [
+      "log",
+      "streaming",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/log-streaming.svg"
+  },
+  {
+    "id": "management-groups",
+    "name": "Management Groups",
+    "aliases": [
+      "management",
+      "groups",
+      "general",
+      "mg",
+      "management group",
+      "governance",
+      "managementgroups"
+    ],
+    "category": "General",
+    "serviceType": "microsoft.management/managementgroups",
+    "path": "/azure-icons/general/management-groups.svg"
+  },
+  {
+    "id": "management-portal",
+    "name": "Management Portal",
+    "aliases": [
+      "management",
+      "portal",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/management-portal.svg"
+  },
+  {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/marketplace.svg"
+  },
+  {
+    "id": "marketplace-management",
+    "name": "Marketplace Management",
+    "aliases": [
+      "marketplace",
+      "management",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/marketplace-management.svg"
+  },
+  {
+    "id": "media",
+    "name": "Media",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/media.svg"
+  },
+  {
+    "id": "media-file",
+    "name": "Media File",
+    "aliases": [
+      "media",
+      "file",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/media-file.svg"
+  },
+  {
+    "id": "mobile",
+    "name": "Mobile",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/mobile.svg"
+  },
+  {
+    "id": "mobile-engagement",
+    "name": "Mobile Engagement",
+    "aliases": [
+      "mobile",
+      "engagement",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/mobile-engagement.svg"
+  },
+  {
+    "id": "module",
+    "name": "Module",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/module.svg"
+  },
+  {
+    "id": "power",
+    "name": "Power",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/power.svg"
+  },
+  {
+    "id": "power-up",
+    "name": "Power Up",
+    "aliases": [
+      "power",
+      "up",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/power-up.svg"
+  },
+  {
+    "id": "powershell",
+    "name": "Powershell",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/powershell.svg"
+  },
+  {
+    "id": "preview-features",
+    "name": "Preview Features",
+    "aliases": [
+      "preview",
+      "features",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/preview-features.svg"
+  },
+  {
+    "id": "process-explorer",
+    "name": "Process Explorer",
+    "aliases": [
+      "process",
+      "explorer",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/process-explorer.svg"
+  },
+  {
+    "id": "production-ready-database",
+    "name": "Production Ready Database",
+    "aliases": [
+      "production",
+      "ready",
+      "database",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/production-ready-database.svg"
+  },
+  {
+    "id": "quickstart-center",
+    "name": "Quickstart Center",
+    "aliases": [
+      "quickstart",
+      "center",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/quickstart-center.svg"
+  },
+  {
+    "id": "recent",
+    "name": "Recent",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/recent.svg"
+  },
+  {
+    "id": "region-management",
+    "name": "Region Management",
+    "aliases": [
+      "region",
+      "management",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/region-management.svg"
+  },
+  {
+    "id": "reservations",
+    "name": "Reservations",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/reservations.svg"
+  },
+  {
+    "id": "resource-explorer",
+    "name": "Resource Explorer",
+    "aliases": [
+      "resource",
+      "explorer",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/resource-explorer.svg"
+  },
+  {
+    "id": "resource-group-list",
+    "name": "Resource Group List",
+    "aliases": [
+      "resource",
+      "group",
+      "list",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/resource-group-list.svg"
+  },
+  {
+    "id": "resource-groups",
+    "name": "Resource Groups",
+    "aliases": [
+      "resource",
+      "groups",
+      "general",
+      "rg",
+      "resource group",
+      "group",
+      "resourcegroups"
+    ],
+    "category": "General",
+    "serviceType": "microsoft.resources/resourcegroups",
+    "path": "/azure-icons/general/resource-groups.svg"
+  },
+  {
+    "id": "resource-linked",
+    "name": "Resource Linked",
+    "aliases": [
+      "resource",
+      "linked",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/resource-linked.svg"
+  },
+  {
+    "id": "scheduler",
+    "name": "Scheduler",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/scheduler.svg"
+  },
+  {
+    "id": "search",
+    "name": "Search",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/search.svg"
+  },
+  {
+    "id": "search-grid",
+    "name": "Search Grid",
+    "aliases": [
+      "search",
+      "grid",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/search-grid.svg"
+  },
+  {
+    "id": "server-farm",
+    "name": "Server Farm",
+    "aliases": [
+      "server",
+      "farm",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/server-farm.svg"
+  },
+  {
+    "id": "service-health",
+    "name": "Service Health",
+    "aliases": [
+      "service",
+      "health",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/service-health.svg"
+  },
+  {
+    "id": "ssd",
+    "name": "Ssd",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/ssd.svg"
+  },
+  {
+    "id": "storage-azure-files",
+    "name": "Storage Azure Files",
+    "aliases": [
+      "storage",
+      "azure",
+      "files",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/storage-azure-files.svg"
+  },
+  {
+    "id": "storage-container",
+    "name": "Storage Container",
+    "aliases": [
+      "storage",
+      "container",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/storage-container.svg"
+  },
+  {
+    "id": "storage-queue",
+    "name": "Storage Queue",
+    "aliases": [
+      "storage",
+      "queue",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/storage-queue.svg"
+  },
+  {
+    "id": "subscriptions",
+    "name": "Subscriptions",
+    "aliases": [
+      "general",
+      "sub",
+      "subscription",
+      "landing zone"
+    ],
+    "category": "General",
+    "serviceType": "microsoft.resources/subscriptions",
+    "path": "/azure-icons/general/subscriptions.svg"
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/table.svg"
+  },
+  {
+    "id": "tag",
+    "name": "Tag",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/tag.svg"
+  },
+  {
+    "id": "tags",
+    "name": "Tags",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/tags.svg"
+  },
+  {
+    "id": "templates",
+    "name": "Templates",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/templates.svg"
+  },
+  {
+    "id": "tfs-vc-repository",
+    "name": "Tfs Vc Repository",
+    "aliases": [
+      "tfs",
+      "vc",
+      "repository",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/tfs-vc-repository.svg"
+  },
+  {
+    "id": "toolbox",
+    "name": "Toolbox",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/toolbox.svg"
+  },
+  {
+    "id": "troubleshoot",
+    "name": "Troubleshoot",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/troubleshoot.svg"
+  },
+  {
+    "id": "versions",
+    "name": "Versions",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/versions.svg"
+  },
+  {
+    "id": "web-slots",
+    "name": "Web Slots",
+    "aliases": [
+      "web",
+      "slots",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/web-slots.svg"
+  },
+  {
+    "id": "web-test",
+    "name": "Web Test",
+    "aliases": [
+      "web",
+      "test",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/web-test.svg"
+  },
+  {
+    "id": "website-power",
+    "name": "Website Power",
+    "aliases": [
+      "website",
+      "power",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/website-power.svg"
+  },
+  {
+    "id": "website-staging",
+    "name": "Website Staging",
+    "aliases": [
+      "website",
+      "staging",
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/website-staging.svg"
+  },
+  {
+    "id": "workbooks",
+    "name": "Workbooks",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/workbooks.svg"
+  },
+  {
+    "id": "workflow",
+    "name": "Workflow",
+    "aliases": [
+      "general"
+    ],
+    "category": "General",
+    "serviceType": null,
+    "path": "/azure-icons/general/workflow.svg"
+  },
+  {
+    "id": "ai-at-edge",
+    "name": "AI At Edge",
+    "aliases": [
+      "ai",
+      "at",
+      "edge",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/ai-at-edge.svg"
+  },
+  {
+    "id": "arc-kubernetes",
+    "name": "Arc Kubernetes",
+    "aliases": [
+      "arc",
+      "kubernetes",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/arc-kubernetes.svg"
+  },
+  {
+    "id": "azure-local",
+    "name": "Azure Local",
+    "aliases": [
+      "azure",
+      "local",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-local.svg"
+  },
+  {
+    "id": "azure-monitor-pipeline",
+    "name": "Azure Monitor Pipeline",
+    "aliases": [
+      "azure",
+      "monitor",
+      "pipeline",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-monitor-pipeline.svg"
+  },
+  {
+    "id": "azure-operator-5g-core",
+    "name": "Azure Operator 5g Core",
+    "aliases": [
+      "azure",
+      "operator",
+      "5g",
+      "core",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-operator-5g-core.svg"
+  },
+  {
+    "id": "azure-operator-insights",
+    "name": "Azure Operator Insights",
+    "aliases": [
+      "azure",
+      "operator",
+      "insights",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-operator-insights.svg"
+  },
+  {
+    "id": "azure-operator-nexus",
+    "name": "Azure Operator Nexus",
+    "aliases": [
+      "azure",
+      "operator",
+      "nexus",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-operator-nexus.svg"
+  },
+  {
+    "id": "azure-operator-service-manager",
+    "name": "Azure Operator Service Manager",
+    "aliases": [
+      "azure",
+      "operator",
+      "service",
+      "manager",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-operator-service-manager.svg"
+  },
+  {
+    "id": "azure-programmable-connectivity",
+    "name": "Azure Programmable Connectivity",
+    "aliases": [
+      "azure",
+      "programmable",
+      "connectivity",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/azure-programmable-connectivity.svg"
+  },
+  {
+    "id": "edge-storage-accelerator",
+    "name": "Edge Storage Accelerator",
+    "aliases": [
+      "edge",
+      "storage",
+      "accelerator",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/edge-storage-accelerator.svg"
+  },
+  {
+    "id": "workload-orchestration",
+    "name": "Workload Orchestration",
+    "aliases": [
+      "workload",
+      "orchestration",
+      "hybrid-multicloud"
+    ],
+    "category": "Hybrid + Multicloud",
+    "serviceType": null,
+    "path": "/azure-icons/hybrid-multicloud/workload-orchestration.svg"
+  },
+  {
+    "id": "active-directory-connect-health",
+    "name": "Active Directory Connect Health",
+    "aliases": [
+      "active",
+      "directory",
+      "connect",
+      "health",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/active-directory-connect-health.svg"
+  },
+  {
+    "id": "administrative-units",
+    "name": "Administrative Units",
+    "aliases": [
+      "administrative",
+      "units",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/administrative-units.svg"
+  },
+  {
+    "id": "api-proxy",
+    "name": "API Proxy",
+    "aliases": [
+      "api",
+      "proxy",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/api-proxy.svg"
+  },
+  {
+    "id": "app-registrations",
+    "name": "App Registrations",
+    "aliases": [
+      "app",
+      "registrations",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/app-registrations.svg"
+  },
+  {
+    "id": "azure-ad-b2c",
+    "name": "Azure Ad B2c",
+    "aliases": [
+      "azure",
+      "ad",
+      "b2c",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/azure-ad-b2c.svg"
+  },
+  {
+    "id": "enterprise-applications",
+    "name": "Enterprise Applications",
+    "aliases": [
+      "enterprise",
+      "applications",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/enterprise-applications.svg"
+  },
+  {
+    "id": "entra-connect",
+    "name": "Entra Connect",
+    "aliases": [
+      "entra",
+      "connect",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-connect.svg"
+  },
+  {
+    "id": "entra-connect-health",
+    "name": "Entra Connect Health",
+    "aliases": [
+      "entra",
+      "connect",
+      "health",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-connect-health.svg"
+  },
+  {
+    "id": "entra-connect-sync",
+    "name": "Entra Connect Sync",
+    "aliases": [
+      "entra",
+      "connect",
+      "sync",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-connect-sync.svg"
+  },
+  {
+    "id": "entra-domain-services",
+    "name": "Entra Domain Services",
+    "aliases": [
+      "entra",
+      "domain",
+      "services",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-domain-services.svg"
+  },
+  {
+    "id": "entra-global-secure-access",
+    "name": "Entra Global Secure Access",
+    "aliases": [
+      "entra",
+      "global",
+      "secure",
+      "access",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-global-secure-access.svg"
+  },
+  {
+    "id": "entra-id-protection",
+    "name": "Entra Id Protection",
+    "aliases": [
+      "entra",
+      "id",
+      "protection",
+      "identity",
+      "aad",
+      "idp",
+      "oauth",
+      "domainservices"
+    ],
+    "category": "Identity",
+    "serviceType": "microsoft.aad/domainservices",
+    "path": "/azure-icons/identity/entra-id-protection.svg"
+  },
+  {
+    "id": "entra-identity-custom-roles",
+    "name": "Entra Identity Custom Roles",
+    "aliases": [
+      "entra",
+      "identity",
+      "custom",
+      "roles"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-identity-custom-roles.svg"
+  },
+  {
+    "id": "entra-identity-licenses",
+    "name": "Entra Identity Licenses",
+    "aliases": [
+      "entra",
+      "identity",
+      "licenses"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-identity-licenses.svg"
+  },
+  {
+    "id": "entra-identity-roles-and-administrators",
+    "name": "Entra Identity Roles And Administrators",
+    "aliases": [
+      "entra",
+      "identity",
+      "roles",
+      "and",
+      "administrators"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-identity-roles-and-administrators.svg"
+  },
+  {
+    "id": "entra-internet-access",
+    "name": "Entra Internet Access",
+    "aliases": [
+      "entra",
+      "internet",
+      "access",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-internet-access.svg"
+  },
+  {
+    "id": "entra-managed-identities",
+    "name": "Entra Managed Identities",
+    "aliases": [
+      "entra",
+      "managed",
+      "identities",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-managed-identities.svg"
+  },
+  {
+    "id": "entra-private-access",
+    "name": "Entra Private Access",
+    "aliases": [
+      "entra",
+      "private",
+      "access",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-private-access.svg"
+  },
+  {
+    "id": "entra-privleged-identity-management",
+    "name": "Entra Privleged Identity Management",
+    "aliases": [
+      "entra",
+      "privleged",
+      "identity",
+      "management"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-privleged-identity-management.svg"
+  },
+  {
+    "id": "entra-verified-id",
+    "name": "Entra Verified Id",
+    "aliases": [
+      "entra",
+      "verified",
+      "id",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/entra-verified-id.svg"
+  },
+  {
+    "id": "external-id",
+    "name": "External Id",
+    "aliases": [
+      "external",
+      "id",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/external-id.svg"
+  },
+  {
+    "id": "external-id-modified",
+    "name": "External Id Modified",
+    "aliases": [
+      "external",
+      "id",
+      "modified",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/external-id-modified.svg"
+  },
+  {
+    "id": "external-identities",
+    "name": "External Identities",
+    "aliases": [
+      "external",
+      "identities",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/external-identities.svg"
+  },
+  {
+    "id": "groups",
+    "name": "Groups",
+    "aliases": [
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/groups.svg"
+  },
+  {
+    "id": "identity-governance",
+    "name": "Identity Governance",
+    "aliases": [
+      "identity",
+      "governance"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/identity-governance.svg"
+  },
+  {
+    "id": "managed-identities",
+    "name": "Managed Identities",
+    "aliases": [
+      "managed",
+      "identities",
+      "identity",
+      "mi",
+      "uami",
+      "msi",
+      "userassignedidentities"
+    ],
+    "category": "Identity",
+    "serviceType": "microsoft.managedidentity/userassignedidentities",
+    "path": "/azure-icons/identity/managed-identities.svg"
+  },
+  {
+    "id": "multi-factor-authentication",
+    "name": "Multi Factor Authentication",
+    "aliases": [
+      "multi",
+      "factor",
+      "authentication",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/multi-factor-authentication.svg"
+  },
+  {
+    "id": "multi-tenancy",
+    "name": "Multi Tenancy",
+    "aliases": [
+      "multi",
+      "tenancy",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/multi-tenancy.svg"
+  },
+  {
+    "id": "security",
+    "name": "Security",
+    "aliases": [
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/security.svg"
+  },
+  {
+    "id": "tenant-properties",
+    "name": "Tenant Properties",
+    "aliases": [
+      "tenant",
+      "properties",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/tenant-properties.svg"
+  },
+  {
+    "id": "user-subscriptions",
+    "name": "User Subscriptions",
+    "aliases": [
+      "user",
+      "subscriptions",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/user-subscriptions.svg"
+  },
+  {
+    "id": "users",
+    "name": "Users",
+    "aliases": [
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/users.svg"
+  },
+  {
+    "id": "verifiable-credentials",
+    "name": "Verifiable Credentials",
+    "aliases": [
+      "verifiable",
+      "credentials",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/verifiable-credentials.svg"
+  },
+  {
+    "id": "verification-as-a-service",
+    "name": "Verification As A Service",
+    "aliases": [
+      "verification",
+      "as",
+      "service",
+      "identity"
+    ],
+    "category": "Identity",
+    "serviceType": null,
+    "path": "/azure-icons/identity/verification-as-a-service.svg"
+  },
+  {
+    "id": "app-configuration",
+    "name": "App Configuration",
+    "aliases": [
+      "app",
+      "configuration",
+      "integration",
+      "appcs",
+      "config",
+      "feature flags",
+      "configurationstores"
+    ],
+    "category": "Integration",
+    "serviceType": "microsoft.appconfiguration/configurationstores",
+    "path": "/azure-icons/integration/app-configuration.svg"
+  },
+  {
+    "id": "azure-api-for-fhir",
+    "name": "Azure API For Fhir",
+    "aliases": [
+      "azure",
+      "api",
+      "for",
+      "fhir",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/azure-api-for-fhir.svg"
+  },
+  {
+    "id": "azure-data-catalog",
+    "name": "Azure Data Catalog",
+    "aliases": [
+      "azure",
+      "data",
+      "catalog",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/azure-data-catalog.svg"
+  },
+  {
+    "id": "azure-service-bus",
+    "name": "Azure Service Bus",
+    "aliases": [
+      "azure",
+      "service",
+      "bus",
+      "integration",
+      "sb",
+      "servicebus",
+      "queue",
+      "topic"
+    ],
+    "category": "Integration",
+    "serviceType": "microsoft.servicebus/namespaces",
+    "path": "/azure-icons/integration/azure-service-bus.svg"
+  },
+  {
+    "id": "business-process-tracking",
+    "name": "Business Process Tracking",
+    "aliases": [
+      "business",
+      "process",
+      "tracking",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/business-process-tracking.svg"
+  },
+  {
+    "id": "event-grid-domains",
+    "name": "Event Grid Domains",
+    "aliases": [
+      "event",
+      "grid",
+      "domains",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/event-grid-domains.svg"
+  },
+  {
+    "id": "event-grid-subscriptions",
+    "name": "Event Grid Subscriptions",
+    "aliases": [
+      "event",
+      "grid",
+      "subscriptions",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/event-grid-subscriptions.svg"
+  },
+  {
+    "id": "event-grid-topics",
+    "name": "Event Grid Topics",
+    "aliases": [
+      "event",
+      "grid",
+      "topics",
+      "integration",
+      "eg",
+      "eventgrid",
+      "pubsub"
+    ],
+    "category": "Integration",
+    "serviceType": "microsoft.eventgrid/topics",
+    "path": "/azure-icons/integration/event-grid-topics.svg"
+  },
+  {
+    "id": "integration-accounts",
+    "name": "Integration Accounts",
+    "aliases": [
+      "integration",
+      "accounts"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/integration-accounts.svg"
+  },
+  {
+    "id": "integration-environments",
+    "name": "Integration Environments",
+    "aliases": [
+      "integration",
+      "environments"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/integration-environments.svg"
+  },
+  {
+    "id": "integration-service-environments",
+    "name": "Integration Service Environments",
+    "aliases": [
+      "integration",
+      "service",
+      "environments"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/integration-service-environments.svg"
+  },
+  {
+    "id": "logic-apps",
+    "name": "Logic Apps",
+    "aliases": [
+      "logic",
+      "apps",
+      "integration",
+      "workflow",
+      "workflows"
+    ],
+    "category": "Integration",
+    "serviceType": "microsoft.logic/workflows",
+    "path": "/azure-icons/integration/logic-apps.svg"
+  },
+  {
+    "id": "logic-apps-custom-connector",
+    "name": "Logic Apps Custom Connector",
+    "aliases": [
+      "logic",
+      "apps",
+      "custom",
+      "connector",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/logic-apps-custom-connector.svg"
+  },
+  {
+    "id": "logic-apps-template",
+    "name": "Logic Apps Template",
+    "aliases": [
+      "logic",
+      "apps",
+      "template",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/logic-apps-template.svg"
+  },
+  {
+    "id": "partner-namespace",
+    "name": "Partner Namespace",
+    "aliases": [
+      "partner",
+      "namespace",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/partner-namespace.svg"
+  },
+  {
+    "id": "partner-registration",
+    "name": "Partner Registration",
+    "aliases": [
+      "partner",
+      "registration",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/partner-registration.svg"
+  },
+  {
+    "id": "partner-topic",
+    "name": "Partner Topic",
+    "aliases": [
+      "partner",
+      "topic",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/partner-topic.svg"
+  },
+  {
+    "id": "pubsub",
+    "name": "Pubsub",
+    "aliases": [
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/pubsub.svg"
+  },
+  {
+    "id": "relays",
+    "name": "Relays",
+    "aliases": [
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/relays.svg"
+  },
+  {
+    "id": "sendgrid-accounts",
+    "name": "Sendgrid Accounts",
+    "aliases": [
+      "sendgrid",
+      "accounts",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/sendgrid-accounts.svg"
+  },
+  {
+    "id": "software-as-a-service",
+    "name": "Software As A Service",
+    "aliases": [
+      "software",
+      "as",
+      "service",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/software-as-a-service.svg"
+  },
+  {
+    "id": "system-topic",
+    "name": "System Topic",
+    "aliases": [
+      "system",
+      "topic",
+      "integration"
+    ],
+    "category": "Integration",
+    "serviceType": null,
+    "path": "/azure-icons/integration/system-topic.svg"
+  },
+  {
+    "id": "client-apps",
+    "name": "Client Apps",
+    "aliases": [
+      "client",
+      "apps",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/client-apps.svg"
+  },
+  {
+    "id": "device-compliance",
+    "name": "Device Compliance",
+    "aliases": [
+      "device",
+      "compliance",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-compliance.svg"
+  },
+  {
+    "id": "device-configuration",
+    "name": "Device Configuration",
+    "aliases": [
+      "device",
+      "configuration",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-configuration.svg"
+  },
+  {
+    "id": "device-enrollment",
+    "name": "Device Enrollment",
+    "aliases": [
+      "device",
+      "enrollment",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-enrollment.svg"
+  },
+  {
+    "id": "device-security-apple",
+    "name": "Device Security Apple",
+    "aliases": [
+      "device",
+      "security",
+      "apple",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-security-apple.svg"
+  },
+  {
+    "id": "device-security-google",
+    "name": "Device Security Google",
+    "aliases": [
+      "device",
+      "security",
+      "google",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-security-google.svg"
+  },
+  {
+    "id": "device-security-windows",
+    "name": "Device Security Windows",
+    "aliases": [
+      "device",
+      "security",
+      "windows",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/device-security-windows.svg"
+  },
+  {
+    "id": "devices",
+    "name": "Devices",
+    "aliases": [
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/devices.svg"
+  },
+  {
+    "id": "ebooks",
+    "name": "Ebooks",
+    "aliases": [
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/ebooks.svg"
+  },
+  {
+    "id": "engage-center-connect",
+    "name": "Engage Center Connect",
+    "aliases": [
+      "engage",
+      "center",
+      "connect",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/engage-center-connect.svg"
+  },
+  {
+    "id": "exchange-access",
+    "name": "Exchange Access",
+    "aliases": [
+      "exchange",
+      "access",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/exchange-access.svg"
+  },
+  {
+    "id": "intune",
+    "name": "Intune",
+    "aliases": [],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/intune.svg"
+  },
+  {
+    "id": "intune-app-protection",
+    "name": "Intune App Protection",
+    "aliases": [
+      "intune",
+      "app",
+      "protection"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/intune-app-protection.svg"
+  },
+  {
+    "id": "intune-for-education",
+    "name": "Intune For Education",
+    "aliases": [
+      "intune",
+      "for",
+      "education"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/intune-for-education.svg"
+  },
+  {
+    "id": "mindaro",
+    "name": "Mindaro",
+    "aliases": [
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/mindaro.svg"
+  },
+  {
+    "id": "security-baselines",
+    "name": "Security Baselines",
+    "aliases": [
+      "security",
+      "baselines",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/security-baselines.svg"
+  },
+  {
+    "id": "software-updates",
+    "name": "Software Updates",
+    "aliases": [
+      "software",
+      "updates",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/software-updates.svg"
+  },
+  {
+    "id": "tenant-status",
+    "name": "Tenant Status",
+    "aliases": [
+      "tenant",
+      "status",
+      "intune"
+    ],
+    "category": "Intune",
+    "serviceType": null,
+    "path": "/azure-icons/intune/tenant-status.svg"
+  },
+  {
+    "id": "azure-iot-operations",
+    "name": "Azure IoT Operations",
+    "aliases": [
+      "azure",
+      "iot",
+      "operations"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/azure-iot-operations.svg"
+  },
+  {
+    "id": "azure-maps-accounts",
+    "name": "Azure Maps Accounts",
+    "aliases": [
+      "azure",
+      "maps",
+      "accounts",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/azure-maps-accounts.svg"
+  },
+  {
+    "id": "azure-stack-hci-sizer",
+    "name": "Azure Stack Hci Sizer",
+    "aliases": [
+      "azure",
+      "stack",
+      "hci",
+      "sizer",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/azure-stack-hci-sizer.svg"
+  },
+  {
+    "id": "device-provisioning-services",
+    "name": "Device Provisioning Services",
+    "aliases": [
+      "device",
+      "provisioning",
+      "services",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/device-provisioning-services.svg"
+  },
+  {
+    "id": "digital-twins",
+    "name": "Digital Twins",
+    "aliases": [
+      "digital",
+      "twins",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/digital-twins.svg"
+  },
+  {
+    "id": "hybrid-connectivity-hub",
+    "name": "Hybrid Connectivity Hub",
+    "aliases": [
+      "hybrid",
+      "connectivity",
+      "hub",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/hybrid-connectivity-hub.svg"
+  },
+  {
+    "id": "industrial-iot",
+    "name": "Industrial IoT",
+    "aliases": [
+      "industrial",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/industrial-iot.svg"
+  },
+  {
+    "id": "iot-central-applications",
+    "name": "IoT Central Applications",
+    "aliases": [
+      "iot",
+      "central",
+      "applications"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/iot-central-applications.svg"
+  },
+  {
+    "id": "iot-edge",
+    "name": "IoT Edge",
+    "aliases": [
+      "iot",
+      "edge"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/iot-edge.svg"
+  },
+  {
+    "id": "iot-hub",
+    "name": "IoT Hub",
+    "aliases": [
+      "iot",
+      "hub",
+      "iothub",
+      "iothubs"
+    ],
+    "category": "IoT",
+    "serviceType": "microsoft.devices/iothubs",
+    "path": "/azure-icons/iot/iot-hub.svg"
+  },
+  {
+    "id": "notification-hub-namespaces",
+    "name": "Notification Hub Namespaces",
+    "aliases": [
+      "notification",
+      "hub",
+      "namespaces",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/notification-hub-namespaces.svg"
+  },
+  {
+    "id": "stack-hci-premium",
+    "name": "Stack Hci Premium",
+    "aliases": [
+      "stack",
+      "hci",
+      "premium",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/stack-hci-premium.svg"
+  },
+  {
+    "id": "time-series-data-sets",
+    "name": "Time Series Data Sets",
+    "aliases": [
+      "time",
+      "series",
+      "data",
+      "sets",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/time-series-data-sets.svg"
+  },
+  {
+    "id": "time-series-insights-access-policies",
+    "name": "Time Series Insights Access Policies",
+    "aliases": [
+      "time",
+      "series",
+      "insights",
+      "access",
+      "policies",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/time-series-insights-access-policies.svg"
+  },
+  {
+    "id": "time-series-insights-environments",
+    "name": "Time Series Insights Environments",
+    "aliases": [
+      "time",
+      "series",
+      "insights",
+      "environments",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/time-series-insights-environments.svg"
+  },
+  {
+    "id": "time-series-insights-event-sources",
+    "name": "Time Series Insights Event Sources",
+    "aliases": [
+      "time",
+      "series",
+      "insights",
+      "event",
+      "sources",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/time-series-insights-event-sources.svg"
+  },
+  {
+    "id": "windows10-core-services",
+    "name": "Windows10 Core Services",
+    "aliases": [
+      "windows10",
+      "core",
+      "services",
+      "iot"
+    ],
+    "category": "IoT",
+    "serviceType": null,
+    "path": "/azure-icons/iot/windows10-core-services.svg"
+  },
+  {
+    "id": "advisor",
+    "name": "Advisor",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/advisor.svg"
+  },
+  {
+    "id": "alerts",
+    "name": "Alerts",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/alerts.svg"
+  },
+  {
+    "id": "arc-machines",
+    "name": "Arc Machines",
+    "aliases": [
+      "arc",
+      "machines",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/arc-machines.svg"
+  },
+  {
+    "id": "automation-accounts",
+    "name": "Automation Accounts",
+    "aliases": [
+      "automation",
+      "accounts",
+      "management-governance",
+      "runbook",
+      "automationaccounts"
+    ],
+    "category": "Management + Governance",
+    "serviceType": "microsoft.automation/automationaccounts",
+    "path": "/azure-icons/management-governance/automation-accounts.svg"
+  },
+  {
+    "id": "azure-arc",
+    "name": "Azure Arc",
+    "aliases": [
+      "azure",
+      "arc",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/azure-arc.svg"
+  },
+  {
+    "id": "azure-lighthouse",
+    "name": "Azure Lighthouse",
+    "aliases": [
+      "azure",
+      "lighthouse",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/azure-lighthouse.svg"
+  },
+  {
+    "id": "blueprints",
+    "name": "Blueprints",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/blueprints.svg"
+  },
+  {
+    "id": "compliance",
+    "name": "Compliance",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/compliance.svg"
+  },
+  {
+    "id": "cost-management-and-billing",
+    "name": "Cost Management And Billing",
+    "aliases": [
+      "cost",
+      "management",
+      "and",
+      "billing",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/cost-management-and-billing.svg"
+  },
+  {
+    "id": "customer-lockbox-for-microsoft-azure",
+    "name": "Customer Lockbox For Microsoft Azure",
+    "aliases": [
+      "customer",
+      "lockbox",
+      "for",
+      "microsoft",
+      "azure",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/customer-lockbox-for-microsoft-azure.svg"
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/education.svg"
+  },
+  {
+    "id": "intune-trends",
+    "name": "Intune Trends",
+    "aliases": [
+      "intune",
+      "trends",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/intune-trends.svg"
+  },
+  {
+    "id": "machinesazurearc",
+    "name": "Machinesazurearc",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/machinesazurearc.svg"
+  },
+  {
+    "id": "managed-applications-center",
+    "name": "Managed Applications Center",
+    "aliases": [
+      "managed",
+      "applications",
+      "center",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/managed-applications-center.svg"
+  },
+  {
+    "id": "managed-desktop",
+    "name": "Managed Desktop",
+    "aliases": [
+      "managed",
+      "desktop",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/managed-desktop.svg"
+  },
+  {
+    "id": "my-customers",
+    "name": "My Customers",
+    "aliases": [
+      "my",
+      "customers",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/my-customers.svg"
+  },
+  {
+    "id": "operation-log-classic",
+    "name": "Operation Log Classic",
+    "aliases": [
+      "operation",
+      "log",
+      "classic",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/operation-log-classic.svg"
+  },
+  {
+    "id": "policy",
+    "name": "Policy",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/policy.svg"
+  },
+  {
+    "id": "resource-graph-explorer",
+    "name": "Resource Graph Explorer",
+    "aliases": [
+      "resource",
+      "graph",
+      "explorer",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/resource-graph-explorer.svg"
+  },
+  {
+    "id": "resources-provider",
+    "name": "Resources Provider",
+    "aliases": [
+      "resources",
+      "provider",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/resources-provider.svg"
+  },
+  {
+    "id": "scheduler-job-collections",
+    "name": "Scheduler Job Collections",
+    "aliases": [
+      "scheduler",
+      "job",
+      "collections",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/scheduler-job-collections.svg"
+  },
+  {
+    "id": "service-catalog-mad",
+    "name": "Service Catalog Mad",
+    "aliases": [
+      "service",
+      "catalog",
+      "mad",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/service-catalog-mad.svg"
+  },
+  {
+    "id": "service-group-relationships",
+    "name": "Service Group Relationships",
+    "aliases": [
+      "service",
+      "group",
+      "relationships",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/service-group-relationships.svg"
+  },
+  {
+    "id": "service-providers",
+    "name": "Service Providers",
+    "aliases": [
+      "service",
+      "providers",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/service-providers.svg"
+  },
+  {
+    "id": "solutions",
+    "name": "Solutions",
+    "aliases": [
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/solutions.svg"
+  },
+  {
+    "id": "universal-print",
+    "name": "Universal Print",
+    "aliases": [
+      "universal",
+      "print",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/universal-print.svg"
+  },
+  {
+    "id": "user-privacy",
+    "name": "User Privacy",
+    "aliases": [
+      "user",
+      "privacy",
+      "management-governance"
+    ],
+    "category": "Management + Governance",
+    "serviceType": null,
+    "path": "/azure-icons/management-governance/user-privacy.svg"
+  },
+  {
+    "id": "keys",
+    "name": "Keys",
+    "aliases": [
+      "menu"
+    ],
+    "category": "Menu",
+    "serviceType": null,
+    "path": "/azure-icons/menu/keys.svg"
+  },
+  {
+    "id": "azure-migrate",
+    "name": "Azure Migrate",
+    "aliases": [
+      "azure",
+      "migrate"
+    ],
+    "category": "Migrate",
+    "serviceType": null,
+    "path": "/azure-icons/migrate/azure-migrate.svg"
+  },
+  {
+    "id": "remote-rendering",
+    "name": "Remote Rendering",
+    "aliases": [
+      "remote",
+      "rendering",
+      "mixed-reality"
+    ],
+    "category": "Mixed Reality",
+    "serviceType": null,
+    "path": "/azure-icons/mixed-reality/remote-rendering.svg"
+  },
+  {
+    "id": "spatial-anchor-accounts",
+    "name": "Spatial Anchor Accounts",
+    "aliases": [
+      "spatial",
+      "anchor",
+      "accounts",
+      "mixed-reality"
+    ],
+    "category": "Mixed Reality",
+    "serviceType": null,
+    "path": "/azure-icons/mixed-reality/spatial-anchor-accounts.svg"
+  },
+  {
+    "id": "activity-log",
+    "name": "Activity Log",
+    "aliases": [
+      "activity",
+      "log",
+      "monitor"
+    ],
+    "category": "Monitor",
+    "serviceType": null,
+    "path": "/azure-icons/monitor/activity-log.svg"
+  },
+  {
+    "id": "auto-scale",
+    "name": "Auto Scale",
+    "aliases": [
+      "auto",
+      "scale",
+      "monitor"
+    ],
+    "category": "Monitor",
+    "serviceType": null,
+    "path": "/azure-icons/monitor/auto-scale.svg"
+  },
+  {
+    "id": "azure-monitors-for-sap-solutions",
+    "name": "Azure Monitors For Sap Solutions",
+    "aliases": [
+      "azure",
+      "monitors",
+      "for",
+      "sap",
+      "solutions",
+      "monitor"
+    ],
+    "category": "Monitor",
+    "serviceType": null,
+    "path": "/azure-icons/monitor/azure-monitors-for-sap-solutions.svg"
+  },
+  {
+    "id": "diagnostics-settings",
+    "name": "Diagnostics Settings",
+    "aliases": [
+      "diagnostics",
+      "settings",
+      "monitor"
+    ],
+    "category": "Monitor",
+    "serviceType": null,
+    "path": "/azure-icons/monitor/diagnostics-settings.svg"
+  },
+  {
+    "id": "metrics",
+    "name": "Metrics",
+    "aliases": [
+      "monitor"
+    ],
+    "category": "Monitor",
+    "serviceType": null,
+    "path": "/azure-icons/monitor/metrics.svg"
+  },
+  {
+    "id": "monitor",
+    "name": "Monitor",
+    "aliases": [
+      "alerts",
+      "metrics",
+      "observability",
+      "metricalerts"
+    ],
+    "category": "Monitor",
+    "serviceType": "microsoft.insights/metricalerts",
+    "path": "/azure-icons/monitor/monitor.svg"
+  },
+  {
+    "id": "application-gateway-containers",
+    "name": "Application Gateway Containers",
+    "aliases": [
+      "application",
+      "gateway",
+      "containers",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/application-gateway-containers.svg"
+  },
+  {
+    "id": "application-gateways",
+    "name": "Application Gateways",
+    "aliases": [
+      "application",
+      "gateways",
+      "networking",
+      "appgw",
+      "agw",
+      "waf",
+      "l7 lb",
+      "applicationgateways"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/applicationgateways",
+    "path": "/azure-icons/networking/application-gateways.svg"
+  },
+  {
+    "id": "atm-multistack",
+    "name": "Atm Multistack",
+    "aliases": [
+      "atm",
+      "multistack",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/atm-multistack.svg"
+  },
+  {
+    "id": "azure-communications-gateway",
+    "name": "Azure Communications Gateway",
+    "aliases": [
+      "azure",
+      "communications",
+      "gateway",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/azure-communications-gateway.svg"
+  },
+  {
+    "id": "azure-firewall-manager",
+    "name": "Azure Firewall Manager",
+    "aliases": [
+      "azure",
+      "firewall",
+      "manager",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/azure-firewall-manager.svg"
+  },
+  {
+    "id": "azure-firewall-policy",
+    "name": "Azure Firewall Policy",
+    "aliases": [
+      "azure",
+      "firewall",
+      "policy",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/azure-firewall-policy.svg"
+  },
+  {
+    "id": "bastions",
+    "name": "Bastions",
+    "aliases": [
+      "networking",
+      "bastion",
+      "jumpbox",
+      "ssh",
+      "rdp",
+      "bastionhosts"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/bastionhosts",
+    "path": "/azure-icons/networking/bastions.svg"
+  },
+  {
+    "id": "cdn-profiles",
+    "name": "CDN Profiles",
+    "aliases": [
+      "cdn",
+      "profiles",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/cdn-profiles.svg"
+  },
+  {
+    "id": "connected-cache",
+    "name": "Connected Cache",
+    "aliases": [
+      "connected",
+      "cache",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/connected-cache.svg"
+  },
+  {
+    "id": "connections",
+    "name": "Connections",
+    "aliases": [
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/connections.svg"
+  },
+  {
+    "id": "ddos-protection-plans",
+    "name": "Ddos Protection Plans",
+    "aliases": [
+      "ddos",
+      "protection",
+      "plans",
+      "networking",
+      "ddosprotectionplans"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/ddosprotectionplans",
+    "path": "/azure-icons/networking/ddos-protection-plans.svg"
+  },
+  {
+    "id": "dns-multistack",
+    "name": "DNS Multistack",
+    "aliases": [
+      "dns",
+      "multistack",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/dns-multistack.svg"
+  },
+  {
+    "id": "dns-private-resolver",
+    "name": "DNS Private Resolver",
+    "aliases": [
+      "dns",
+      "private",
+      "resolver",
+      "networking",
+      "private dns",
+      "dnsresolvers"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/dnsresolvers",
+    "path": "/azure-icons/networking/dns-private-resolver.svg"
+  },
+  {
+    "id": "dns-security-policy",
+    "name": "DNS Security Policy",
+    "aliases": [
+      "dns",
+      "security",
+      "policy",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/dns-security-policy.svg"
+  },
+  {
+    "id": "dns-zones",
+    "name": "DNS Zones",
+    "aliases": [
+      "dns",
+      "zones",
+      "networking",
+      "zone",
+      "public dns",
+      "dnszones"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/dnszones",
+    "path": "/azure-icons/networking/dns-zones.svg"
+  },
+  {
+    "id": "edge-actions",
+    "name": "Edge Actions",
+    "aliases": [
+      "edge",
+      "actions",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/edge-actions.svg"
+  },
+  {
+    "id": "expressroute-circuits",
+    "name": "Expressroute Circuits",
+    "aliases": [
+      "expressroute",
+      "circuits",
+      "networking",
+      "er",
+      "hybrid",
+      "expressroutecircuits"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/expressroutecircuits",
+    "path": "/azure-icons/networking/expressroute-circuits.svg"
+  },
+  {
+    "id": "firewalls",
+    "name": "Firewalls",
+    "aliases": [
+      "networking",
+      "afw",
+      "firewall",
+      "azfw",
+      "egress",
+      "azurefirewalls"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/azurefirewalls",
+    "path": "/azure-icons/networking/firewalls.svg"
+  },
+  {
+    "id": "front-door-and-cdn-profiles",
+    "name": "Front Door And CDN Profiles",
+    "aliases": [
+      "front",
+      "door",
+      "and",
+      "cdn",
+      "profiles",
+      "networking",
+      "afd",
+      "front door"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.cdn/profiles",
+    "path": "/azure-icons/networking/front-door-and-cdn-profiles.svg"
+  },
+  {
+    "id": "ip-address-manager",
+    "name": "IP Address Manager",
+    "aliases": [
+      "ip",
+      "address",
+      "manager",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/ip-address-manager.svg"
+  },
+  {
+    "id": "ip-groups",
+    "name": "IP Groups",
+    "aliases": [
+      "ip",
+      "groups",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/ip-groups.svg"
+  },
+  {
+    "id": "load-balancer-hub",
+    "name": "Load Balancer Hub",
+    "aliases": [
+      "load",
+      "balancer",
+      "hub",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/load-balancer-hub.svg"
+  },
+  {
+    "id": "load-balancer-hub-029029174",
+    "name": "Load Balancer Hub 029029174",
+    "aliases": [
+      "load",
+      "balancer",
+      "hub",
+      "029029174",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/load-balancer-hub-029029174.svg"
+  },
+  {
+    "id": "load-balancers",
+    "name": "Load Balancers",
+    "aliases": [
+      "load",
+      "balancers",
+      "networking",
+      "lb",
+      "ilb",
+      "alb",
+      "l4",
+      "loadbalancers"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/loadbalancers",
+    "path": "/azure-icons/networking/load-balancers.svg"
+  },
+  {
+    "id": "local-network-gateways",
+    "name": "Local Network Gateways",
+    "aliases": [
+      "local",
+      "network",
+      "gateways",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/local-network-gateways.svg"
+  },
+  {
+    "id": "nat",
+    "name": "Nat",
+    "aliases": [
+      "networking",
+      "natgw",
+      "outbound",
+      "natgateways"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/natgateways",
+    "path": "/azure-icons/networking/nat.svg"
+  },
+  {
+    "id": "network-foundation-hub",
+    "name": "Network Foundation Hub",
+    "aliases": [
+      "network",
+      "foundation",
+      "hub",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/network-foundation-hub.svg"
+  },
+  {
+    "id": "network-interfaces",
+    "name": "Network Interfaces",
+    "aliases": [
+      "network",
+      "interfaces",
+      "networking",
+      "nic",
+      "vnic",
+      "networkinterfaces"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/networkinterfaces",
+    "path": "/azure-icons/networking/network-interfaces.svg"
+  },
+  {
+    "id": "network-security-groups",
+    "name": "Network Security Groups",
+    "aliases": [
+      "network",
+      "security",
+      "groups",
+      "networking",
+      "nsg",
+      "security group",
+      "acl",
+      "networksecuritygroups"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/networksecuritygroups",
+    "path": "/azure-icons/networking/network-security-groups.svg"
+  },
+  {
+    "id": "network-security-hub",
+    "name": "Network Security Hub",
+    "aliases": [
+      "network",
+      "security",
+      "hub",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/network-security-hub.svg"
+  },
+  {
+    "id": "network-watcher",
+    "name": "Network Watcher",
+    "aliases": [
+      "network",
+      "watcher",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/network-watcher.svg"
+  },
+  {
+    "id": "on-premises-data-gateways",
+    "name": "On Premises Data Gateways",
+    "aliases": [
+      "on",
+      "premises",
+      "data",
+      "gateways",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/on-premises-data-gateways.svg"
+  },
+  {
+    "id": "private-link",
+    "name": "Private Link",
+    "aliases": [
+      "private",
+      "link",
+      "networking",
+      "pls",
+      "private link service",
+      "privatelinkservices"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/privatelinkservices",
+    "path": "/azure-icons/networking/private-link.svg"
+  },
+  {
+    "id": "private-link-service",
+    "name": "Private Link Service",
+    "aliases": [
+      "private",
+      "link",
+      "service",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/private-link-service.svg"
+  },
+  {
+    "id": "private-link-services",
+    "name": "Private Link Services",
+    "aliases": [
+      "private",
+      "link",
+      "services",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/private-link-services.svg"
+  },
+  {
+    "id": "proximity-placement-groups",
+    "name": "Proximity Placement Groups",
+    "aliases": [
+      "proximity",
+      "placement",
+      "groups",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/proximity-placement-groups.svg"
+  },
+  {
+    "id": "public-ip-addresses",
+    "name": "Public IP Addresses",
+    "aliases": [
+      "public",
+      "ip",
+      "addresses",
+      "networking",
+      "pip",
+      "public ip",
+      "publicipaddresses"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/publicipaddresses",
+    "path": "/azure-icons/networking/public-ip-addresses.svg"
+  },
+  {
+    "id": "public-ip-addresses-classic",
+    "name": "Public IP Addresses Classic",
+    "aliases": [
+      "public",
+      "ip",
+      "addresses",
+      "classic",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/public-ip-addresses-classic.svg"
+  },
+  {
+    "id": "public-ip-prefixes",
+    "name": "Public IP Prefixes",
+    "aliases": [
+      "public",
+      "ip",
+      "prefixes",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/public-ip-prefixes.svg"
+  },
+  {
+    "id": "reserved-ip-addresses-classic",
+    "name": "Reserved IP Addresses Classic",
+    "aliases": [
+      "reserved",
+      "ip",
+      "addresses",
+      "classic",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/reserved-ip-addresses-classic.svg"
+  },
+  {
+    "id": "resource-management-private-link",
+    "name": "Resource Management Private Link",
+    "aliases": [
+      "resource",
+      "management",
+      "private",
+      "link",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/resource-management-private-link.svg"
+  },
+  {
+    "id": "route-filters",
+    "name": "Route Filters",
+    "aliases": [
+      "route",
+      "filters",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/route-filters.svg"
+  },
+  {
+    "id": "route-tables",
+    "name": "Route Tables",
+    "aliases": [
+      "route",
+      "tables",
+      "networking",
+      "udr",
+      "route table",
+      "routetables"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/routetables",
+    "path": "/azure-icons/networking/route-tables.svg"
+  },
+  {
+    "id": "service-endpoint-policies",
+    "name": "Service Endpoint Policies",
+    "aliases": [
+      "service",
+      "endpoint",
+      "policies",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/service-endpoint-policies.svg"
+  },
+  {
+    "id": "spot-vm",
+    "name": "Spot VM",
+    "aliases": [
+      "spot",
+      "vm",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/spot-vm.svg"
+  },
+  {
+    "id": "spot-vmss",
+    "name": "Spot Vmss",
+    "aliases": [
+      "spot",
+      "vmss",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/spot-vmss.svg"
+  },
+  {
+    "id": "subnet",
+    "name": "Subnet",
+    "aliases": [
+      "networking",
+      "snet",
+      "cidr",
+      "subnets"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/virtualnetworks/subnets",
+    "path": "/azure-icons/networking/subnet.svg"
+  },
+  {
+    "id": "traffic-manager-profiles",
+    "name": "Traffic Manager Profiles",
+    "aliases": [
+      "traffic",
+      "manager",
+      "profiles",
+      "networking",
+      "tm",
+      "traffic manager",
+      "gslb",
+      "trafficmanagerprofiles"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/trafficmanagerprofiles",
+    "path": "/azure-icons/networking/traffic-manager-profiles.svg"
+  },
+  {
+    "id": "virtual-network-gateways",
+    "name": "Virtual Network Gateways",
+    "aliases": [
+      "virtual",
+      "network",
+      "gateways",
+      "networking",
+      "vng",
+      "vpn",
+      "expressroute gateway",
+      "virtualnetworkgateways"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/virtualnetworkgateways",
+    "path": "/azure-icons/networking/virtual-network-gateways.svg"
+  },
+  {
+    "id": "virtual-networks",
+    "name": "Virtual Networks",
+    "aliases": [
+      "virtual",
+      "networks",
+      "networking",
+      "vnet",
+      "vpc",
+      "network",
+      "virtualnetworks"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/virtualnetworks",
+    "path": "/azure-icons/networking/virtual-networks.svg"
+  },
+  {
+    "id": "virtual-networks-classic",
+    "name": "Virtual Networks Classic",
+    "aliases": [
+      "virtual",
+      "networks",
+      "classic",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/virtual-networks-classic.svg"
+  },
+  {
+    "id": "virtual-router",
+    "name": "Virtual Router",
+    "aliases": [
+      "virtual",
+      "router",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/virtual-router.svg"
+  },
+  {
+    "id": "virtual-wan-hub",
+    "name": "Virtual Wan Hub",
+    "aliases": [
+      "virtual",
+      "wan",
+      "hub",
+      "networking",
+      "vhub",
+      "wan hub",
+      "virtualhubs"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/virtualhubs",
+    "path": "/azure-icons/networking/virtual-wan-hub.svg"
+  },
+  {
+    "id": "virtual-wans",
+    "name": "Virtual Wans",
+    "aliases": [
+      "virtual",
+      "wans",
+      "networking",
+      "vwan",
+      "hub",
+      "virtualwans"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/virtualwans",
+    "path": "/azure-icons/networking/virtual-wans.svg"
+  },
+  {
+    "id": "vnet-appliance",
+    "name": "VNet Appliance",
+    "aliases": [
+      "vnet",
+      "appliance",
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/vnet-appliance.svg"
+  },
+  {
+    "id": "vpnclientwindows",
+    "name": "Vpnclientwindows",
+    "aliases": [
+      "networking"
+    ],
+    "category": "Networking",
+    "serviceType": null,
+    "path": "/azure-icons/networking/vpnclientwindows.svg"
+  },
+  {
+    "id": "web-application-firewall-policies-waf",
+    "name": "Web Application Firewall Policies Waf",
+    "aliases": [
+      "web",
+      "application",
+      "firewall",
+      "policies",
+      "waf",
+      "networking",
+      "waf policy",
+      "applicationgatewaywebapplicationfirewallpolicies"
+    ],
+    "category": "Networking",
+    "serviceType": "microsoft.network/applicationgatewaywebapplicationfirewallpolicies",
+    "path": "/azure-icons/networking/web-application-firewall-policies-waf.svg"
+  },
+  {
+    "id": "agentic-web-apps",
+    "name": "Agentic Web Apps",
+    "aliases": [
+      "agentic",
+      "web",
+      "apps",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/agentic-web-apps.svg"
+  },
+  {
+    "id": "ai-gateway",
+    "name": "AI Gateway",
+    "aliases": [
+      "ai",
+      "gateway",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/ai-gateway.svg"
+  },
+  {
+    "id": "azure-access-point",
+    "name": "Azure Access Point",
+    "aliases": [
+      "azure",
+      "access",
+      "point",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/azure-access-point.svg"
+  },
+  {
+    "id": "azure-data-sharing",
+    "name": "Azure Data Sharing",
+    "aliases": [
+      "azure",
+      "data",
+      "sharing",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/azure-data-sharing.svg"
+  },
+  {
+    "id": "azure-data-transfer",
+    "name": "Azure Data Transfer",
+    "aliases": [
+      "azure",
+      "data",
+      "transfer",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/azure-data-transfer.svg"
+  },
+  {
+    "id": "ddos-custom-policy",
+    "name": "Ddos Custom Policy",
+    "aliases": [
+      "ddos",
+      "custom",
+      "policy",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/ddos-custom-policy.svg"
+  },
+  {
+    "id": "disconnected-operations",
+    "name": "Disconnected Operations",
+    "aliases": [
+      "disconnected",
+      "operations",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/disconnected-operations.svg"
+  },
+  {
+    "id": "landing-zone",
+    "name": "Landing Zone",
+    "aliases": [
+      "landing",
+      "zone",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/landing-zone.svg"
+  },
+  {
+    "id": "resiliency",
+    "name": "Resiliency",
+    "aliases": [
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/resiliency.svg"
+  },
+  {
+    "id": "toolchain-orchestrator",
+    "name": "Toolchain Orchestrator",
+    "aliases": [
+      "toolchain",
+      "orchestrator",
+      "new-icons"
+    ],
+    "category": "New Icons",
+    "serviceType": null,
+    "path": "/azure-icons/new-icons/toolchain-orchestrator.svg"
+  },
+  {
+    "id": "aks-istio",
+    "name": "AKS Istio",
+    "aliases": [
+      "aks",
+      "istio",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/aks-istio.svg"
+  },
+  {
+    "id": "app-compliance-automation",
+    "name": "App Compliance Automation",
+    "aliases": [
+      "app",
+      "compliance",
+      "automation",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/app-compliance-automation.svg"
+  },
+  {
+    "id": "aquila",
+    "name": "Aquila",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/aquila.svg"
+  },
+  {
+    "id": "arc-data-services",
+    "name": "Arc Data Services",
+    "aliases": [
+      "arc",
+      "data",
+      "services",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/arc-data-services.svg"
+  },
+  {
+    "id": "arc-postgresql",
+    "name": "Arc Postgresql",
+    "aliases": [
+      "arc",
+      "postgresql",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/arc-postgresql.svg"
+  },
+  {
+    "id": "arc-sql-managed-instance",
+    "name": "Arc SQL Managed Instance",
+    "aliases": [
+      "arc",
+      "sql",
+      "managed",
+      "instance",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/arc-sql-managed-instance.svg"
+  },
+  {
+    "id": "arc-sql-server",
+    "name": "Arc SQL Server",
+    "aliases": [
+      "arc",
+      "sql",
+      "server",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/arc-sql-server.svg"
+  },
+  {
+    "id": "avs-vm",
+    "name": "Avs VM",
+    "aliases": [
+      "avs",
+      "vm",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/avs-vm.svg"
+  },
+  {
+    "id": "azure-a",
+    "name": "Azure A",
+    "aliases": [
+      "azure",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-a.svg"
+  },
+  {
+    "id": "azure-backup-center",
+    "name": "Azure Backup Center",
+    "aliases": [
+      "azure",
+      "backup",
+      "center",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-backup-center.svg"
+  },
+  {
+    "id": "azure-center-for-sap",
+    "name": "Azure Center For Sap",
+    "aliases": [
+      "azure",
+      "center",
+      "for",
+      "sap",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-center-for-sap.svg"
+  },
+  {
+    "id": "azure-chaos-studio",
+    "name": "Azure Chaos Studio",
+    "aliases": [
+      "azure",
+      "chaos",
+      "studio",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-chaos-studio.svg"
+  },
+  {
+    "id": "azure-cloud-shell",
+    "name": "Azure Cloud Shell",
+    "aliases": [
+      "azure",
+      "cloud",
+      "shell",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-cloud-shell.svg"
+  },
+  {
+    "id": "azure-communication-services",
+    "name": "Azure Communication Services",
+    "aliases": [
+      "azure",
+      "communication",
+      "services",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-communication-services.svg"
+  },
+  {
+    "id": "azure-consumption-commitment",
+    "name": "Azure Consumption Commitment",
+    "aliases": [
+      "azure",
+      "consumption",
+      "commitment",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-consumption-commitment.svg"
+  },
+  {
+    "id": "azure-deployment-environments",
+    "name": "Azure Deployment Environments",
+    "aliases": [
+      "azure",
+      "deployment",
+      "environments",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-deployment-environments.svg"
+  },
+  {
+    "id": "azure-dev-tunnels",
+    "name": "Azure Dev Tunnels",
+    "aliases": [
+      "azure",
+      "dev",
+      "tunnels",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-dev-tunnels.svg"
+  },
+  {
+    "id": "azure-edge-hardware-center",
+    "name": "Azure Edge Hardware Center",
+    "aliases": [
+      "azure",
+      "edge",
+      "hardware",
+      "center",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-edge-hardware-center.svg"
+  },
+  {
+    "id": "azure-enclaves",
+    "name": "Azure Enclaves",
+    "aliases": [
+      "azure",
+      "enclaves",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-enclaves.svg"
+  },
+  {
+    "id": "azure-hpc-workbenches",
+    "name": "Azure Hpc Workbenches",
+    "aliases": [
+      "azure",
+      "hpc",
+      "workbenches",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-hpc-workbenches.svg"
+  },
+  {
+    "id": "azure-load-testing",
+    "name": "Azure Load Testing",
+    "aliases": [
+      "azure",
+      "load",
+      "testing",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-load-testing.svg"
+  },
+  {
+    "id": "azure-managed-grafana",
+    "name": "Azure Managed Grafana",
+    "aliases": [
+      "azure",
+      "managed",
+      "grafana",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-managed-grafana.svg"
+  },
+  {
+    "id": "azure-monitor-dashboard",
+    "name": "Azure Monitor Dashboard",
+    "aliases": [
+      "azure",
+      "monitor",
+      "dashboard",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-monitor-dashboard.svg"
+  },
+  {
+    "id": "azure-network-function-manager",
+    "name": "Azure Network Function Manager",
+    "aliases": [
+      "azure",
+      "network",
+      "function",
+      "manager",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-network-function-manager.svg"
+  },
+  {
+    "id": "azure-network-function-manager-functions",
+    "name": "Azure Network Function Manager Functions",
+    "aliases": [
+      "azure",
+      "network",
+      "function",
+      "manager",
+      "functions",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-network-function-manager-functions.svg"
+  },
+  {
+    "id": "azure-orbital",
+    "name": "Azure Orbital",
+    "aliases": [
+      "azure",
+      "orbital",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-orbital.svg"
+  },
+  {
+    "id": "azure-quotas",
+    "name": "Azure Quotas",
+    "aliases": [
+      "azure",
+      "quotas",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-quotas.svg"
+  },
+  {
+    "id": "azure-sphere",
+    "name": "Azure Sphere",
+    "aliases": [
+      "azure",
+      "sphere",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-sphere.svg"
+  },
+  {
+    "id": "azure-storage-mover",
+    "name": "Azure Storage Mover",
+    "aliases": [
+      "azure",
+      "storage",
+      "mover",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-storage-mover.svg"
+  },
+  {
+    "id": "azure-support-center-blue",
+    "name": "Azure Support Center Blue",
+    "aliases": [
+      "azure",
+      "support",
+      "center",
+      "blue",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-support-center-blue.svg"
+  },
+  {
+    "id": "azure-sustainability",
+    "name": "Azure Sustainability",
+    "aliases": [
+      "azure",
+      "sustainability",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-sustainability.svg"
+  },
+  {
+    "id": "azure-video-indexer",
+    "name": "Azure Video Indexer",
+    "aliases": [
+      "azure",
+      "video",
+      "indexer",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-video-indexer.svg"
+  },
+  {
+    "id": "azure-virtual-desktop",
+    "name": "Azure Virtual Desktop",
+    "aliases": [
+      "azure",
+      "virtual",
+      "desktop",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-virtual-desktop.svg"
+  },
+  {
+    "id": "azure-vmware-solution",
+    "name": "Azure Vmware Solution",
+    "aliases": [
+      "azure",
+      "vmware",
+      "solution",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azure-vmware-solution.svg"
+  },
+  {
+    "id": "azureattestation",
+    "name": "Azureattestation",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azureattestation.svg"
+  },
+  {
+    "id": "azurite",
+    "name": "Azurite",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/azurite.svg"
+  },
+  {
+    "id": "backup-vault",
+    "name": "Backup Vault",
+    "aliases": [
+      "backup",
+      "vault",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/backup-vault.svg"
+  },
+  {
+    "id": "bare-metal-infrastructure",
+    "name": "Bare Metal Infrastructure",
+    "aliases": [
+      "bare",
+      "metal",
+      "infrastructure",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/bare-metal-infrastructure.svg"
+  },
+  {
+    "id": "breeze",
+    "name": "Breeze",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/breeze.svg"
+  },
+  {
+    "id": "capacity-reservation-groups",
+    "name": "Capacity Reservation Groups",
+    "aliases": [
+      "capacity",
+      "reservation",
+      "groups",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/capacity-reservation-groups.svg"
+  },
+  {
+    "id": "central-service-instance-for-sap",
+    "name": "Central Service Instance For Sap",
+    "aliases": [
+      "central",
+      "service",
+      "instance",
+      "for",
+      "sap",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/central-service-instance-for-sap.svg"
+  },
+  {
+    "id": "ceres",
+    "name": "Ceres",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/ceres.svg"
+  },
+  {
+    "id": "cloud-services-extended-support",
+    "name": "Cloud Services Extended Support",
+    "aliases": [
+      "cloud",
+      "services",
+      "extended",
+      "support",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/cloud-services-extended-support.svg"
+  },
+  {
+    "id": "community-images",
+    "name": "Community Images",
+    "aliases": [
+      "community",
+      "images",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/community-images.svg"
+  },
+  {
+    "id": "compliance-center",
+    "name": "Compliance Center",
+    "aliases": [
+      "compliance",
+      "center",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/compliance-center.svg"
+  },
+  {
+    "id": "confidential-ledgers",
+    "name": "Confidential Ledgers",
+    "aliases": [
+      "confidential",
+      "ledgers",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/confidential-ledgers.svg"
+  },
+  {
+    "id": "connected-vehicle-platform",
+    "name": "Connected Vehicle Platform",
+    "aliases": [
+      "connected",
+      "vehicle",
+      "platform",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/connected-vehicle-platform.svg"
+  },
+  {
+    "id": "container-apps-environments",
+    "name": "Container Apps Environments",
+    "aliases": [
+      "container",
+      "apps",
+      "environments",
+      "other",
+      "aca env",
+      "container apps env",
+      "managedenvironments"
+    ],
+    "category": "Other",
+    "serviceType": "microsoft.app/managedenvironments",
+    "path": "/azure-icons/other/container-apps-environments.svg"
+  },
+  {
+    "id": "cost-export",
+    "name": "Cost Export",
+    "aliases": [
+      "cost",
+      "export",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/cost-export.svg"
+  },
+  {
+    "id": "custom-ip-prefix",
+    "name": "Custom IP Prefix",
+    "aliases": [
+      "custom",
+      "ip",
+      "prefix",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/custom-ip-prefix.svg"
+  },
+  {
+    "id": "dashboard-hub",
+    "name": "Dashboard Hub",
+    "aliases": [
+      "dashboard",
+      "hub",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/dashboard-hub.svg"
+  },
+  {
+    "id": "data-collection-rules",
+    "name": "Data Collection Rules",
+    "aliases": [
+      "data",
+      "collection",
+      "rules",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/data-collection-rules.svg"
+  },
+  {
+    "id": "database-instance-for-sap",
+    "name": "Database Instance For Sap",
+    "aliases": [
+      "database",
+      "instance",
+      "for",
+      "sap",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/database-instance-for-sap.svg"
+  },
+  {
+    "id": "dedicated-hsm",
+    "name": "Dedicated HSM",
+    "aliases": [
+      "dedicated",
+      "hsm",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/dedicated-hsm.svg"
+  },
+  {
+    "id": "defender-cm-local-manager",
+    "name": "Defender Cm Local Manager",
+    "aliases": [
+      "defender",
+      "cm",
+      "local",
+      "manager",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-cm-local-manager.svg"
+  },
+  {
+    "id": "defender-dcs-controller",
+    "name": "Defender Dcs Controller",
+    "aliases": [
+      "defender",
+      "dcs",
+      "controller",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-dcs-controller.svg"
+  },
+  {
+    "id": "defender-distributer-control-system",
+    "name": "Defender Distributer Control System",
+    "aliases": [
+      "defender",
+      "distributer",
+      "control",
+      "system",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-distributer-control-system.svg"
+  },
+  {
+    "id": "defender-engineering-station",
+    "name": "Defender Engineering Station",
+    "aliases": [
+      "defender",
+      "engineering",
+      "station",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-engineering-station.svg"
+  },
+  {
+    "id": "defender-external-management",
+    "name": "Defender External Management",
+    "aliases": [
+      "defender",
+      "external",
+      "management",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-external-management.svg"
+  },
+  {
+    "id": "defender-freezer-monitor",
+    "name": "Defender Freezer Monitor",
+    "aliases": [
+      "defender",
+      "freezer",
+      "monitor",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-freezer-monitor.svg"
+  },
+  {
+    "id": "defender-historian",
+    "name": "Defender Historian",
+    "aliases": [
+      "defender",
+      "historian",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-historian.svg"
+  },
+  {
+    "id": "defender-hmi",
+    "name": "Defender Hmi",
+    "aliases": [
+      "defender",
+      "hmi",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-hmi.svg"
+  },
+  {
+    "id": "defender-industrial-packaging-system",
+    "name": "Defender Industrial Packaging System",
+    "aliases": [
+      "defender",
+      "industrial",
+      "packaging",
+      "system",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-industrial-packaging-system.svg"
+  },
+  {
+    "id": "defender-industrial-printer",
+    "name": "Defender Industrial Printer",
+    "aliases": [
+      "defender",
+      "industrial",
+      "printer",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-industrial-printer.svg"
+  },
+  {
+    "id": "defender-industrial-robot",
+    "name": "Defender Industrial Robot",
+    "aliases": [
+      "defender",
+      "industrial",
+      "robot",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-industrial-robot.svg"
+  },
+  {
+    "id": "defender-industrial-scale-system",
+    "name": "Defender Industrial Scale System",
+    "aliases": [
+      "defender",
+      "industrial",
+      "scale",
+      "system",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-industrial-scale-system.svg"
+  },
+  {
+    "id": "defender-marquee",
+    "name": "Defender Marquee",
+    "aliases": [
+      "defender",
+      "marquee",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-marquee.svg"
+  },
+  {
+    "id": "defender-meter",
+    "name": "Defender Meter",
+    "aliases": [
+      "defender",
+      "meter",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-meter.svg"
+  },
+  {
+    "id": "defender-plc",
+    "name": "Defender Plc",
+    "aliases": [
+      "defender",
+      "plc",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-plc.svg"
+  },
+  {
+    "id": "defender-pneumatic-device",
+    "name": "Defender Pneumatic Device",
+    "aliases": [
+      "defender",
+      "pneumatic",
+      "device",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-pneumatic-device.svg"
+  },
+  {
+    "id": "defender-programable-board",
+    "name": "Defender Programable Board",
+    "aliases": [
+      "defender",
+      "programable",
+      "board",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-programable-board.svg"
+  },
+  {
+    "id": "defender-relay",
+    "name": "Defender Relay",
+    "aliases": [
+      "defender",
+      "relay",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-relay.svg"
+  },
+  {
+    "id": "defender-robot-controller",
+    "name": "Defender Robot Controller",
+    "aliases": [
+      "defender",
+      "robot",
+      "controller",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-robot-controller.svg"
+  },
+  {
+    "id": "defender-rtu",
+    "name": "Defender Rtu",
+    "aliases": [
+      "defender",
+      "rtu",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-rtu.svg"
+  },
+  {
+    "id": "defender-sensor",
+    "name": "Defender Sensor",
+    "aliases": [
+      "defender",
+      "sensor",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-sensor.svg"
+  },
+  {
+    "id": "defender-slot",
+    "name": "Defender Slot",
+    "aliases": [
+      "defender",
+      "slot",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-slot.svg"
+  },
+  {
+    "id": "defender-web-guiding-system",
+    "name": "Defender Web Guiding System",
+    "aliases": [
+      "defender",
+      "web",
+      "guiding",
+      "system",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/defender-web-guiding-system.svg"
+  },
+  {
+    "id": "device-update-iot-hub",
+    "name": "Device Update IoT Hub",
+    "aliases": [
+      "device",
+      "update",
+      "iot",
+      "hub",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/device-update-iot-hub.svg"
+  },
+  {
+    "id": "disk-pool",
+    "name": "Disk Pool",
+    "aliases": [
+      "disk",
+      "pool",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/disk-pool.svg"
+  },
+  {
+    "id": "edge-management",
+    "name": "Edge Management",
+    "aliases": [
+      "edge",
+      "management",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/edge-management.svg"
+  },
+  {
+    "id": "elastic-san",
+    "name": "Elastic San",
+    "aliases": [
+      "elastic",
+      "san",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/elastic-san.svg"
+  },
+  {
+    "id": "exchange-on-premises-access",
+    "name": "Exchange On Premises Access",
+    "aliases": [
+      "exchange",
+      "on",
+      "premises",
+      "access",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/exchange-on-premises-access.svg"
+  },
+  {
+    "id": "express-route-traffic-collector",
+    "name": "Express Route Traffic Collector",
+    "aliases": [
+      "express",
+      "route",
+      "traffic",
+      "collector",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/express-route-traffic-collector.svg"
+  },
+  {
+    "id": "expressroute-direct",
+    "name": "Expressroute Direct",
+    "aliases": [
+      "expressroute",
+      "direct",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/expressroute-direct.svg"
+  },
+  {
+    "id": "fhir-service",
+    "name": "Fhir Service",
+    "aliases": [
+      "fhir",
+      "service",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/fhir-service.svg"
+  },
+  {
+    "id": "fiji",
+    "name": "Fiji",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/fiji.svg"
+  },
+  {
+    "id": "hdi-aks-cluster",
+    "name": "Hdi AKS Cluster",
+    "aliases": [
+      "hdi",
+      "aks",
+      "cluster",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/hdi-aks-cluster.svg"
+  },
+  {
+    "id": "icm-troubleshooting",
+    "name": "Icm Troubleshooting",
+    "aliases": [
+      "icm",
+      "troubleshooting",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/icm-troubleshooting.svg"
+  },
+  {
+    "id": "internet-analyzer-profiles",
+    "name": "Internet Analyzer Profiles",
+    "aliases": [
+      "internet",
+      "analyzer",
+      "profiles",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/internet-analyzer-profiles.svg"
+  },
+  {
+    "id": "kubernetes-fleet-manager",
+    "name": "Kubernetes Fleet Manager",
+    "aliases": [
+      "kubernetes",
+      "fleet",
+      "manager",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/kubernetes-fleet-manager.svg"
+  },
+  {
+    "id": "log-analytics-query-pack",
+    "name": "Log Analytics Query Pack",
+    "aliases": [
+      "log",
+      "analytics",
+      "query",
+      "pack",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/log-analytics-query-pack.svg"
+  },
+  {
+    "id": "managed-instance-apache-cassandra",
+    "name": "Managed Instance Apache Cassandra",
+    "aliases": [
+      "managed",
+      "instance",
+      "apache",
+      "cassandra",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/managed-instance-apache-cassandra.svg"
+  },
+  {
+    "id": "medtech-service",
+    "name": "Medtech Service",
+    "aliases": [
+      "medtech",
+      "service",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/medtech-service.svg"
+  },
+  {
+    "id": "microsoft-dev-box",
+    "name": "Microsoft Dev Box",
+    "aliases": [
+      "microsoft",
+      "dev",
+      "box",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/microsoft-dev-box.svg"
+  },
+  {
+    "id": "microsoft-discovery",
+    "name": "Microsoft Discovery",
+    "aliases": [
+      "microsoft",
+      "discovery",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/microsoft-discovery.svg"
+  },
+  {
+    "id": "mission-landing-zone",
+    "name": "Mission Landing Zone",
+    "aliases": [
+      "mission",
+      "landing",
+      "zone",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/mission-landing-zone.svg"
+  },
+  {
+    "id": "mobile-networks",
+    "name": "Mobile Networks",
+    "aliases": [
+      "mobile",
+      "networks",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/mobile-networks.svg"
+  },
+  {
+    "id": "modular-data-center",
+    "name": "Modular Data Center",
+    "aliases": [
+      "modular",
+      "data",
+      "center",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/modular-data-center.svg"
+  },
+  {
+    "id": "monitor-health-models",
+    "name": "Monitor Health Models",
+    "aliases": [
+      "monitor",
+      "health",
+      "models",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/monitor-health-models.svg"
+  },
+  {
+    "id": "network-managers",
+    "name": "Network Managers",
+    "aliases": [
+      "network",
+      "managers",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/network-managers.svg"
+  },
+  {
+    "id": "network-security-perimeters",
+    "name": "Network Security Perimeters",
+    "aliases": [
+      "network",
+      "security",
+      "perimeters",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/network-security-perimeters.svg"
+  },
+  {
+    "id": "open-supply-chain-platform",
+    "name": "Open Supply Chain Platform",
+    "aliases": [
+      "open",
+      "supply",
+      "chain",
+      "platform",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/open-supply-chain-platform.svg"
+  },
+  {
+    "id": "osconfig",
+    "name": "Osconfig",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/osconfig.svg"
+  },
+  {
+    "id": "peering-service",
+    "name": "Peering Service",
+    "aliases": [
+      "peering",
+      "service",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/peering-service.svg"
+  },
+  {
+    "id": "peerings",
+    "name": "Peerings",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/peerings.svg"
+  },
+  {
+    "id": "private-endpoints",
+    "name": "Private Endpoints",
+    "aliases": [
+      "private",
+      "endpoints",
+      "other",
+      "pe",
+      "private link",
+      "privatelink",
+      "privateendpoints"
+    ],
+    "category": "Other",
+    "serviceType": "microsoft.network/privateendpoints",
+    "path": "/azure-icons/other/private-endpoints.svg"
+  },
+  {
+    "id": "promethus",
+    "name": "Promethus",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/promethus.svg"
+  },
+  {
+    "id": "reserved-capacity",
+    "name": "Reserved Capacity",
+    "aliases": [
+      "reserved",
+      "capacity",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/reserved-capacity.svg"
+  },
+  {
+    "id": "resource-guard",
+    "name": "Resource Guard",
+    "aliases": [
+      "resource",
+      "guard",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/resource-guard.svg"
+  },
+  {
+    "id": "resource-mover",
+    "name": "Resource Mover",
+    "aliases": [
+      "resource",
+      "mover",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/resource-mover.svg"
+  },
+  {
+    "id": "rtos",
+    "name": "Rtos",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/rtos.svg"
+  },
+  {
+    "id": "savings-plans",
+    "name": "Savings Plans",
+    "aliases": [
+      "savings",
+      "plans",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/savings-plans.svg"
+  },
+  {
+    "id": "scvmm-management-servers",
+    "name": "Scvmm Management Servers",
+    "aliases": [
+      "scvmm",
+      "management",
+      "servers",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/scvmm-management-servers.svg"
+  },
+  {
+    "id": "sonic-dash",
+    "name": "Sonic Dash",
+    "aliases": [
+      "sonic",
+      "dash",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/sonic-dash.svg"
+  },
+  {
+    "id": "ssh-keys",
+    "name": "SSH Keys",
+    "aliases": [
+      "ssh",
+      "keys",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/ssh-keys.svg"
+  },
+  {
+    "id": "storage-functions",
+    "name": "Storage Functions",
+    "aliases": [
+      "storage",
+      "functions",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/storage-functions.svg"
+  },
+  {
+    "id": "targets-management",
+    "name": "Targets Management",
+    "aliases": [
+      "targets",
+      "management",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/targets-management.svg"
+  },
+  {
+    "id": "template-specs",
+    "name": "Template Specs",
+    "aliases": [
+      "template",
+      "specs",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/template-specs.svg"
+  },
+  {
+    "id": "test-base",
+    "name": "Test Base",
+    "aliases": [
+      "test",
+      "base",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/test-base.svg"
+  },
+  {
+    "id": "update-management-center",
+    "name": "Update Management Center",
+    "aliases": [
+      "update",
+      "management",
+      "center",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/update-management-center.svg"
+  },
+  {
+    "id": "video-analyzers",
+    "name": "Video Analyzers",
+    "aliases": [
+      "video",
+      "analyzers",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/video-analyzers.svg"
+  },
+  {
+    "id": "virtual-instance-for-sap",
+    "name": "Virtual Instance For Sap",
+    "aliases": [
+      "virtual",
+      "instance",
+      "for",
+      "sap",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/virtual-instance-for-sap.svg"
+  },
+  {
+    "id": "virtual-visits-builder",
+    "name": "Virtual Visits Builder",
+    "aliases": [
+      "virtual",
+      "visits",
+      "builder",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/virtual-visits-builder.svg"
+  },
+  {
+    "id": "vm-app-definitions",
+    "name": "VM App Definitions",
+    "aliases": [
+      "vm",
+      "app",
+      "definitions",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/vm-app-definitions.svg"
+  },
+  {
+    "id": "vm-app-versions",
+    "name": "VM App Versions",
+    "aliases": [
+      "vm",
+      "app",
+      "versions",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/vm-app-versions.svg"
+  },
+  {
+    "id": "vm-image-version",
+    "name": "VM Image Version",
+    "aliases": [
+      "vm",
+      "image",
+      "version",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/vm-image-version.svg"
+  },
+  {
+    "id": "wac",
+    "name": "Wac",
+    "aliases": [
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/wac.svg"
+  },
+  {
+    "id": "wac-installer",
+    "name": "Wac Installer",
+    "aliases": [
+      "wac",
+      "installer",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/wac-installer.svg"
+  },
+  {
+    "id": "web-app-database",
+    "name": "Web App Database",
+    "aliases": [
+      "web",
+      "app",
+      "database",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/web-app-database.svg"
+  },
+  {
+    "id": "web-jobs",
+    "name": "Web Jobs",
+    "aliases": [
+      "web",
+      "jobs",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/web-jobs.svg"
+  },
+  {
+    "id": "windows-notification-services",
+    "name": "Windows Notification Services",
+    "aliases": [
+      "windows",
+      "notification",
+      "services",
+      "other"
+    ],
+    "category": "Other",
+    "serviceType": null,
+    "path": "/azure-icons/other/windows-notification-services.svg"
+  },
+  {
+    "id": "worker-container-app",
+    "name": "Worker Container App",
+    "aliases": [
+      "worker",
+      "container",
+      "app",
+      "other",
+      "aca",
+      "container apps",
+      "serverless containers",
+      "containerapps"
+    ],
+    "category": "Other",
+    "serviceType": "microsoft.app/containerapps",
+    "path": "/azure-icons/other/worker-container-app.svg"
+  },
+  {
+    "id": "application-security-groups",
+    "name": "Application Security Groups",
+    "aliases": [
+      "application",
+      "security",
+      "groups"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/application-security-groups.svg"
+  },
+  {
+    "id": "azure-information-protection",
+    "name": "Azure Information Protection",
+    "aliases": [
+      "azure",
+      "information",
+      "protection",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/azure-information-protection.svg"
+  },
+  {
+    "id": "azure-sentinel",
+    "name": "Azure Sentinel",
+    "aliases": [
+      "azure",
+      "sentinel",
+      "security",
+      "siem",
+      "soar",
+      "onboardingstates"
+    ],
+    "category": "Security",
+    "serviceType": "microsoft.securityinsights/onboardingstates",
+    "path": "/azure-icons/security/azure-sentinel.svg"
+  },
+  {
+    "id": "conditional-access",
+    "name": "Conditional Access",
+    "aliases": [
+      "conditional",
+      "access",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/conditional-access.svg"
+  },
+  {
+    "id": "detonation",
+    "name": "Detonation",
+    "aliases": [
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/detonation.svg"
+  },
+  {
+    "id": "entra-identity-risky-signins",
+    "name": "Entra Identity Risky Signins",
+    "aliases": [
+      "entra",
+      "identity",
+      "risky",
+      "signins",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/entra-identity-risky-signins.svg"
+  },
+  {
+    "id": "entra-identity-risky-users",
+    "name": "Entra Identity Risky Users",
+    "aliases": [
+      "entra",
+      "identity",
+      "risky",
+      "users",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/entra-identity-risky-users.svg"
+  },
+  {
+    "id": "extendedsecurityupdates",
+    "name": "Extendedsecurityupdates",
+    "aliases": [
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/extendedsecurityupdates.svg"
+  },
+  {
+    "id": "identity-secure-score",
+    "name": "Identity Secure Score",
+    "aliases": [
+      "identity",
+      "secure",
+      "score",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/identity-secure-score.svg"
+  },
+  {
+    "id": "key-vaults",
+    "name": "Key Vaults",
+    "aliases": [
+      "key",
+      "vaults",
+      "security",
+      "kv",
+      "keyvault",
+      "secrets",
+      "kms",
+      "certs"
+    ],
+    "category": "Security",
+    "serviceType": "microsoft.keyvault/vaults",
+    "path": "/azure-icons/security/key-vaults.svg"
+  },
+  {
+    "id": "microsoft-defender-easm",
+    "name": "Microsoft Defender Easm",
+    "aliases": [
+      "microsoft",
+      "defender",
+      "easm",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/microsoft-defender-easm.svg"
+  },
+  {
+    "id": "microsoft-defender-for-cloud",
+    "name": "Microsoft Defender For Cloud",
+    "aliases": [
+      "microsoft",
+      "defender",
+      "for",
+      "cloud",
+      "security",
+      "cspm",
+      "security center",
+      "pricings"
+    ],
+    "category": "Security",
+    "serviceType": "microsoft.security/pricings",
+    "path": "/azure-icons/security/microsoft-defender-for-cloud.svg"
+  },
+  {
+    "id": "microsoft-defender-for-iot",
+    "name": "Microsoft Defender For IoT",
+    "aliases": [
+      "microsoft",
+      "defender",
+      "for",
+      "iot",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/microsoft-defender-for-iot.svg"
+  },
+  {
+    "id": "multifactor-authentication",
+    "name": "Multifactor Authentication",
+    "aliases": [
+      "multifactor",
+      "authentication",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/multifactor-authentication.svg"
+  },
+  {
+    "id": "user-settings",
+    "name": "User Settings",
+    "aliases": [
+      "user",
+      "settings",
+      "security"
+    ],
+    "category": "Security",
+    "serviceType": null,
+    "path": "/azure-icons/security/user-settings.svg"
+  },
+  {
+    "id": "azure-databox-gateway",
+    "name": "Azure Databox Gateway",
+    "aliases": [
+      "azure",
+      "databox",
+      "gateway",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/azure-databox-gateway.svg"
+  },
+  {
+    "id": "azure-fileshares",
+    "name": "Azure Fileshares",
+    "aliases": [
+      "azure",
+      "fileshares",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/azure-fileshares.svg"
+  },
+  {
+    "id": "azure-hcp-cache",
+    "name": "Azure Hcp Cache",
+    "aliases": [
+      "azure",
+      "hcp",
+      "cache",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/azure-hcp-cache.svg"
+  },
+  {
+    "id": "azure-netapp-files",
+    "name": "Azure Netapp Files",
+    "aliases": [
+      "azure",
+      "netapp",
+      "files",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/azure-netapp-files.svg"
+  },
+  {
+    "id": "data-box",
+    "name": "Data Box",
+    "aliases": [
+      "data",
+      "box",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/data-box.svg"
+  },
+  {
+    "id": "data-lake-storage-gen1",
+    "name": "Data Lake Storage Gen1",
+    "aliases": [
+      "data",
+      "lake",
+      "storage",
+      "gen1"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/data-lake-storage-gen1.svg"
+  },
+  {
+    "id": "data-share-invitations",
+    "name": "Data Share Invitations",
+    "aliases": [
+      "data",
+      "share",
+      "invitations",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/data-share-invitations.svg"
+  },
+  {
+    "id": "data-shares",
+    "name": "Data Shares",
+    "aliases": [
+      "data",
+      "shares",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/data-shares.svg"
+  },
+  {
+    "id": "data-virtualization",
+    "name": "Data Virtualization",
+    "aliases": [
+      "data",
+      "virtualization",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/data-virtualization.svg"
+  },
+  {
+    "id": "import-export-jobs",
+    "name": "Import Export Jobs",
+    "aliases": [
+      "import",
+      "export",
+      "jobs",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/import-export-jobs.svg"
+  },
+  {
+    "id": "managed-file-shares",
+    "name": "Managed File Shares",
+    "aliases": [
+      "managed",
+      "file",
+      "shares",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/managed-file-shares.svg"
+  },
+  {
+    "id": "recovery-services-vaults",
+    "name": "Recovery Services Vaults",
+    "aliases": [
+      "recovery",
+      "services",
+      "vaults",
+      "storage",
+      "rsv",
+      "backup",
+      "asr",
+      "dr"
+    ],
+    "category": "Storage",
+    "serviceType": "microsoft.recoveryservices/vaults",
+    "path": "/azure-icons/storage/recovery-services-vaults.svg"
+  },
+  {
+    "id": "storage-accounts",
+    "name": "Storage Accounts",
+    "aliases": [
+      "storage",
+      "accounts",
+      "st",
+      "blob",
+      "adls",
+      "files",
+      "queue",
+      "storageaccounts"
+    ],
+    "category": "Storage",
+    "serviceType": "microsoft.storage/storageaccounts",
+    "path": "/azure-icons/storage/storage-accounts.svg"
+  },
+  {
+    "id": "storage-accounts-classic",
+    "name": "Storage Accounts Classic",
+    "aliases": [
+      "storage",
+      "accounts",
+      "classic"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storage-accounts-classic.svg"
+  },
+  {
+    "id": "storage-actions",
+    "name": "Storage Actions",
+    "aliases": [
+      "storage",
+      "actions"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storage-actions.svg"
+  },
+  {
+    "id": "storage-explorer",
+    "name": "Storage Explorer",
+    "aliases": [
+      "storage",
+      "explorer"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storage-explorer.svg"
+  },
+  {
+    "id": "storage-hubs",
+    "name": "Storage Hubs",
+    "aliases": [
+      "storage",
+      "hubs"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storage-hubs.svg"
+  },
+  {
+    "id": "storage-sync-services",
+    "name": "Storage Sync Services",
+    "aliases": [
+      "storage",
+      "sync",
+      "services"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storage-sync-services.svg"
+  },
+  {
+    "id": "storsimple-data-managers",
+    "name": "Storsimple Data Managers",
+    "aliases": [
+      "storsimple",
+      "data",
+      "managers",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storsimple-data-managers.svg"
+  },
+  {
+    "id": "storsimple-device-managers",
+    "name": "Storsimple Device Managers",
+    "aliases": [
+      "storsimple",
+      "device",
+      "managers",
+      "storage"
+    ],
+    "category": "Storage",
+    "serviceType": null,
+    "path": "/azure-icons/storage/storsimple-device-managers.svg"
+  },
+  {
+    "id": "api-center",
+    "name": "API Center",
+    "aliases": [
+      "api",
+      "center",
+      "web"
+    ],
+    "category": "Web",
+    "serviceType": null,
+    "path": "/azure-icons/web/api-center.svg"
+  },
+  {
+    "id": "app-space",
+    "name": "App Space",
+    "aliases": [
+      "app",
+      "space",
+      "web"
+    ],
+    "category": "Web",
+    "serviceType": null,
+    "path": "/azure-icons/web/app-space.svg"
+  },
+  {
+    "id": "app-space-component",
+    "name": "App Space Component",
+    "aliases": [
+      "app",
+      "space",
+      "component",
+      "web"
+    ],
+    "category": "Web",
+    "serviceType": null,
+    "path": "/azure-icons/web/app-space-component.svg"
+  },
+  {
+    "id": "azure-media-service",
+    "name": "Azure Media Service",
+    "aliases": [
+      "azure",
+      "media",
+      "service",
+      "web"
+    ],
+    "category": "Web",
+    "serviceType": null,
+    "path": "/azure-icons/web/azure-media-service.svg"
+  },
+  {
+    "id": "signalr",
+    "name": "Signalr",
+    "aliases": [
+      "web",
+      "websockets",
+      "realtime"
+    ],
+    "category": "Web",
+    "serviceType": "microsoft.signalrservice/signalr",
+    "path": "/azure-icons/web/signalr.svg"
+  },
+  {
+    "id": "static-apps",
+    "name": "Static Apps",
+    "aliases": [
+      "static",
+      "apps",
+      "web",
+      "swa",
+      "static web app",
+      "staticsites"
+    ],
+    "category": "Web",
+    "serviceType": "microsoft.web/staticsites",
+    "path": "/azure-icons/web/static-apps.svg"
+  },
+  {
+    "id": "generic-azure",
+    "name": "Azure Resource (Generic)",
+    "aliases": [
+      "azure",
+      "resource",
+      "cloud",
+      "generic",
+      "unknown"
+    ],
+    "category": "General",
+    "serviceType": "microsoft.resources/generic",
+    "path": "/azure-icons/generic-azure.svg"
+  }
+]

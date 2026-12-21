@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root {
+    --studio-canvas: #FAFAFA;
+    --studio-surface: #FFFFFF;
+    --studio-border: #E5E7EB;
+    --studio-border-strong: #CBD5E1;
+    --studio-ink: #0F172A;
+    --studio-ink-secondary: #475569;
+    --studio-ink-muted: #64748B;
+    --studio-azure: #0078D4;
+    --studio-azure-hover: #0066B4;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--studio-canvas);
+    color: var(--studio-ink);
+  }
+}
+
+.font-mono-meta {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Crisp React Flow editorial overrides */
+.react-flow__pane {
+  cursor: default;
+}
+
+.react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.react-flow__node-group,
+.react-flow__node-service,
+.react-flow__node-note {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+/* Revision.app Perimeter Anchor Handles */
+.react-flow__handle.perimeter-handle {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  border: 1.5px solid #93C5FD;
+  background-color: #FFFFFF;
+  opacity: 0;
+  transition: transform 110ms ease, border-color 110ms ease, background-color 110ms ease, opacity 120ms ease;
+}
+
+.react-flow__node-service:hover .react-flow__handle.perimeter-handle,
+.arrow-mode .studio-node .react-flow__handle.perimeter-handle,
+.react-flow__handle.perimeter-handle.is-arrow-mode,
+.react-flow__handle.perimeter-handle.connectingfrom,
+.react-flow__handle.perimeter-handle.connectingto {
+  opacity: 1;
+}
+
+.arrow-mode .studio-node:hover .react-flow__handle.perimeter-handle {
+  border-color: #60A5FA;
+  background-color: #EFF6FF;
+}
+
+.react-flow__handle.perimeter-handle:hover {
+  transform: scale(1.45);
+  border-color: #0078D4 !important;
+  background-color: #0078D4 !important;
+}
+
+/* Layering: nested groups (0..9) < edge paths (10) < service/note cards (20+) < edge labels (30) */
+.react-flow__edges {
+  z-index: 10 !important;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 30 !important;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Subtle custom scrollbars for sidebars and popovers */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
