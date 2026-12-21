@@ -9,15 +9,16 @@ import {
 } from '../shared/types';
 import type { Env } from './types';
 
-export const AZURE_RESOURCES_KQL = `Resources | project azure_resource_id = id, name, service_type = tolower(type), region = location, resourceGroup, subscriptionId, sku = coalesce(tostring(sku.name), tostring(properties.sku.name), ""), tags, properties`;
+export const AZURE_RESOURCES_KQL = `Resources | project azure_resource_id = id, name, service_type = tolower(type), kind = tolower(tostring(kind)), region = location, resourceGroup, subscriptionId, sku = coalesce(tostring(sku.name), tostring(properties.sku.name), tostring(properties.hardwareProfile.vmSize), ""), tags, properties`;
 
-export const AZURE_CONTAINERS_KQL = `ResourceContainers | where type in~ ('microsoft.resources/subscriptions', 'microsoft.resources/subscriptions/resourcegroups') | project id, name, type, subscriptionId, resourceGroup`;
+export const AZURE_CONTAINERS_KQL = `ResourceContainers | where type in~ ('microsoft.resources/subscriptions', 'microsoft.resources/subscriptions/resourcegroups') | project id, name, type, location, tags, properties, subscriptionId, resourceGroup`;
 
 interface ResourceGraphResourceRow {
   azure_resource_id: string;
   name: string;
   service_type: string;
-  region?: string;
+  kind?: string | null;
+  region?: string | null;
   resourceGroup?: string;
   subscriptionId?: string;
   sku?: string | null;
@@ -29,6 +30,9 @@ interface ResourceGraphContainerRow {
   id: string;
   name: string;
   type: string;
+  location?: string | null;
+  tags?: Record<string, string> | null;
+  properties?: Record<string, unknown> | null;
   subscriptionId?: string;
   resourceGroup?: string;
 }
@@ -53,11 +57,25 @@ for (const [svcType, slug] of Object.entries(catalog.extraServiceTypeToSlug)) {
   SERVICE_TYPE_TO_ICON[svcType.toLowerCase()] = slug;
 }
 
-export function resolveIconIdForServiceType(serviceType: string | null | undefined): string {
+export function resolveIconIdForServiceType(
+  serviceType: string | null | undefined,
+  kind?: string | null
+): string {
   if (!serviceType) return 'generic-azure';
   const normalized = serviceType.toLowerCase().trim();
+  const kindLower = (kind || '').toLowerCase();
+
   if (normalized === 'microsoft.resources/subscriptions/resourcegroups') {
     return 'resource-groups';
+  }
+  if (normalized === 'microsoft.web/sites' && kindLower.includes('functionapp')) {
+    return 'function-apps';
+  }
+  if (normalized === 'microsoft.cognitiveservices/accounts') {
+    if (!kindLower || kindLower.includes('openai') || kindLower.includes('aiservices')) {
+      return 'azure-openai';
+    }
+    return 'cognitive-services';
   }
   if (SERVICE_TYPE_TO_ICON[normalized]) {
     return SERVICE_TYPE_TO_ICON[normalized];
@@ -70,6 +88,83 @@ export function resolveIconIdForServiceType(serviceType: string | null | undefin
     }
   }
   return 'generic-azure';
+}
+
+function deriveResourceSku(r: ResourceGraphResourceRow): string | null {
+  const typeLower = r.service_type.toLowerCase();
+  const props = (r.properties || {}) as Record<string, unknown>;
+  const rawSku = r.sku && r.sku.trim() ? r.sku.trim() : null;
+
+  if (typeLower === 'microsoft.network/virtualnetworks') {
+    const addrSpace = props.addressSpace as { addressPrefixes?: unknown } | undefined;
+    if (Array.isArray(addrSpace?.addressPrefixes)) {
+      const prefixes = addrSpace.addressPrefixes.filter(
+        (p): p is string => typeof p === 'string' && p.trim().length > 0
+      );
+      if (prefixes.length > 0) return prefixes.slice(0, 2).join(', ');
+    }
+    return rawSku;
+  }
+
+  if (typeLower === 'microsoft.network/virtualnetworks/subnets') {
+    if (typeof props.addressPrefix === 'string' && props.addressPrefix.trim()) {
+      return props.addressPrefix.trim();
+    }
+    if (Array.isArray(props.addressPrefixes)) {
+      const prefixes = props.addressPrefixes.filter(
+        (p): p is string => typeof p === 'string' && p.trim().length > 0
+      );
+      if (prefixes.length > 0) return prefixes.slice(0, 2).join(', ');
+    }
+    return rawSku;
+  }
+
+  if (typeLower === 'microsoft.compute/virtualmachines') {
+    const hw = props.hardwareProfile as { vmSize?: unknown } | undefined;
+    if (typeof hw?.vmSize === 'string' && hw.vmSize.trim()) return hw.vmSize.trim();
+    return rawSku;
+  }
+
+  if (typeLower === 'microsoft.network/publicipaddresses') {
+    const ip = typeof props.ipAddress === 'string' && props.ipAddress.trim() ? props.ipAddress.trim() : null;
+    if (ip && rawSku) return `${ip} · ${rawSku}`;
+    return ip || rawSku;
+  }
+
+  if (typeLower === 'microsoft.network/azurefirewalls') {
+    const fwSku = props.sku as { tier?: string; name?: string } | undefined;
+    const parts = [fwSku?.tier, fwSku?.name].filter(Boolean);
+    if (parts.length > 0) return parts.join(' · ');
+    return rawSku;
+  }
+
+  if (typeLower === 'microsoft.containerservice/managedclusters') {
+    const k8sVer =
+      typeof props.kubernetesVersion === 'string' && props.kubernetesVersion.trim()
+        ? `k8s ${props.kubernetesVersion.trim()}`
+        : null;
+    const parts = [rawSku, k8sVer].filter(Boolean);
+    if (parts.length > 0) return parts.join(' · ');
+    return rawSku;
+  }
+
+  if (typeLower === 'microsoft.documentdb/databaseaccounts') {
+    const offer =
+      typeof props.databaseAccountOfferType === 'string' ? props.databaseAccountOfferType.trim() : null;
+    return rawSku || offer;
+  }
+
+  if (typeLower === 'microsoft.web/sites') {
+    if (rawSku) return rawSku;
+    const kindLower = (r.kind || '').toLowerCase();
+    if (kindLower.includes('functionapp')) {
+      return kindLower.includes('linux') ? 'Functions · Linux' : 'Functions';
+    }
+    if (kindLower.includes('linux')) return 'App Service · Linux';
+    return null;
+  }
+
+  return rawSku;
 }
 
 function isGroupServiceType(serviceType: string): boolean {
@@ -110,6 +205,11 @@ function extractVnetIdFromSubnetId(subnetId: string): string | null {
   const match = subnetId.match(
     /^(\/subscriptions\/[^/]+\/resourcegroups\/[^/]+\/providers\/microsoft\.network\/virtualnetworks\/[^/]+)\/subnets\/[^/]+$/i
   );
+  return match ? match[1].toLowerCase() : null;
+}
+
+function extractParentResourceId(armId: string, childSegmentRegex: RegExp): string | null {
+  const match = armId.match(childSegmentRegex);
   return match ? match[1].toLowerCase() : null;
 }
 
@@ -160,7 +260,7 @@ async function queryAzureResourceGraph<T>(
   const rows: T[] = [];
   let skipToken: string | undefined;
 
-  for (let page = 0; page < 8; page++) {
+  for (let page = 0; page < 20; page++) {
     const payload: Record<string, unknown> = {
       query: kqlQuery,
       options: {
@@ -199,21 +299,38 @@ async function queryAzureResourceGraph<T>(
 }
 
 /**
- * Extracts Azure topology edges & parent group nesting from Resource Graph properties:
- * - Private Endpoints -> privateLinkServiceId (Private Link)
+ * Extracts Azure topology:
+ * - Synthesizes real Subnet group containers from vnet.properties.subnets[] (nested inside VNet)
+ * - Private Endpoints -> privateLinkServiceId (Private Link) + Subnet nesting
  * - VNet Peerings -> remoteVirtualNetwork.id (VNet Peering)
- * - App Service / Functions -> virtualNetworkSubnetId (VNet Integration)
- * - VMs -> NIC -> Subnet/NSG nesting
+ * - App Service / Functions -> virtualNetworkSubnetId (VNet Integration) + serverFarmId (App Service Plan)
+ * - VMs -> NIC -> Subnet nesting, NIC NSG, Public IP, Load Balancer / App Gateway Backend Pool
+ * - Subnet -> NSG, Route Table, NAT Gateway
+ * - App Gateway, Load Balancer, Firewall, Bastion, AKS, Container Apps Env, Flex DB -> Subnet nesting & Public IPs
+ * - SQL Database -> SQL Server, Container App -> Environment, App Insights / Diagnostics -> Log Analytics
  */
 function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
   visibleResources: ResourceGraphResourceRow[];
   parentByAzureId: Map<string, string>;
   edges: DiscoveredEdge[];
 } {
-  // Synthesize subnet group nodes if VNets expose inline properties.subnets and they are referenced
-  const nicInfoById = new Map<string, { subnetId?: string; vnetId?: string; nsgId?: string }>();
+  const nicInfoById = new Map<
+    string,
+    {
+      subnetId?: string;
+      vnetId?: string;
+      nsgId?: string;
+      publicIpIds: string[];
+      lbIds: string[];
+      appGwIds: string[];
+    }
+  >();
   const subnetNsgById = new Map<string, string>();
+  const subnetRouteTableById = new Map<string, string>();
+  const subnetNatGwById = new Map<string, string>();
   const subnetOwnerVnet = new Map<string, string>();
+  const synthesizedSubnets: ResourceGraphResourceRow[] = [];
+  const existingResourceIds = new Set(resources.map((r) => r.azure_resource_id.toLowerCase()));
 
   for (const r of resources) {
     const typeLower = r.service_type.toLowerCase();
@@ -225,19 +342,52 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
         ? (props.ipConfigurations as Array<Record<string, unknown>>)
         : [];
       let subnetId: string | undefined;
+      const publicIpIds: string[] = [];
+      const lbIds: string[] = [];
+      const appGwIds: string[] = [];
+
       for (const cfg of ipConfigs) {
         const cfgProps = (cfg.properties || {}) as Record<string, unknown>;
         const sub = cfgProps.subnet as { id?: string } | undefined;
-        if (sub?.id) {
+        if (sub?.id && !subnetId) {
           subnetId = sub.id.toLowerCase();
-          break;
+        }
+        const pip = cfgProps.publicIPAddress as { id?: string } | undefined;
+        if (pip?.id) {
+          publicIpIds.push(pip.id.toLowerCase());
+        }
+        const lbPools = Array.isArray(cfgProps.loadBalancerBackendAddressPools)
+          ? (cfgProps.loadBalancerBackendAddressPools as Array<{ id?: string }>)
+          : [];
+        for (const pool of lbPools) {
+          if (!pool.id) continue;
+          const lbId = extractParentResourceId(
+            pool.id,
+            /^(\/subscriptions\/[^/]+\/resourcegroups\/[^/]+\/providers\/microsoft\.network\/loadbalancers\/[^/]+)\/backendaddresspools\//i
+          );
+          if (lbId) lbIds.push(lbId);
+        }
+        const appGwPools = Array.isArray(cfgProps.applicationGatewayBackendAddressPools)
+          ? (cfgProps.applicationGatewayBackendAddressPools as Array<{ id?: string }>)
+          : [];
+        for (const pool of appGwPools) {
+          if (!pool.id) continue;
+          const agwId = extractParentResourceId(
+            pool.id,
+            /^(\/subscriptions\/[^/]+\/resourcegroups\/[^/]+\/providers\/microsoft\.network\/applicationgateways\/[^/]+)\/backendaddresspools\//i
+          );
+          if (agwId) appGwIds.push(agwId);
         }
       }
+
       const nsg = props.networkSecurityGroup as { id?: string } | undefined;
       nicInfoById.set(idLower, {
         subnetId,
         vnetId: subnetId ? extractVnetIdFromSubnetId(subnetId) || undefined : undefined,
         nsgId: nsg?.id ? nsg.id.toLowerCase() : undefined,
+        publicIpIds,
+        lbIds,
+        appGwIds,
       });
     }
 
@@ -246,23 +396,72 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
         ? (props.subnets as Array<Record<string, unknown>>)
         : [];
       for (const sub of subnets) {
-        const subId = typeof sub.id === 'string' ? sub.id.toLowerCase() : null;
-        if (!subId) continue;
+        const subIdRaw = typeof sub.id === 'string' ? sub.id : null;
+        if (!subIdRaw) continue;
+        const subId = subIdRaw.toLowerCase();
         subnetOwnerVnet.set(subId, idLower);
         const subProps = (sub.properties || {}) as Record<string, unknown>;
         const nsg = subProps.networkSecurityGroup as { id?: string } | undefined;
         if (nsg?.id) {
           subnetNsgById.set(subId, nsg.id.toLowerCase());
         }
+        const rt = subProps.routeTable as { id?: string } | undefined;
+        if (rt?.id) {
+          subnetRouteTableById.set(subId, rt.id.toLowerCase());
+        }
+        const natGw = subProps.natGateway as { id?: string } | undefined;
+        if (natGw?.id) {
+          subnetNatGwById.set(subId, natGw.id.toLowerCase());
+        }
+
+        // Synthesize a first-class Subnet container node nested under its parent VNet
+        if (!existingResourceIds.has(subId)) {
+          existingResourceIds.add(subId);
+          const subName =
+            typeof sub.name === 'string' && sub.name.trim()
+              ? sub.name.trim()
+              : subIdRaw.split('/').pop() || 'subnet';
+          synthesizedSubnets.push({
+            azure_resource_id: subIdRaw,
+            name: subName,
+            service_type: 'microsoft.network/virtualnetworks/subnets',
+            region: r.region || null,
+            resourceGroup: r.resourceGroup,
+            subscriptionId: r.subscriptionId,
+            sku:
+              typeof subProps.addressPrefix === 'string'
+                ? subProps.addressPrefix
+                : Array.isArray(subProps.addressPrefixes) &&
+                    typeof subProps.addressPrefixes[0] === 'string'
+                  ? subProps.addressPrefixes[0]
+                  : null,
+            tags: {},
+            properties: subProps,
+          });
+        }
       }
     }
   }
 
-  // Filter out low-level NICs & OS disks from canvas clutter while keeping them for VM -> Subnet/NSG bridging
-  const visibleResources = resources.filter((r) => {
-    const t = r.service_type.toLowerCase();
-    return t !== 'microsoft.network/networkinterfaces' && t !== 'microsoft.compute/disks';
-  });
+  // Filter out low-level NICs, OS disks, VM extensions & built-in SQL master DB from canvas clutter
+  const visibleResources: ResourceGraphResourceRow[] = [
+    ...resources.filter((r) => {
+      const t = r.service_type.toLowerCase();
+      if (
+        t === 'microsoft.network/networkinterfaces' ||
+        t === 'microsoft.compute/disks' ||
+        t === 'microsoft.compute/virtualmachines/extensions' ||
+        t === 'microsoft.portal/dashboards'
+      ) {
+        return false;
+      }
+      if (t === 'microsoft.sql/servers/databases' && r.name.toLowerCase().endsWith('/master')) {
+        return false;
+      }
+      return true;
+    }),
+    ...synthesizedSubnets,
+  ];
 
   const visibleById = new Map<string, ResourceGraphResourceRow>();
   for (const r of visibleResources) {
@@ -270,6 +469,13 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
   }
 
   const parentByAzureId = new Map<string, string>();
+  // Nest every synthesized or queried Subnet directly inside its parent VNet
+  for (const [subId, vnetId] of subnetOwnerVnet.entries()) {
+    if (visibleById.has(subId) && visibleById.has(vnetId)) {
+      parentByAzureId.set(subId, vnetId);
+    }
+  }
+
   const edges: DiscoveredEdge[] = [];
   const edgeKeys = new Set<string>();
 
@@ -296,12 +502,23 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
     return null;
   };
 
+  // Subnet-level network attachments (NSG, Route Table, NAT Gateway)
+  for (const [subId, nsgId] of subnetNsgById.entries()) {
+    addEdge(subId, nsgId, 'Subnet NSG', 'nsgAndNetwork', false);
+  }
+  for (const [subId, rtId] of subnetRouteTableById.entries()) {
+    addEdge(subId, rtId, 'Route Table', 'nsgAndNetwork', false);
+  }
+  for (const [subId, natId] of subnetNatGwById.entries()) {
+    addEdge(subId, natId, 'NAT Gateway', 'nsgAndNetwork', false);
+  }
+
   for (const res of visibleResources) {
     const idLower = res.azure_resource_id.toLowerCase();
     const typeLower = res.service_type.toLowerCase();
     const props = (res.properties || {}) as Record<string, unknown>;
 
-    // 1. Private Endpoints -> privateLinkServiceId (Private Link)
+    // 1. Private Endpoints -> privateLinkServiceId (Private Link) + Subnet nesting
     if (typeLower === 'microsoft.network/privateendpoints') {
       const conns = [
         ...(Array.isArray(props.privateLinkServiceConnections)
@@ -345,7 +562,7 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
       }
     }
 
-    // 3. App Service / Functions -> virtualNetworkSubnetId (VNet Integration)
+    // 3. App Service / Functions -> virtualNetworkSubnetId (VNet Integration) + App Service Plan
     if (
       typeLower === 'microsoft.web/sites' ||
       typeLower === 'microsoft.web/sites/functions' ||
@@ -359,9 +576,12 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
           addEdge(idLower, targetContainer, 'VNet Integration', 'vnetIntegration', true);
         }
       }
+      if (typeof props.serverFarmId === 'string') {
+        addEdge(idLower, props.serverFarmId.toLowerCase(), 'Hosted on', 'other', false);
+      }
     }
 
-    // 4. VMs -> NIC -> Subnet/NSG nesting
+    // 4. VMs -> NIC -> Subnet nesting, NIC NSG, Public IP, Load Balancer & App Gateway Backend Pools
     if (typeLower === 'microsoft.compute/virtualmachines') {
       const netProfile = (props.networkProfile || {}) as Record<string, unknown>;
       const nics = Array.isArray(netProfile.networkInterfaces)
@@ -377,18 +597,200 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
           if (containerId && containerId !== idLower) {
             parentByAzureId.set(idLower, containerId);
           }
-          const subnetNsg = subnetNsgById.get(nicInfo.subnetId);
-          if (subnetNsg) {
-            addEdge(idLower, subnetNsg, 'Subnet NSG', 'nsgAndNetwork', false);
+          // If the subnet isn't shown as its own node, surface the subnet NSG on the VM directly
+          if (!visibleById.has(nicInfo.subnetId)) {
+            const subnetNsg = subnetNsgById.get(nicInfo.subnetId);
+            if (subnetNsg) {
+              addEdge(idLower, subnetNsg, 'Subnet NSG', 'nsgAndNetwork', false);
+            }
           }
         }
         if (nicInfo.nsgId) {
           addEdge(idLower, nicInfo.nsgId, 'NIC NSG', 'nsgAndNetwork', false);
         }
+        for (const pipId of nicInfo.publicIpIds) {
+          addEdge(pipId, idLower, 'Public IP', 'nsgAndNetwork', false);
+        }
+        for (const lbId of nicInfo.lbIds) {
+          addEdge(lbId, idLower, 'Backend Pool', 'nsgAndNetwork', true);
+        }
+        for (const agwId of nicInfo.appGwIds) {
+          addEdge(agwId, idLower, 'Backend Pool', 'nsgAndNetwork', true);
+        }
       }
     }
 
-    // Generic subnet containment (e.g., Firewall, Application Gateway, AKS, Container Apps)
+    // 5. Application Gateways -> gatewayIPConfigurations subnet, Public IP & WAF Policy
+    if (typeLower === 'microsoft.network/applicationgateways') {
+      const gwConfigs = Array.isArray(props.gatewayIPConfigurations)
+        ? (props.gatewayIPConfigurations as Array<Record<string, unknown>>)
+        : [];
+      for (const cfg of gwConfigs) {
+        const sub = (cfg.properties as Record<string, unknown> | undefined)?.subnet as
+          | { id?: string }
+          | undefined;
+        if (sub?.id) {
+          const containerId = resolveContainerTarget(sub.id);
+          if (containerId && containerId !== idLower) {
+            parentByAzureId.set(idLower, containerId);
+            break;
+          }
+        }
+      }
+      const feConfigs = Array.isArray(props.frontendIPConfigurations)
+        ? (props.frontendIPConfigurations as Array<Record<string, unknown>>)
+        : [];
+      for (const fe of feConfigs) {
+        const pip = (fe.properties as Record<string, unknown> | undefined)?.publicIPAddress as
+          | { id?: string }
+          | undefined;
+        if (pip?.id) {
+          addEdge(pip.id.toLowerCase(), idLower, 'Public IP', 'nsgAndNetwork', false);
+        }
+      }
+      const waf = props.firewallPolicy as { id?: string } | undefined;
+      if (waf?.id) {
+        addEdge(idLower, waf.id.toLowerCase(), 'WAF Policy', 'nsgAndNetwork', false);
+      }
+    }
+
+    // 6. Load Balancers -> frontendIPConfigurations subnet & Public IP
+    if (typeLower === 'microsoft.network/loadbalancers') {
+      const feConfigs = Array.isArray(props.frontendIPConfigurations)
+        ? (props.frontendIPConfigurations as Array<Record<string, unknown>>)
+        : [];
+      for (const fe of feConfigs) {
+        const feProps = (fe.properties || {}) as Record<string, unknown>;
+        const sub = feProps.subnet as { id?: string } | undefined;
+        if (sub?.id && !parentByAzureId.has(idLower)) {
+          const containerId = resolveContainerTarget(sub.id);
+          if (containerId && containerId !== idLower) {
+            parentByAzureId.set(idLower, containerId);
+          }
+        }
+        const pip = feProps.publicIPAddress as { id?: string } | undefined;
+        if (pip?.id) {
+          addEdge(pip.id.toLowerCase(), idLower, 'Public IP', 'nsgAndNetwork', false);
+        }
+      }
+    }
+
+    // 7. Azure Firewalls & Bastion Hosts -> ipConfigurations subnet, Public IP & Firewall Policy
+    if (
+      typeLower === 'microsoft.network/azurefirewalls' ||
+      typeLower === 'microsoft.network/bastionhosts' ||
+      typeLower === 'microsoft.network/virtualnetworkgateways'
+    ) {
+      const ipConfigs = Array.isArray(props.ipConfigurations)
+        ? (props.ipConfigurations as Array<Record<string, unknown>>)
+        : [];
+      for (const cfg of ipConfigs) {
+        const cfgProps = (cfg.properties || {}) as Record<string, unknown>;
+        const sub = cfgProps.subnet as { id?: string } | undefined;
+        if (sub?.id && !parentByAzureId.has(idLower)) {
+          const containerId = resolveContainerTarget(sub.id);
+          if (containerId && containerId !== idLower) {
+            parentByAzureId.set(idLower, containerId);
+          }
+        }
+        const pip = cfgProps.publicIPAddress as { id?: string } | undefined;
+        if (pip?.id) {
+          addEdge(pip.id.toLowerCase(), idLower, 'Public IP', 'nsgAndNetwork', false);
+        }
+      }
+      const fwPolicy = props.firewallPolicy as { id?: string } | undefined;
+      if (fwPolicy?.id) {
+        addEdge(idLower, fwPolicy.id.toLowerCase(), 'Firewall Policy', 'nsgAndNetwork', false);
+      }
+    }
+
+    // 8. NAT Gateways -> Public IPs
+    if (typeLower === 'microsoft.network/natgateways') {
+      const pips = Array.isArray(props.publicIpAddresses)
+        ? (props.publicIpAddresses as Array<{ id?: string }>)
+        : [];
+      for (const pip of pips) {
+        if (pip.id) {
+          addEdge(idLower, pip.id.toLowerCase(), 'Outbound IP', 'nsgAndNetwork', false);
+        }
+      }
+    }
+
+    // 9. AKS -> Agent Pool Subnet + Log Analytics Workspace
+    if (typeLower === 'microsoft.containerservice/managedclusters') {
+      const pools = Array.isArray(props.agentPoolProfiles)
+        ? (props.agentPoolProfiles as Array<Record<string, unknown>>)
+        : [];
+      for (const pool of pools) {
+        if (typeof pool.vnetSubnetID === 'string') {
+          const containerId = resolveContainerTarget(pool.vnetSubnetID);
+          if (containerId && containerId !== idLower) {
+            parentByAzureId.set(idLower, containerId);
+            break;
+          }
+        }
+      }
+      const addons = (props.addonProfiles || {}) as Record<string, unknown>;
+      const oms = (addons.omsagent as Record<string, unknown> | undefined)?.config as
+        | Record<string, unknown>
+        | undefined;
+      const lawId =
+        typeof oms?.logAnalyticsWorkspaceResourceID === 'string'
+          ? oms.logAnalyticsWorkspaceResourceID
+          : null;
+      if (lawId) {
+        addEdge(idLower, lawId.toLowerCase(), 'Diagnostics', 'other', false);
+      }
+    }
+
+    // 10. Container Apps Environment -> Infrastructure Subnet & Container Apps -> Environment
+    if (typeLower === 'microsoft.app/managedenvironments') {
+      const vnetCfg = props.vnetConfiguration as { infrastructureSubnetId?: string } | undefined;
+      if (vnetCfg?.infrastructureSubnetId) {
+        const containerId = resolveContainerTarget(vnetCfg.infrastructureSubnetId);
+        if (containerId && containerId !== idLower) {
+          parentByAzureId.set(idLower, containerId);
+        }
+      }
+    }
+    if (typeLower === 'microsoft.app/containerapps') {
+      const envId =
+        typeof props.managedEnvironmentId === 'string'
+          ? props.managedEnvironmentId
+          : typeof props.environmentId === 'string'
+            ? props.environmentId
+            : null;
+      if (envId) {
+        addEdge(idLower, envId.toLowerCase(), 'Runs in', 'other', false);
+      }
+    }
+
+    // 11. PostgreSQL / MySQL Flexible Server -> Delegated Subnet
+    if (
+      typeLower === 'microsoft.dbforpostgresql/flexibleservers' ||
+      typeLower === 'microsoft.dbformysql/flexibleservers'
+    ) {
+      const net = props.network as { delegatedSubnetResourceId?: string } | undefined;
+      if (net?.delegatedSubnetResourceId) {
+        const containerId = resolveContainerTarget(net.delegatedSubnetResourceId);
+        if (containerId && containerId !== idLower) {
+          parentByAzureId.set(idLower, containerId);
+        }
+      }
+    }
+
+    // 12. SQL Databases -> Parent SQL Server
+    if (typeLower === 'microsoft.sql/servers/databases') {
+      const sqlServerId = extractParentResourceId(
+        res.azure_resource_id,
+        /^(\/subscriptions\/[^/]+\/resourcegroups\/[^/]+\/providers\/microsoft\.sql\/servers\/[^/]+)\/databases\//i
+      );
+      if (sqlServerId) {
+        addEdge(sqlServerId, idLower, 'Hosts DB', 'other', false);
+      }
+    }
+
+    // 13. Generic subnet containment fallback
     if (!parentByAzureId.has(idLower) && !isGroupServiceType(typeLower)) {
       const subnetProp = props.subnet as { id?: string } | undefined;
       if (subnetProp?.id) {
@@ -399,15 +801,15 @@ function extractAzureTopology(resources: ResourceGraphResourceRow[]): {
       }
     }
 
-    // Diagnostics workspace reference
-    if (typeof props.workspaceResourceId === 'string') {
-      addEdge(
-        idLower,
-        props.workspaceResourceId.toLowerCase(),
-        'Diagnostics',
-        'other',
-        false
-      );
+    // 14. Diagnostics workspace reference (handles both workspaceResourceId & App Insights WorkspaceResourceId)
+    const workspaceId =
+      typeof props.workspaceResourceId === 'string'
+        ? props.workspaceResourceId
+        : typeof props.WorkspaceResourceId === 'string'
+          ? props.WorkspaceResourceId
+          : null;
+    if (workspaceId) {
+      addEdge(idLower, workspaceId.toLowerCase(), 'Diagnostics', 'other', false);
     }
 
     // Key Vault / Backend direct references if present
@@ -463,12 +865,16 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       id: subArmId,
       name: 'sub-production-platform',
       type: 'microsoft.resources/subscriptions',
+      location: null,
+      tags: { env: 'prod' },
       subscriptionId: subId,
     },
     {
       id: rgHubId,
       name: rgHub,
       type: 'microsoft.resources/subscriptions/resourcegroups',
+      location: 'southeastasia',
+      tags: { env: 'prod', role: 'hub' },
       subscriptionId: subId,
       resourceGroup: rgHub,
     },
@@ -476,6 +882,8 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       id: rgAppId,
       name: rgApp,
       type: 'microsoft.resources/subscriptions/resourcegroups',
+      location: 'eastus2',
+      tags: { env: 'prod', role: 'workloads' },
       subscriptionId: subId,
       resourceGroup: rgApp,
     },
@@ -486,12 +894,20 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: vnetHubId,
       name: 'vnet-hub-eastus2',
       service_type: 'microsoft.network/virtualnetworks',
-      region: 'eastus2',
+      region: 'southeastasia',
       resourceGroup: rgHub,
       subscriptionId: subId,
-      sku: '10.0.0.0/16',
+      sku: '',
       tags: { env: 'prod', role: 'hub' },
       properties: {
+        addressSpace: { addressPrefixes: ['10.0.0.0/16'] },
+        subnets: [
+          {
+            id: snetFwId,
+            name: 'AzureFirewallSubnet',
+            properties: { addressPrefix: '10.0.1.0/26' },
+          },
+        ],
         virtualNetworkPeerings: [
           {
             name: 'peer-hub-to-spoke',
@@ -504,12 +920,13 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: fwId,
       name: 'afw-hub-eastus2',
       service_type: 'microsoft.network/azurefirewalls',
-      region: 'eastus2',
+      region: 'southeastasia',
       resourceGroup: rgHub,
       subscriptionId: subId,
       sku: 'AZFW_VNet',
       tags: { env: 'prod', tier: 'Premium' },
       properties: {
+        sku: { tier: 'Premium', name: 'AZFW_VNet' },
         subnet: { id: snetFwId },
         workspaceResourceId: lawId,
       },
@@ -518,7 +935,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: bastionId,
       name: 'bas-hub-eastus2',
       service_type: 'microsoft.network/bastionhosts',
-      region: 'eastus2',
+      region: 'southeastasia',
       resourceGroup: rgHub,
       subscriptionId: subId,
       sku: 'Standard',
@@ -531,7 +948,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: lawId,
       name: 'law-hub-platform',
       service_type: 'microsoft.operationalinsights/workspaces',
-      region: 'eastus2',
+      region: 'southeastasia',
       resourceGroup: rgHub,
       subscriptionId: subId,
       sku: 'PerGB2018',
@@ -545,17 +962,29 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       region: 'eastus2',
       resourceGroup: rgApp,
       subscriptionId: subId,
-      sku: '10.40.0.0/16',
+      sku: '',
       tags: { env: 'prod', role: 'spoke' },
       properties: {
+        addressSpace: { addressPrefixes: ['10.40.0.0/16'] },
         subnets: [
           {
             id: snetVmId,
             name: 'snet-vm-compute',
-            properties: { networkSecurityGroup: { id: nsgComputeId } },
+            properties: {
+              addressPrefix: '10.40.1.0/24',
+              networkSecurityGroup: { id: nsgComputeId },
+            },
           },
-          { id: snetAppId, name: 'snet-app-integration', properties: {} },
-          { id: snetPeId, name: 'snet-private-endpoints', properties: {} },
+          {
+            id: snetAppId,
+            name: 'snet-app-integration',
+            properties: { addressPrefix: '10.40.2.0/24' },
+          },
+          {
+            id: snetPeId,
+            name: 'snet-private-endpoints',
+            properties: { addressPrefix: '10.40.3.0/24' },
+          },
         ],
         virtualNetworkPeerings: [
           {
@@ -569,6 +998,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: appSvcId,
       name: 'app-checkout-api',
       service_type: 'microsoft.web/sites',
+      kind: 'app,linux',
       region: 'eastus2',
       resourceGroup: rgApp,
       subscriptionId: subId,
@@ -601,9 +1031,10 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       region: 'eastus2',
       resourceGroup: rgApp,
       subscriptionId: subId,
-      sku: 'Standard_D4s_v5',
+      sku: '',
       tags: { env: 'prod', role: 'batch' },
       properties: {
+        hardwareProfile: { vmSize: 'Standard_D4s_v5' },
         networkProfile: { networkInterfaces: [{ id: nicVmId }] },
         keyVaultResourceId: kvId,
       },
@@ -617,9 +1048,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       subscriptionId: subId,
       sku: '',
       tags: { env: 'prod', rules: 'strict' },
-      properties: {
-        subnet: { id: snetVmId },
-      },
+      properties: {},
     },
     {
       azure_resource_id: peSqlId,
@@ -664,6 +1093,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       azure_resource_id: aoaiId,
       name: 'aoai-checkout-prod',
       service_type: 'microsoft.cognitiveservices/accounts',
+      kind: 'openai',
       region: 'eastus2',
       resourceGroup: rgApp,
       subscriptionId: subId,
@@ -680,9 +1110,7 @@ function buildMockDiscoveryDataset(resourceGroupFilter?: string): {
       subscriptionId: subId,
       sku: 'standard',
       tags: { env: 'prod', rbac: 'true' },
-      properties: {
-        subnet: { id: snetPeId },
-      },
+      properties: {},
     },
   ];
 
@@ -737,14 +1165,16 @@ export async function syncAzureTenantToD1(
 
     const token = await fetchAzureAccessToken(tenantId, clientId, clientSecret);
 
-    const rgClause = req.resourceGroupFilter?.trim()
-      ? ` | where resourceGroup =~ '${req.resourceGroupFilter.trim().replace(/'/g, "''")}'`
-      : '';
+    const escapedRg = req.resourceGroupFilter?.trim().replace(/'/g, "''");
+    const rgClause = escapedRg ? ` | where resourceGroup =~ '${escapedRg}'` : '';
     const resourcesKql = req.kqlQuery?.trim() || `${AZURE_RESOURCES_KQL}${rgClause}`;
+    const containersKql = escapedRg
+      ? `${AZURE_CONTAINERS_KQL} | where type =~ 'microsoft.resources/subscriptions' or name =~ '${escapedRg}' or resourceGroup =~ '${escapedRg}'`
+      : AZURE_CONTAINERS_KQL;
 
     const [queriedResources, queriedContainers] = await Promise.all([
       queryAzureResourceGraph<ResourceGraphResourceRow>(token, resourcesKql, subscriptionIds),
-      queryAzureResourceGraph<ResourceGraphContainerRow>(token, AZURE_CONTAINERS_KQL, subscriptionIds),
+      queryAzureResourceGraph<ResourceGraphContainerRow>(token, containersKql, subscriptionIds),
     ]);
 
     rawResources = queriedResources;
@@ -793,33 +1223,49 @@ export async function syncAzureTenantToD1(
   const compIdByAzureId = new Map<string, string>();
   const createdDiagramIds: string[] = [];
 
-  // Upsert container components (Subscriptions + Resource Groups) & visible Azure resources
+  // Map every resourceGroup (subKey::rgName) -> RG ARM id (lowercase) for single-diagram nesting & cross-RG edges
+  const rgIdBySubAndName = new Map<string, string>();
+  for (const rg of resourceGroups) {
+    const subKey = (rg.subscriptionId || '').toLowerCase();
+    const rgName = (rg.resourceGroup || rg.name).toLowerCase();
+    rgIdBySubAndName.set(`${subKey}::${rgName}`, rg.id.toLowerCase());
+  }
+
+  // Upsert container components (Subscriptions + Resource Groups WITH real location & tags) & visible Azure resources
   const allComponentsToUpsert: Array<{
     azureId: string;
     name: string;
     serviceType: string;
+    kind?: string | null;
     sku: string | null;
     region: string | null;
     tags: Record<string, string>;
     subscriptionId?: string;
     resourceGroup?: string;
   }> = [
-    ...containers.map((c) => ({
-      azureId: c.id,
-      name: c.name,
-      serviceType: c.type.toLowerCase(),
-      sku: null,
-      region: null,
-      tags: {},
-      subscriptionId: c.subscriptionId,
-      resourceGroup: c.resourceGroup,
-    })),
+    ...containers.map((c) => {
+      const typeLower = c.type.toLowerCase();
+      const props = (c.properties || {}) as Record<string, unknown>;
+      const subState = typeof props.state === 'string' ? props.state : null;
+      return {
+        azureId: c.id,
+        name: c.name,
+        serviceType: typeLower,
+        kind: null,
+        sku: typeLower === 'microsoft.resources/subscriptions' ? subState : null,
+        region: c.location && c.location.trim() ? c.location.trim() : null,
+        tags: c.tags || {},
+        subscriptionId: c.subscriptionId,
+        resourceGroup: c.resourceGroup || (typeLower.endsWith('/resourcegroups') ? c.name : undefined),
+      };
+    }),
     ...visibleResources.map((r) => ({
       azureId: r.azure_resource_id,
       name: r.name,
       serviceType: r.service_type.toLowerCase(),
-      sku: r.sku && r.sku.trim() ? r.sku.trim() : null,
-      region: r.region || null,
+      kind: r.kind || null,
+      sku: deriveResourceSku(r),
+      region: r.region && r.region.trim() ? r.region.trim() : null,
       tags: r.tags || {},
       subscriptionId: r.subscriptionId,
       resourceGroup: r.resourceGroup,
@@ -832,7 +1278,7 @@ export async function syncAzureTenantToD1(
     const compId = existing?.id || `comp-${crypto.randomUUID().slice(0, 10)}`;
     compIdByAzureId.set(lowerId, compId);
 
-    const iconId = resolveIconIdForServiceType(item.serviceType);
+    const iconId = resolveIconIdForServiceType(item.serviceType, item.kind);
     if (iconId === 'generic-azure') {
       warnings.push(`Unmatched Azure type "${item.serviceType}" mapped to generic fallback icon.`);
     }
@@ -880,7 +1326,7 @@ export async function syncAzureTenantToD1(
             item.serviceType,
             item.sku,
             item.region,
-            item.azureId,
+            lowerId,
             serializeMetadata(mergedMeta)
           )
       );
@@ -899,7 +1345,8 @@ export async function syncAzureTenantToD1(
       serviceType: string;
       childDiagramId?: string | null;
     }>,
-    diagramEdges: DiscoveredEdge[]
+    diagramEdges: DiscoveredEdge[],
+    parentOverrides?: Map<string, string>
   ) => {
     const existingNodesRes = await db
       .prepare('SELECT * FROM diagram_nodes WHERE diagram_id = ?')
@@ -922,10 +1369,42 @@ export async function syncAzureTenantToD1(
       if (n.component_id) existingNodeByCompId.set(n.component_id, n);
     }
 
+    const itemByAzureId = new Map<string, (typeof items)[number]>();
+    for (const item of items) {
+      itemByAzureId.set(item.azureId.toLowerCase(), item);
+    }
+
+    const resolveParentAzureId = (lowerId: string): string | null => {
+      const fromTopology = parentByAzureId.get(lowerId);
+      if (fromTopology && itemByAzureId.has(fromTopology)) return fromTopology;
+      const fromOverride = parentOverrides?.get(lowerId);
+      if (fromOverride && itemByAzureId.has(fromOverride)) return fromOverride;
+      return null;
+    };
+
+    // Sort topologically by nesting depth (RG -> VNet -> Subnet -> Service) so parents always precede children
+    const depthCache = new Map<string, number>();
+    const getDepth = (lowerId: string): number => {
+      if (depthCache.has(lowerId)) return depthCache.get(lowerId)!;
+      const seen = new Set<string>([lowerId]);
+      let d = 0;
+      let cur = resolveParentAzureId(lowerId);
+      while (cur && !seen.has(cur)) {
+        seen.add(cur);
+        d++;
+        cur = resolveParentAzureId(cur);
+      }
+      depthCache.set(lowerId, d);
+      return d;
+    };
+
     const sorted = [...items].sort((a, b) => {
       const ag = isGroupServiceType(a.serviceType) ? 0 : 1;
       const bg = isGroupServiceType(b.serviceType) ? 0 : 1;
-      return ag - bg;
+      if (ag !== bg) return ag - bg;
+      const depthDiff = getDepth(a.azureId.toLowerCase()) - getDepth(b.azureId.toLowerCase());
+      if (depthDiff !== 0) return depthDiff;
+      return a.azureId.localeCompare(b.azureId);
     });
 
     const nodeIdByAzureId = new Map<string, string>();
@@ -937,9 +1416,70 @@ export async function syncAzureTenantToD1(
       nodeIdByAzureId.set(lowerId, existing?.id || `node-${crypto.randomUUID().slice(0, 10)}`);
     }
 
-    let groupIdx = 0;
-    let rootIdx = 0;
-    const childCountByParent = new Map<string, number>();
+    // Pre-compute direct child counts so group containers size cleanly for their nested children
+    const childrenByParentAzureId = new Map<string, string[]>();
+    for (const item of sorted) {
+      const lowerId = item.azureId.toLowerCase();
+      const pAzure = resolveParentAzureId(lowerId);
+      if (pAzure) {
+        const list = childrenByParentAzureId.get(pAzure) || [];
+        list.push(lowerId);
+        childrenByParentAzureId.set(pAzure, list);
+      }
+    }
+
+    const computeGroupSize = (lowerId: string): { width: number; height: number } => {
+      const item = itemByAzureId.get(lowerId);
+      const children = childrenByParentAzureId.get(lowerId) || [];
+      const svcType = item?.serviceType.toLowerCase() || '';
+
+      if (svcType === 'microsoft.network/virtualnetworks/subnets') {
+        const cols = Math.min(2, Math.max(1, children.length));
+        const rows = Math.max(1, Math.ceil(children.length / 2));
+        return {
+          width: Math.max(280, 48 + cols * 236),
+          height: Math.max(148, 76 + rows * 104),
+        };
+      }
+
+      if (svcType === 'microsoft.network/virtualnetworks') {
+        const childGroups = children.filter((cid) =>
+          isGroupServiceType(itemByAzureId.get(cid)?.serviceType || '')
+        );
+        const childServices = children.length - childGroups.length;
+        if (childGroups.length > 0) {
+          const cols = Math.min(2, childGroups.length);
+          const rows = Math.ceil(childGroups.length / 2);
+          return {
+            width: Math.max(660, 64 + cols * 360),
+            height: Math.max(360, 88 + rows * 240 + (childServices > 0 ? 120 : 0)),
+          };
+        }
+        const rows = Math.max(1, Math.ceil(children.length / 2));
+        return {
+          width: 620,
+          height: Math.max(280, 84 + rows * 116),
+        };
+      }
+
+      // Resource Group or Subscription outer container
+      const childGroups = children.filter((cid) =>
+        isGroupServiceType(itemByAzureId.get(cid)?.serviceType || '')
+      );
+      const childServices = children.length - childGroups.length;
+      return {
+        width: childGroups.length > 0 ? Math.max(760, 100 + childGroups.length * 720) : 640,
+        height:
+          childGroups.length > 0
+            ? Math.max(480, 120 + 440 + (childServices > 0 ? 150 : 0))
+            : Math.max(320, 88 + Math.max(1, Math.ceil(children.length / 2)) * 118),
+      };
+    };
+
+    let rootGroupX = 48;
+    let rootSvcIdx = 0;
+    const childGroupIdxByParent = new Map<string, number>();
+    const childSvcIdxByParent = new Map<string, number>();
 
     for (const item of sorted) {
       const lowerId = item.azureId.toLowerCase();
@@ -948,7 +1488,7 @@ export async function syncAzureTenantToD1(
       if (!compId || !nodeId) continue;
 
       const existing = existingNodeByCompId.get(compId);
-      const parentAzureId = parentByAzureId.get(lowerId);
+      const parentAzureId = resolveParentAzureId(lowerId);
       const parentNodeId =
         parentAzureId && nodeIdByAzureId.has(parentAzureId)
           ? nodeIdByAzureId.get(parentAzureId)!
@@ -980,28 +1520,50 @@ export async function syncAzureTenantToD1(
 
       let posX = 48;
       let posY = 80;
-      let width = 208;
-      let height = 80;
+      let width = 216;
+      let height = 78;
 
       if (nodeType === 'group') {
-        posX = 320 + groupIdx * 760;
-        posY = 60;
-        width = 700;
-        height = 460;
-        groupIdx++;
+        const dims = computeGroupSize(lowerId);
+        width = dims.width;
+        height = dims.height;
+
+        if (parentNodeId) {
+          const idx = childGroupIdxByParent.get(parentNodeId) || 0;
+          childGroupIdxByParent.set(parentNodeId, idx + 1);
+          const isSubnet = item.serviceType.toLowerCase() === 'microsoft.network/virtualnetworks/subnets';
+          if (isSubnet) {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            posX = 28 + col * 340;
+            posY = 68 + row * 224;
+          } else {
+            posX = 32 + idx * 700;
+            posY = 72;
+          }
+        } else {
+          posX = rootGroupX;
+          posY = 60;
+          rootGroupX += width + 64;
+        }
       } else if (parentNodeId) {
-        const idx = childCountByParent.get(parentNodeId) || 0;
-        childCountByParent.set(parentNodeId, idx + 1);
+        const idx = childSvcIdxByParent.get(parentNodeId) || 0;
+        childSvcIdxByParent.set(parentNodeId, idx + 1);
         const col = idx % 2;
         const row = Math.floor(idx / 2);
-        posX = 36 + col * 280;
-        posY = 66 + row * 124;
+        const parentHasSubgroups =
+          parentAzureId &&
+          (childrenByParentAzureId.get(parentAzureId) || []).some((cid) =>
+            isGroupServiceType(itemByAzureId.get(cid)?.serviceType || '')
+          );
+        posX = 24 + col * 232;
+        posY = (parentHasSubgroups ? 440 : 62) + row * 98;
       } else {
-        const col = rootIdx % 2;
-        const row = Math.floor(rootIdx / 2);
-        posX = col === 0 ? 40 : 1080;
-        posY = 80 + row * 128;
-        rootIdx++;
+        const col = rootSvcIdx % 3;
+        const row = Math.floor(rootSvcIdx / 3);
+        posX = Math.max(48, rootGroupX > 48 ? rootGroupX + 24 + col * 244 : 48 + col * 244);
+        posY = 80 + row * 116;
+        rootSvcIdx++;
       }
 
       statements.push(
@@ -1061,16 +1623,35 @@ export async function syncAzureTenantToD1(
 
   let primaryDiagramId = req.diagramId || '';
 
-  if (req.diagramId) {
-    // Explicit single-diagram target mode
-    await syncIntoDiagram(
-      req.diagramId,
-      visibleResources.map((r) => ({
+  // Helper for single-diagram target modes: include RGs as outer containers and nest top-level resources inside their RG
+  const buildSingleDiagramBundle = () => {
+    const rgParentOverrides = new Map<string, string>();
+    for (const r of visibleResources) {
+      const lowerId = r.azure_resource_id.toLowerCase();
+      if (parentByAzureId.has(lowerId)) continue;
+      const key = `${(r.subscriptionId || '').toLowerCase()}::${(r.resourceGroup || '').toLowerCase()}`;
+      const rgId = rgIdBySubAndName.get(key);
+      if (rgId) rgParentOverrides.set(lowerId, rgId);
+    }
+
+    const combinedItems = [
+      ...resourceGroups.map((rg) => ({
+        azureId: rg.id,
+        serviceType: rg.type.toLowerCase(),
+      })),
+      ...visibleResources.map((r) => ({
         azureId: r.azure_resource_id,
         serviceType: r.service_type,
       })),
-      edges
-    );
+    ];
+
+    return { combinedItems, rgParentOverrides };
+  };
+
+  if (req.diagramId) {
+    // Explicit single-diagram target mode
+    const { combinedItems, rgParentOverrides } = buildSingleDiagramBundle();
+    await syncIntoDiagram(req.diagramId, combinedItems, edges, rgParentOverrides);
   } else if (req.newDiagramTitle?.trim()) {
     // Explicit single new diagram requested
     primaryDiagramId = `diag-${crypto.randomUUID().slice(0, 8)}`;
@@ -1080,18 +1661,13 @@ export async function syncAzureTenantToD1(
         .prepare('INSERT INTO diagrams (id, title, parent_diagram_id) VALUES (?, ?, NULL)')
         .bind(primaryDiagramId, req.newDiagramTitle.trim())
     );
-    await syncIntoDiagram(
-      primaryDiagramId,
-      visibleResources.map((r) => ({
-        azureId: r.azure_resource_id,
-        serviceType: r.service_type,
-      })),
-      edges
-    );
+    const { combinedItems, rgParentOverrides } = buildSingleDiagramBundle();
+    await syncIntoDiagram(primaryDiagramId, combinedItems, edges, rgParentOverrides);
   } else {
     // Auto-create Subscription & Resource Group C4 hierarchy if missing!
     const subDiagramBySubId = new Map<string, string>();
     const rgDiagramByKey = new Map<string, string>();
+    const multiSub = subscriptions.length > 1;
 
     for (const sub of subscriptions) {
       const subKey = (sub.subscriptionId || sub.name).toLowerCase();
@@ -1114,7 +1690,9 @@ export async function syncAzureTenantToD1(
       const subKey = (rg.subscriptionId || '').toLowerCase();
       const parentDiagId = subDiagramBySubId.get(subKey) || null;
       const rgName = rg.resourceGroup || rg.name;
-      const diagId = slugId('diag-rg', `${rgName}`);
+      const diagId = multiSub
+        ? slugId('diag-rg', `${subKey.slice(0, 6)}-${rgName}`)
+        : slugId('diag-rg', rgName);
       rgDiagramByKey.set(`${subKey}::${rgName.toLowerCase()}`, diagId);
 
       if (!existingDiagramIds.has(diagId)) {
@@ -1146,11 +1724,20 @@ export async function syncAzureTenantToD1(
         edges
       );
     } else {
-      // Populate each Subscription overview diagram with its RGs (linked via child_diagram_id!) + VNets + VNet Peerings
+      // Build resource -> RG ARM ID lookup for promoting cross-RG edges onto the Subscription overview
+      const resourceToRgId = new Map<string, string>();
+      for (const r of visibleResources) {
+        const key = `${(r.subscriptionId || '').toLowerCase()}::${(r.resourceGroup || '').toLowerCase()}`;
+        const rgId = rgIdBySubAndName.get(key);
+        if (rgId) resourceToRgId.set(r.azure_resource_id.toLowerCase(), rgId);
+      }
+
+      // Populate each Subscription overview diagram with its RGs (with regions + child_diagram_id!) + VNets + VNet Peerings + Cross-RG links
       for (const sub of subscriptions) {
         const subKey = (sub.subscriptionId || sub.name).toLowerCase();
         const subDiagId = subDiagramBySubId.get(subKey)!;
         const subRgs = resourceGroups.filter((rg) => (rg.subscriptionId || '').toLowerCase() === subKey);
+        const subRgIds = new Set(subRgs.map((rg) => rg.id.toLowerCase()));
         const subVnets = visibleResources.filter(
           (r) =>
             (r.subscriptionId || '').toLowerCase() === subKey &&
@@ -1175,29 +1762,57 @@ export async function syncAzureTenantToD1(
           })),
         ];
 
-        // Connect each VNet to its RG + include VNet Peerings on the subscription overview!
+        // Connect each VNet to its RG + include VNet Peerings + promote cross-RG edges (e.g. Private Link across RGs)
         const overviewEdges: DiscoveredEdge[] = [
           ...edges.filter((e) => e.category === 'vnetPeering'),
         ];
+        const overviewEdgeKeys = new Set(
+          overviewEdges.map((e) => `${e.sourceAzureId}->${e.targetAzureId}::${e.label}`)
+        );
+
         for (const v of subVnets) {
           const owningRg = subRgs.find(
             (rg) => (rg.resourceGroup || rg.name).toLowerCase() === (v.resourceGroup || '').toLowerCase()
           );
           if (owningRg) {
-            overviewEdges.push({
-              sourceAzureId: owningRg.id.toLowerCase(),
-              targetAzureId: v.azure_resource_id.toLowerCase(),
-              label: 'Contains VNet',
-              animated: false,
-              category: 'nsgAndNetwork',
-            });
+            const k = `${owningRg.id.toLowerCase()}->${v.azure_resource_id.toLowerCase()}::Contains VNet`;
+            if (!overviewEdgeKeys.has(k)) {
+              overviewEdgeKeys.add(k);
+              overviewEdges.push({
+                sourceAzureId: owningRg.id.toLowerCase(),
+                targetAzureId: v.azure_resource_id.toLowerCase(),
+                label: 'Contains VNet',
+                animated: false,
+                category: 'nsgAndNetwork',
+              });
+            }
+          }
+        }
+
+        // Promote cross-RG edges (Private Link, VNet Integration, Diagnostics, etc.) to RG -> RG edges on the Subscription overview
+        for (const e of edges) {
+          if (e.category === 'vnetPeering') continue;
+          const srcRg = resourceToRgId.get(e.sourceAzureId);
+          const tgtRg = resourceToRgId.get(e.targetAzureId);
+          if (srcRg && tgtRg && srcRg !== tgtRg && subRgIds.has(srcRg) && subRgIds.has(tgtRg)) {
+            const k = `${srcRg}->${tgtRg}::${e.label}`;
+            if (!overviewEdgeKeys.has(k)) {
+              overviewEdgeKeys.add(k);
+              overviewEdges.push({
+                sourceAzureId: srcRg,
+                targetAzureId: tgtRg,
+                label: e.label,
+                animated: e.animated,
+                category: e.category,
+              });
+            }
           }
         }
 
         await syncIntoDiagram(subDiagId, overviewItems, overviewEdges);
       }
 
-      // Populate each Resource Group diagram with its resources, VNet/Subnet grouping & edges
+      // Populate each Resource Group diagram with its resources, VNet -> Subnet -> Service grouping & edges
       for (const rg of resourceGroups) {
         const subKey = (rg.subscriptionId || '').toLowerCase();
         const rgName = rg.resourceGroup || rg.name;

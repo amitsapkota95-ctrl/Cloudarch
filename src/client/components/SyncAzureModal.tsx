@@ -314,7 +314,7 @@ export function SyncAzureModal() {
                   rows={3}
                   value={kqlQuery}
                   onChange={(e) => setKqlQuery(e.target.value)}
-                  placeholder='Resources | project azure_resource_id = id, name, service_type = tolower(type), region = location, resourceGroup, subscriptionId, sku = coalesce(tostring(sku.name), tostring(properties.sku.name), ""), tags, properties'
+                  placeholder='Resources | project azure_resource_id = id, name, service_type = tolower(type), kind = tolower(tostring(kind)), region = location, resourceGroup, subscriptionId, sku = coalesce(tostring(sku.name), tostring(properties.sku.name), tostring(properties.hardwareProfile.vmSize), ""), tags, properties'
                   className="font-mono-meta w-full rounded-md border border-[#E5E7EB] bg-white p-2 text-[10.5px] focus:border-[#0078D4] focus:outline-none"
                 />
               )}
