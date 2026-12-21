@@ -17,7 +17,7 @@ export default function App() {
     void bootstrap();
   }, [bootstrap]);
 
-  // Global keyboard shortcuts: Tools (V/B/G/A/T), Edit (E), Duplicate (Cmd+D), Undo/Redo, Search (Cmd+K), Escape
+  // Global keyboard shortcuts: Tools (V/B/G/A/T), Edit (E/F2), Copy/Paste/Duplicate/SelectAll, Undo/Redo, Search (Cmd+K), Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -39,6 +39,18 @@ export default function App() {
 
       if (e.key === 'Escape') {
         const state = useStudioStore.getState();
+        if (state.contextMenu) {
+          state.setContextMenu(null);
+          return;
+        }
+        if (state.editingNodeId) {
+          state.setEditingNodeId(null);
+          return;
+        }
+        if (state.editingEdgeId) {
+          state.setEditingEdgeId(null);
+          return;
+        }
         if (state.pendingConnection) {
           state.cancelPendingConnection();
           return;
@@ -60,6 +72,14 @@ export default function App() {
       if (isInput) return;
 
       const lower = e.key.toLowerCase();
+      const state = useStudioStore.getState();
+      const selectedNodeIds = state.nodes.filter((n) => n.selected).map((n) => n.id);
+      const effectiveNodeIds =
+        selectedNodeIds.length > 0
+          ? selectedNodeIds
+          : state.selectedNodeId
+            ? [state.selectedNodeId]
+            : [];
 
       if ((e.metaKey || e.ctrlKey) && lower === 'z') {
         e.preventDefault();
@@ -68,28 +88,61 @@ export default function App() {
         } else {
           useStudioStore.temporal.getState().undo();
         }
-        void useStudioStore.getState().saveCanvasNow();
+        void state.saveCanvasNow();
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && lower === 'c') {
+        if (effectiveNodeIds.length > 0) {
+          e.preventDefault();
+          state.copyNodes(effectiveNodeIds);
+        }
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && lower === 'v') {
+        if (state.clipboard && state.clipboard.nodes.length > 0) {
+          e.preventDefault();
+          void state.pasteClipboard();
+        }
         return;
       }
 
       if ((e.metaKey || e.ctrlKey) && lower === 'd') {
-        const selectedId = useStudioStore.getState().selectedNodeId;
-        if (selectedId) {
+        if (effectiveNodeIds.length > 0) {
           e.preventDefault();
-          useStudioStore.getState().duplicateNode(selectedId, true);
+          void state.duplicateNodes(effectiveNodeIds);
+        }
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && lower === 'a') {
+        if (state.nodes.length > 0) {
+          e.preventDefault();
+          state.selectAllNodes();
+        }
+        return;
+      }
+
+      if (e.key === 'F2') {
+        if (effectiveNodeIds.length === 1) {
+          const targetNode = state.nodes.find((n) => n.id === effectiveNodeIds[0]);
+          if (targetNode && !targetNode.data.isPlaceholder) {
+            e.preventDefault();
+            state.setEditingNodeId(targetNode.id);
+          }
         }
         return;
       }
 
       if (!e.metaKey && !e.ctrlKey && !e.altKey) {
-        const state = useStudioStore.getState();
         if (lower === 'v') state.setActiveTool('select');
         else if (lower === 'b') state.setActiveTool('box');
         else if (lower === 'g') state.setActiveTool('group');
         else if (lower === 'a') state.setActiveTool('arrow');
         else if (lower === 't') state.setActiveTool('text');
-        else if (lower === 'e' && state.selectedNodeId) {
-          state.openInspectorForNode(state.selectedNodeId);
+        else if (lower === 'e' && effectiveNodeIds.length === 1) {
+          state.openInspectorForNode(effectiveNodeIds[0]);
         }
       }
     };

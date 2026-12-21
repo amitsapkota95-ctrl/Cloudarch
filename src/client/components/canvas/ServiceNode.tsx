@@ -1,6 +1,6 @@
 import { type NodeProps, NodeResizer } from '@xyflow/react';
 import { ArrowDownRight, Layers, Pin } from 'lucide-react';
-import { memo } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import type { StudioNode } from '../../types/canvas';
 import { FloatingNodeToolbar } from './FloatingNodeToolbar';
@@ -12,12 +12,41 @@ function ServiceNodeComponent({ id, data, selected, width, height, parentId }: N
   const openDiagram = useStudioStore((s) => s.openDiagram);
   const activeTool = useStudioStore((s) => s.activeTool);
   const setModelPickerNodeId = useStudioStore((s) => s.setModelPickerNodeId);
+  const isEditing = useStudioStore((s) => s.editingNodeId === id);
+  const setEditingNodeId = useStudioStore((s) => s.setEditingNodeId);
+  const updateComponent = useStudioStore((s) => s.updateComponent);
 
   const comp = data.component;
   const isPlaceholder = Boolean(data.isPlaceholder || !comp);
   const isArrowMode = activeTool === 'arrow';
   const resolvedW = width ?? 196;
   const resolvedH = height ?? 68;
+
+  const [draftName, setDraftName] = useState(comp?.name || '');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isEditing && comp) {
+      setDraftName(comp.name || '');
+      const t = setTimeout(() => {
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }, 10);
+      return () => clearTimeout(t);
+    }
+  }, [isEditing, comp?.id]);
+
+  const commitInlineName = () => {
+    if (!comp) {
+      setEditingNodeId(null);
+      return;
+    }
+    const trimmed = draftName.trim();
+    if (trimmed && trimmed !== comp.name) {
+      void updateComponent(comp.id, { name: trimmed });
+    }
+    setEditingNodeId(null);
+  };
 
   const icon = comp
     ? iconMap.get(comp.icon_id) || iconMap.get('generic-azure')
@@ -85,9 +114,34 @@ function ServiceNodeComponent({ id, data, selected, width, height, parentId }: N
               draggable={false}
             />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[12.5px] font-semibold leading-tight tracking-[-0.01em] text-[#0F172A]">
-                {name}
-              </div>
+              {isEditing ? (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={draftName}
+                  onChange={(e) => setDraftName(e.target.value)}
+                  onBlur={commitInlineName}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      commitInlineName();
+                    } else if (e.key === 'Escape') {
+                      e.preventDefault();
+                      setEditingNodeId(null);
+                    }
+                  }}
+                  aria-label="Rename Azure service"
+                  className="nodrag nopan w-full rounded border border-[#0078D4] bg-white px-1 py-0 text-[12.5px] font-semibold leading-tight text-[#0F172A] focus:outline-none"
+                />
+              ) : (
+                <div className="truncate text-[12.5px] font-semibold leading-tight tracking-[-0.01em] text-[#0F172A]">
+                  {name}
+                </div>
+              )}
               <div className="mt-0.5 truncate text-[10.5px] leading-tight text-[#64748B]">
                 {subtitle}
               </div>

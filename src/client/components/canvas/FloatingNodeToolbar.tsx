@@ -42,7 +42,7 @@ export function FloatingNodeToolbar({
   const startPendingConnection = useStudioStore((s) => s.startPendingConnection);
   const removeNodeFromDiagram = useStudioStore((s) => s.removeNodeFromDiagram);
   const updateNodePlacement = useStudioStore((s) => s.updateNodePlacement);
-  const duplicateNode = useStudioStore((s) => s.duplicateNode);
+  const duplicateNodes = useStudioStore((s) => s.duplicateNodes);
   const unlinkNodeComponent = useStudioStore((s) => s.unlinkNodeComponent);
   const activeDiagram = useStudioStore((s) => s.activeDiagram);
   const createDiagram = useStudioStore((s) => s.createDiagram);
@@ -187,7 +187,7 @@ export function FloatingNodeToolbar({
                 type="button"
                 onClick={() => {
                   setMoreOpen(false);
-                  duplicateNode(nodeId, true);
+                  void duplicateNodes([nodeId]);
                 }}
                 className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
               >

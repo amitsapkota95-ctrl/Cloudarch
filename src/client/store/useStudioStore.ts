@@ -29,7 +29,13 @@ import {
   getNodeDimensions,
   sortNodesTopologically,
 } from '../lib/geometry';
-import type { CanvasTool, StudioEdge, StudioNode } from '../types/canvas';
+import type {
+  CanvasClipboard,
+  CanvasContextMenuState,
+  CanvasTool,
+  StudioEdge,
+  StudioNode,
+} from '../types/canvas';
 
 const CONTAINER_ICON_IDS = new Set([
   'tenant-properties',
@@ -85,6 +91,10 @@ interface StudioState {
   inspectorOpen: boolean;
   modelPickerNodeId: string | null;
   hoveredGroupId: string | null;
+  contextMenu: CanvasContextMenuState | null;
+  editingNodeId: string | null;
+  editingEdgeId: string | null;
+  clipboard: CanvasClipboard | null;
   sidebarOpen: boolean;
   sidebarTab: 'palette' | 'inventory';
   syncModalOpen: boolean;
@@ -117,6 +127,9 @@ interface StudioState {
   openInspectorForNode: (nodeId: string) => void;
   setModelPickerNodeId: (nodeId: string | null) => void;
   setHoveredGroupId: (groupId: string | null) => void;
+  setContextMenu: (menu: CanvasContextMenuState | null) => void;
+  setEditingNodeId: (nodeId: string | null) => void;
+  setEditingEdgeId: (edgeId: string | null) => void;
   setSidebarOpen: (open: boolean) => void;
   setSidebarTab: (tab: 'palette' | 'inventory') => void;
   setSyncModalOpen: (open: boolean) => void;
@@ -143,8 +156,20 @@ interface StudioState {
     }
   ) => Promise<void>;
   duplicateNode: (nodeId: string, asPlaceholder?: boolean) => string | null;
+  copyNodes: (nodeIds: string[]) => void;
+  pasteClipboard: (
+    targetFlowPos?: { x: number; y: number },
+    targetParentId?: string | null
+  ) => Promise<void>;
+  duplicateNodes: (nodeIds: string[]) => Promise<void>;
   unlinkNodeComponent: (nodeId: string) => Promise<void>;
   reparentNodeOnDragStop: (nodeId: string) => void;
+  wrapNodesInGroup: (
+    nodeIds: string[],
+    kind?: ComponentMetadata['groupKind']
+  ) => Promise<void>;
+  selectAllNodes: () => void;
+  setNodesPinned: (nodeIds: string[], pinned: boolean) => void;
 
   addServiceFromPalette: (
     icon: AzureIconManifestItem,
@@ -180,6 +205,7 @@ interface StudioState {
     }>
   ) => void;
   removeNodeFromDiagram: (nodeId: string) => void;
+  removeNodesFromDiagram: (nodeIds: string[]) => void;
   deleteComponentEverywhere: (componentId: string) => Promise<void>;
 
   updateEdge: (edgeId: string, patch: Partial<{ label: string; animated: boolean }>) => void;
@@ -289,6 +315,197 @@ function scheduleAutoSave(get: () => StudioState, set: (partial: Partial<StudioS
   }, 600);
 }
 
+function collectNodesWithDescendants(
+  allNodes: StudioNode[],
+  rootIds: string[]
+): StudioNode[] {
+  const included = new Set<string>(rootIds);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const n of allNodes) {
+      if (n.parentId && included.has(n.parentId) && !included.has(n.id)) {
+        included.add(n.id);
+        grew = true;
+      }
+    }
+  }
+  return sortNodesTopologically(allNodes.filter((n) => included.has(n.id)));
+}
+
+async function cloneNodesAndEdgesIndependent(
+  sourceNodes: StudioNode[],
+  sourceEdges: StudioEdge[],
+  sourceAbsPositions: Record<string, { x: number; y: number }>,
+  currentNodes: StudioNode[],
+  options: {
+    targetFlowPos?: { x: number; y: number };
+    targetParentId?: string | null;
+    offset?: number;
+  }
+): Promise<{ clonedNodes: StudioNode[]; clonedEdges: StudioEdge[] }> {
+  const sortedSource = sortNodesTopologically(sourceNodes);
+  if (sortedSource.length === 0) return { clonedNodes: [], clonedEdges: [] };
+
+  const sourceIdSet = new Set(sortedSource.map((n) => n.id));
+  const currentNodeById = new Map(currentNodes.map((n) => [n.id, n]));
+
+  // Compute world bounding box of the source selection
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const n of sortedSource) {
+    const abs = sourceAbsPositions[n.id] || n.position;
+    const dims = getNodeDimensions(n);
+    minX = Math.min(minX, abs.x);
+    minY = Math.min(minY, abs.y);
+    maxX = Math.max(maxX, abs.x + dims.width);
+    maxY = Math.max(maxY, abs.y + dims.height);
+  }
+  const bboxW = Math.max(1, maxX - minX);
+  const bboxH = Math.max(1, maxY - minY);
+
+  // Resolve target parent when pasting at a specific flow position
+  let resolvedParentId: string | undefined;
+  let resolvedParentAbs: { x: number; y: number } | null = null;
+  if (options.targetFlowPos) {
+    if (options.targetParentId) {
+      const explicitParent = currentNodeById.get(options.targetParentId);
+      if (explicitParent && explicitParent.data.nodeType === 'group') {
+        resolvedParentId = explicitParent.id;
+        resolvedParentAbs = getAbsolutePosition(explicitParent, currentNodeById);
+      }
+    } else {
+      const hasGroupRoot = sortedSource.some(
+        (n) => !n.parentId || !sourceIdSet.has(n.parentId) ? n.data.nodeType === 'group' : false
+      );
+      const enclosing = findDeepestEnclosingGroup(
+        options.targetFlowPos,
+        currentNodes,
+        undefined,
+        hasGroupRoot ? { width: bboxW, height: bboxH } : undefined
+      );
+      if (enclosing) {
+        resolvedParentId = enclosing.group.id;
+        resolvedParentAbs = enclosing.groupAbsPos;
+      }
+    }
+  }
+
+  // Clone every unique non-null D1 component into a brand-new independent D1 component
+  const oldToNewComp = new Map<string, ComponentRecord>();
+  const uniqueComponents = new Map<string, ComponentRecord>();
+  for (const n of sortedSource) {
+    if (n.data.component && !uniqueComponents.has(n.data.component.id)) {
+      uniqueComponents.set(n.data.component.id, n.data.component);
+    }
+  }
+
+  const createdEntries = await Promise.all(
+    Array.from(uniqueComponents.entries()).map(async ([oldCompId, comp]) => {
+      const { component: fresh } = await api.createComponent({
+        name: comp.name,
+        icon_id: comp.icon_id,
+        service_type: comp.service_type,
+        sku: comp.sku,
+        region: comp.region,
+        azure_resource_id: null,
+        metadata_json: comp.metadata_json,
+      });
+      return [oldCompId, { ...fresh, usage_count: 1 }] as const;
+    })
+  );
+  for (const [oldCompId, fresh] of createdEntries) {
+    oldToNewComp.set(oldCompId, fresh);
+  }
+
+  const idMap = new Map<string, string>();
+  for (const n of sortedSource) {
+    idMap.set(n.id, `node-${crypto.randomUUID().slice(0, 10)}`);
+  }
+
+  const offset = options.offset ?? 32;
+  const clonedNodes: StudioNode[] = sortedSource.map((n) => {
+    const newId = idMap.get(n.id)!;
+    const dims = getNodeDimensions(n);
+    const parentInSubtree = Boolean(n.parentId && sourceIdSet.has(n.parentId));
+    const freshComp = n.data.component ? oldToNewComp.get(n.data.component.id) || null : null;
+
+    let nextParentId: string | undefined;
+    let nextPos: { x: number; y: number };
+
+    if (parentInSubtree && n.parentId) {
+      nextParentId = idMap.get(n.parentId);
+      nextPos = { x: Math.round(n.position.x), y: Math.round(n.position.y) };
+    } else if (options.targetFlowPos) {
+      const abs = sourceAbsPositions[n.id] || n.position;
+      const worldX = Math.round(options.targetFlowPos.x + (abs.x - minX));
+      const worldY = Math.round(options.targetFlowPos.y + (abs.y - minY));
+      if (resolvedParentId && resolvedParentAbs) {
+        nextParentId = resolvedParentId;
+        nextPos = {
+          x: Math.max(16, Math.round(worldX - resolvedParentAbs.x)),
+          y: Math.max(52, Math.round(worldY - resolvedParentAbs.y)),
+        };
+      } else {
+        nextParentId = undefined;
+        nextPos = { x: worldX, y: worldY };
+      }
+    } else {
+      const parentStillExists = Boolean(n.parentId && currentNodeById.has(n.parentId));
+      if (parentStillExists && n.parentId) {
+        nextParentId = n.parentId;
+        nextPos = {
+          x: Math.round(n.position.x + offset),
+          y: Math.round(n.position.y + offset),
+        };
+      } else {
+        const abs = sourceAbsPositions[n.id] || n.position;
+        nextParentId = undefined;
+        nextPos = {
+          x: Math.round(abs.x + offset),
+          y: Math.round(abs.y + offset),
+        };
+      }
+    }
+
+    return {
+      ...n,
+      id: newId,
+      parentId: nextParentId,
+      position: nextPos,
+      width: dims.width,
+      height: dims.height,
+      style: { width: dims.width, height: dims.height },
+      selected: true,
+      data: {
+        ...n.data,
+        componentId: freshComp?.id ?? null,
+        component: freshComp,
+        childDiagramId: null,
+        isPinned: true,
+        isPlaceholder: !freshComp && n.data.nodeType !== 'note',
+      },
+    };
+  });
+
+  const clonedEdges: StudioEdge[] = sourceEdges
+    .filter((e) => idMap.has(e.source) && idMap.has(e.target))
+    .map((e) => ({
+      ...e,
+      id: `edge-${crypto.randomUUID().slice(0, 10)}`,
+      source: idMap.get(e.source)!,
+      target: idMap.get(e.target)!,
+      selected: false,
+      data: {
+        sourceKind: 'manual',
+      },
+    }));
+
+  return { clonedNodes, clonedEdges };
+}
+
 export const useStudioStore = create<StudioState>()(
   temporal(
     (set, get) => ({
@@ -311,6 +528,10 @@ export const useStudioStore = create<StudioState>()(
       inspectorOpen: false,
       modelPickerNodeId: null,
       hoveredGroupId: null,
+      contextMenu: null,
+      editingNodeId: null,
+      editingEdgeId: null,
+      clipboard: null,
       sidebarOpen: false, // Revision.app airy canvas default (toggleable via top-left panel button or Cmd+K)
       sidebarTab: 'palette',
       syncModalOpen: false,
@@ -372,6 +593,9 @@ export const useStudioStore = create<StudioState>()(
           inspectorOpen: false,
           modelPickerNodeId: null,
           hoveredGroupId: null,
+          contextMenu: null,
+          editingNodeId: null,
+          editingEdgeId: null,
         });
         try {
           const detail = await api.getDiagram(diagramId);
@@ -629,6 +853,17 @@ export const useStudioStore = create<StudioState>()(
 
       setModelPickerNodeId: (nodeId) => set({ modelPickerNodeId: nodeId }),
       setHoveredGroupId: (groupId) => set({ hoveredGroupId: groupId }),
+      setContextMenu: (menu) => set({ contextMenu: menu }),
+      setEditingNodeId: (nodeId) =>
+        set({
+          editingNodeId: nodeId,
+          ...(nodeId ? { editingEdgeId: null, contextMenu: null, modelPickerNodeId: null } : {}),
+        }),
+      setEditingEdgeId: (edgeId) =>
+        set({
+          editingEdgeId: edgeId,
+          ...(edgeId ? { editingNodeId: null, contextMenu: null, modelPickerNodeId: null } : {}),
+        }),
       setSidebarOpen: (open) => set({ sidebarOpen: open }),
       setSidebarTab: (tab) => set({ sidebarTab: tab }),
       setSyncModalOpen: (open) => set({ syncModalOpen: open }),
@@ -679,6 +914,7 @@ export const useStudioStore = create<StudioState>()(
           modelPickerNodeId: nodeId,
           activeTool: 'select',
           hoveredGroupId: null,
+          contextMenu: null,
         });
         scheduleAutoSave(get, set);
         return nodeId;
@@ -784,6 +1020,277 @@ export const useStudioStore = create<StudioState>()(
         });
         scheduleAutoSave(get, set);
         return nextId;
+      },
+
+      copyNodes: (nodeIds) => {
+        if (nodeIds.length === 0) return;
+        const allNodes = get().nodes;
+        const collected = collectNodesWithDescendants(allNodes, nodeIds);
+        if (collected.length === 0) return;
+
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        const absPositions: Record<string, { x: number; y: number }> = {};
+        const collectedIds = new Set<string>();
+        for (const n of collected) {
+          collectedIds.add(n.id);
+          absPositions[n.id] = getAbsolutePosition(n, nodeById);
+        }
+
+        const internalEdges = get().edges.filter(
+          (e) => collectedIds.has(e.source) && collectedIds.has(e.target)
+        );
+
+        set({
+          clipboard: {
+            nodes: collected.map((n) => ({ ...n, data: { ...n.data } })),
+            edges: internalEdges.map((e) => ({ ...e })),
+            absPositions,
+            pasteCount: 0,
+          },
+        });
+        get().showToast(
+          `Copied ${collected.length} item${collected.length === 1 ? '' : 's'}`,
+          'info'
+        );
+      },
+
+      pasteClipboard: async (targetFlowPos, targetParentId = null) => {
+        const clip = get().clipboard;
+        if (!clip || clip.nodes.length === 0) return;
+
+        const nextPasteCount = clip.pasteCount + 1;
+        set({ clipboard: { ...clip, pasteCount: nextPasteCount }, contextMenu: null });
+
+        try {
+          const currentNodes = get().nodes;
+          const { clonedNodes, clonedEdges } = await cloneNodesAndEdgesIndependent(
+            clip.nodes,
+            clip.edges,
+            clip.absPositions,
+            currentNodes,
+            {
+              targetFlowPos,
+              targetParentId,
+              offset: 32 * nextPasteCount,
+            }
+          );
+          if (clonedNodes.length === 0) return;
+
+          const cleared = currentNodes.map((n) => (n.selected ? { ...n, selected: false } : n));
+          const firstId = clonedNodes[0].id;
+          set({
+            nodes: sortNodesTopologically([...cleared, ...clonedNodes]),
+            edges: [...get().edges, ...clonedEdges],
+            selectedNodeId: clonedNodes.length === 1 ? firstId : null,
+            selectedEdgeId: null,
+            modelPickerNodeId: null,
+          });
+          await get().saveCanvasNow();
+          await get().refreshInventory();
+          get().showToast(
+            `Pasted ${clonedNodes.length} independent item${clonedNodes.length === 1 ? '' : 's'}`,
+            'success'
+          );
+        } catch (err) {
+          get().showToast(`Paste failed: ${(err as Error).message}`, 'error');
+        }
+      },
+
+      duplicateNodes: async (nodeIds) => {
+        if (nodeIds.length === 0) return;
+        const allNodes = get().nodes;
+        const collected = collectNodesWithDescendants(allNodes, nodeIds);
+        if (collected.length === 0) return;
+
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        const absPositions: Record<string, { x: number; y: number }> = {};
+        const collectedIds = new Set<string>();
+        for (const n of collected) {
+          collectedIds.add(n.id);
+          absPositions[n.id] = getAbsolutePosition(n, nodeById);
+        }
+        const internalEdges = get().edges.filter(
+          (e) => collectedIds.has(e.source) && collectedIds.has(e.target)
+        );
+
+        set({ contextMenu: null });
+        try {
+          const { clonedNodes, clonedEdges } = await cloneNodesAndEdgesIndependent(
+            collected,
+            internalEdges,
+            absPositions,
+            allNodes,
+            { offset: 36 }
+          );
+          if (clonedNodes.length === 0) return;
+
+          const cleared = allNodes.map((n) => (n.selected ? { ...n, selected: false } : n));
+          const firstId = clonedNodes[0].id;
+          set({
+            nodes: sortNodesTopologically([...cleared, ...clonedNodes]),
+            edges: [...get().edges, ...clonedEdges],
+            selectedNodeId: clonedNodes.length === 1 ? firstId : null,
+            selectedEdgeId: null,
+            modelPickerNodeId: null,
+          });
+          await get().saveCanvasNow();
+          await get().refreshInventory();
+          get().showToast(
+            `Duplicated ${clonedNodes.length} independent item${clonedNodes.length === 1 ? '' : 's'}`,
+            'success'
+          );
+        } catch (err) {
+          get().showToast(`Duplicate failed: ${(err as Error).message}`, 'error');
+        }
+      },
+
+      wrapNodesInGroup: async (nodeIds, kind = 'resource-group') => {
+        if (nodeIds.length === 0) return;
+        const allNodes = get().nodes;
+        const idSet = new Set(nodeIds);
+        // Only reparent top-level nodes of the selection (keep nested descendants attached to their parents)
+        const topLevelSelected = allNodes.filter(
+          (n) => idSet.has(n.id) && (!n.parentId || !idSet.has(n.parentId))
+        );
+        if (topLevelSelected.length === 0) return;
+
+        const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+
+        for (const n of topLevelSelected) {
+          const abs = getAbsolutePosition(n, nodeById);
+          const dims = getNodeDimensions(n);
+          minX = Math.min(minX, abs.x);
+          minY = Math.min(minY, abs.y);
+          maxX = Math.max(maxX, abs.x + dims.width);
+          maxY = Math.max(maxY, abs.y + dims.height);
+        }
+
+        // Preserve common parent if every top-level selected node shares the exact same parent group
+        const firstParent = topLevelSelected[0].parentId;
+        const commonParentId = topLevelSelected.every((n) => n.parentId === firstParent)
+          ? firstParent
+          : undefined;
+        const commonParentNode = commonParentId ? nodeById.get(commonParentId) : undefined;
+        const commonParentAbs = commonParentNode
+          ? getAbsolutePosition(commonParentNode, nodeById)
+          : { x: 0, y: 0 };
+
+        const padX = 36;
+        const padTop = 64;
+        const padBottom = 32;
+        const groupWorldX = Math.round(minX - padX);
+        const groupWorldY = Math.round(minY - padTop);
+        const groupW = Math.max(280, Math.round(maxX - minX + padX * 2));
+        const groupH = Math.max(180, Math.round(maxY - minY + padTop + padBottom));
+
+        const iconByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'tenant-properties',
+          subscription: 'subscriptions',
+          'resource-group': 'resource-groups',
+          vnet: 'virtual-networks',
+          subnet: 'subnet',
+          zone: 'availability-sets',
+          boundary: 'resource-groups',
+        };
+        const nameByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'External Entra Tenant',
+          subscription: 'sub-production',
+          'resource-group': 'rg-workload-prod',
+          vnet: 'vnet-spoke-prod',
+          subnet: 'snet-app-tier',
+          zone: 'Availability Zone 1',
+          boundary: 'Trust Boundary',
+        };
+        const serviceTypeByKind: Record<NonNullable<ComponentMetadata['groupKind']>, string> = {
+          tenant: 'microsoft.directory/tenants',
+          subscription: 'microsoft.resources/subscriptions',
+          'resource-group': 'microsoft.resources/resourcegroups',
+          vnet: 'microsoft.network/virtualnetworks',
+          subnet: 'microsoft.network/virtualnetworks/subnets',
+          zone: 'microsoft.compute/availabilitysets',
+          boundary: 'microsoft.resources/boundary',
+        };
+
+        const { component } = await api.createComponent({
+          name: nameByKind[kind] || 'rg-workload-prod',
+          icon_id: iconByKind[kind] || 'resource-groups',
+          service_type: serviceTypeByKind[kind] || 'microsoft.resources/resourcegroups',
+          sku: kind === 'vnet' ? '10.10.0.0/16' : kind === 'subnet' ? '10.10.1.0/24' : null,
+          region: 'eastus2',
+          metadata_json: serializeMetadata({ groupKind: kind }),
+        });
+
+        const groupId = `node-${crypto.randomUUID().slice(0, 10)}`;
+        const groupNode: StudioNode = {
+          id: groupId,
+          type: 'group',
+          parentId: commonParentId,
+          position: {
+            x: Math.round(groupWorldX - commonParentAbs.x),
+            y: Math.round(groupWorldY - commonParentAbs.y),
+          },
+          width: groupW,
+          height: groupH,
+          style: { width: groupW, height: groupH },
+          selected: true,
+          data: {
+            nodeType: 'group',
+            componentId: component.id,
+            component: { ...component, usage_count: 1 },
+            childDiagramId: null,
+            isPinned: true,
+            isPlaceholder: false,
+          },
+        };
+
+        const topLevelSet = new Set(topLevelSelected.map((n) => n.id));
+        const updatedNodes = allNodes.map((n) => {
+          if (!topLevelSet.has(n.id)) return n.selected ? { ...n, selected: false } : n;
+          const abs = getAbsolutePosition(n, nodeById);
+          return {
+            ...n,
+            parentId: groupId,
+            selected: false,
+            position: {
+              x: Math.round(abs.x - groupWorldX),
+              y: Math.round(abs.y - groupWorldY),
+            },
+          };
+        });
+
+        set({
+          nodes: sortNodesTopologically([...updatedNodes, groupNode]),
+          selectedNodeId: groupId,
+          selectedEdgeId: null,
+          contextMenu: null,
+        });
+        await get().saveCanvasNow();
+        await get().refreshInventory();
+        get().showToast(`Grouped ${topLevelSelected.length} items into ${component.name}`, 'success');
+      },
+
+      selectAllNodes: () => {
+        set({
+          nodes: get().nodes.map((n) => (n.selected ? n : { ...n, selected: true })),
+          selectedEdgeId: null,
+          contextMenu: null,
+        });
+      },
+
+      setNodesPinned: (nodeIds, pinned) => {
+        if (nodeIds.length === 0) return;
+        const idSet = new Set(nodeIds);
+        set({
+          nodes: get().nodes.map((n) =>
+            idSet.has(n.id) ? { ...n, data: { ...n.data, isPinned: pinned } } : n
+          ),
+          contextMenu: null,
+        });
+        scheduleAutoSave(get, set);
       },
 
       unlinkNodeComponent: async (nodeId) => {
@@ -1135,33 +1642,75 @@ export const useStudioStore = create<StudioState>()(
       },
 
       removeNodeFromDiagram: (nodeId) => {
+        get().removeNodesFromDiagram([nodeId]);
+      },
+
+      removeNodesFromDiagram: (nodeIds) => {
+        if (nodeIds.length === 0) return;
+        const removeSet = new Set(nodeIds);
         const allNodes = get().nodes;
-        const removedNode = allNodes.find((n) => n.id === nodeId);
         const nodeById = new Map(allNodes.map((n) => [n.id, n]));
-        const removedAbs = removedNode ? getAbsolutePosition(removedNode, nodeById) : { x: 0, y: 0 };
+
+        const findSurvivingAncestor = (startParentId: string | undefined): StudioNode | null => {
+          let cur = startParentId;
+          const seen = new Set<string>();
+          while (cur && !seen.has(cur)) {
+            seen.add(cur);
+            if (!removeSet.has(cur)) {
+              return nodeById.get(cur) || null;
+            }
+            cur = nodeById.get(cur)?.parentId;
+          }
+          return null;
+        };
 
         const nextNodes = allNodes
-          .filter((n) => n.id !== nodeId)
+          .filter((n) => !removeSet.has(n.id))
           .map((n) => {
-            if (n.parentId === nodeId && removedNode) {
+            if (n.parentId && removeSet.has(n.parentId)) {
+              const abs = getAbsolutePosition(n, nodeById);
+              const nextParent = findSurvivingAncestor(n.parentId);
+              if (nextParent) {
+                const parentAbs = getAbsolutePosition(nextParent, nodeById);
+                return {
+                  ...n,
+                  parentId: nextParent.id,
+                  position: {
+                    x: Math.round(abs.x - parentAbs.x),
+                    y: Math.round(abs.y - parentAbs.y),
+                  },
+                };
+              }
               return {
                 ...n,
-                parentId: removedNode.parentId,
+                parentId: undefined,
                 position: {
-                  x: n.position.x + (removedNode.parentId ? removedNode.position.x : removedAbs.x),
-                  y: n.position.y + (removedNode.parentId ? removedNode.position.y : removedAbs.y),
+                  x: Math.round(abs.x),
+                  y: Math.round(abs.y),
                 },
               };
             }
             return n;
           });
-        const nextEdges = get().edges.filter((e) => e.source !== nodeId && e.target !== nodeId);
+
+        const nextEdges = get().edges.filter(
+          (e) => !removeSet.has(e.source) && !removeSet.has(e.target)
+        );
+        const selRemoved = Boolean(get().selectedNodeId && removeSet.has(get().selectedNodeId!));
         set({
           nodes: sortNodesTopologically(nextNodes),
           edges: nextEdges,
-          selectedNodeId: get().selectedNodeId === nodeId ? null : get().selectedNodeId,
-          modelPickerNodeId: get().modelPickerNodeId === nodeId ? null : get().modelPickerNodeId,
-          inspectorOpen: get().selectedNodeId === nodeId ? false : get().inspectorOpen,
+          selectedNodeId: selRemoved ? null : get().selectedNodeId,
+          modelPickerNodeId:
+            get().modelPickerNodeId && removeSet.has(get().modelPickerNodeId!)
+              ? null
+              : get().modelPickerNodeId,
+          editingNodeId:
+            get().editingNodeId && removeSet.has(get().editingNodeId!)
+              ? null
+              : get().editingNodeId,
+          inspectorOpen: selRemoved ? false : get().inspectorOpen,
+          contextMenu: null,
         });
         void get().saveCanvasNow().then(() => get().refreshInventory());
       },

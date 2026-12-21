@@ -10,6 +10,7 @@ import {
 import { ArrowLeft, Layers, Plus, Smartphone } from 'lucide-react';
 import {
   type DragEvent,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
   useEffect,
@@ -27,6 +28,7 @@ import { useStudioStore } from '../../store/useStudioStore';
 import type { StudioEdge, StudioNode } from '../../types/canvas';
 import { ArchitectureEdge } from './ArchitectureEdge';
 import { CanvasBottomHud } from './CanvasBottomHud';
+import { CanvasContextMenu } from './CanvasContextMenu';
 import { CanvasToolRail } from './CanvasToolRail';
 import { GroupNode } from './GroupNode';
 import { NoteNode } from './NoteNode';
@@ -58,6 +60,10 @@ export function StudioCanvas() {
   const setSelection = useStudioStore((s) => s.setSelection);
   const setHoveredGroupId = useStudioStore((s) => s.setHoveredGroupId);
   const setModelPickerNodeId = useStudioStore((s) => s.setModelPickerNodeId);
+  const setContextMenu = useStudioStore((s) => s.setContextMenu);
+  const setEditingNodeId = useStudioStore((s) => s.setEditingNodeId);
+  const setEditingEdgeId = useStudioStore((s) => s.setEditingEdgeId);
+  const setActiveTool = useStudioStore((s) => s.setActiveTool);
   const startPendingConnection = useStudioStore((s) => s.startPendingConnection);
   const completePendingConnection = useStudioStore((s) => s.completePendingConnection);
   const cancelPendingConnection = useStudioStore((s) => s.cancelPendingConnection);
@@ -339,6 +345,149 @@ export function StudioCanvas() {
     [reparentNodeOnDragStop]
   );
 
+  // Helper to convert client coordinates to canvas-relative + flow coordinates
+  const getMenuCoords = useCallback((event: MouseEvent | ReactMouseEvent) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    const x = rect ? event.clientX - rect.left : event.clientX;
+    const y = rect ? event.clientY - rect.top : event.clientY;
+    const flowPos = rfInstance.current
+      ? rfInstance.current.screenToFlowPosition({ x: event.clientX, y: event.clientY })
+      : { x: 0, y: 0 };
+    return { x, y, flowPos };
+  }, []);
+
+  const handleContainerContextMenu = useCallback((e: ReactMouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    e.preventDefault();
+  }, []);
+
+  const handlePaneContextMenu = useCallback(
+    (event: MouseEvent | ReactMouseEvent) => {
+      event.preventDefault();
+      cancelPendingConnection();
+      setModelPickerNodeId(null);
+      setEditingNodeId(null);
+      setEditingEdgeId(null);
+      const { x, y, flowPos } = getMenuCoords(event);
+      setContextMenu({ kind: 'pane', x, y, flowPos });
+    },
+    [
+      cancelPendingConnection,
+      getMenuCoords,
+      setContextMenu,
+      setEditingEdgeId,
+      setEditingNodeId,
+      setModelPickerNodeId,
+    ]
+  );
+
+  const handleNodeContextMenu = useCallback(
+    (event: ReactMouseEvent, node: StudioNode) => {
+      event.preventDefault();
+      cancelPendingConnection();
+      setModelPickerNodeId(null);
+      setEditingNodeId(null);
+      setEditingEdgeId(null);
+
+      const { x, y, flowPos } = getMenuCoords(event);
+      const currentNodes = useStudioStore.getState().nodes;
+      const selectedNodes = currentNodes.filter((n) => n.selected);
+
+      if (selectedNodes.length > 1 && selectedNodes.some((n) => n.id === node.id)) {
+        setContextMenu({
+          kind: 'selection',
+          x,
+          y,
+          flowPos,
+          nodeIds: selectedNodes.map((n) => n.id),
+        });
+        return;
+      }
+
+      // Visually select the right-clicked node
+      useStudioStore.setState({
+        nodes: currentNodes.map((n) => ({ ...n, selected: n.id === node.id })),
+        selectedNodeId: node.id,
+        selectedEdgeId: null,
+      });
+      setContextMenu({ kind: 'node', x, y, flowPos, nodeId: node.id });
+    },
+    [
+      cancelPendingConnection,
+      getMenuCoords,
+      setContextMenu,
+      setEditingEdgeId,
+      setEditingNodeId,
+      setModelPickerNodeId,
+    ]
+  );
+
+  const handleSelectionContextMenu = useCallback(
+    (event: ReactMouseEvent, selectedNodes: StudioNode[]) => {
+      event.preventDefault();
+      cancelPendingConnection();
+      setModelPickerNodeId(null);
+      setEditingNodeId(null);
+      setEditingEdgeId(null);
+
+      const { x, y, flowPos } = getMenuCoords(event);
+      if (selectedNodes.length === 1) {
+        setContextMenu({ kind: 'node', x, y, flowPos, nodeId: selectedNodes[0].id });
+      } else if (selectedNodes.length > 1) {
+        setContextMenu({
+          kind: 'selection',
+          x,
+          y,
+          flowPos,
+          nodeIds: selectedNodes.map((n) => n.id),
+        });
+      }
+    },
+    [
+      cancelPendingConnection,
+      getMenuCoords,
+      setContextMenu,
+      setEditingEdgeId,
+      setEditingNodeId,
+      setModelPickerNodeId,
+    ]
+  );
+
+  const handleEdgeContextMenu = useCallback(
+    (event: ReactMouseEvent, edge: StudioEdge) => {
+      event.preventDefault();
+      cancelPendingConnection();
+      setModelPickerNodeId(null);
+      setEditingNodeId(null);
+      setEditingEdgeId(null);
+
+      const { x, y, flowPos } = getMenuCoords(event);
+      setSelection(null, edge.id, false);
+      setContextMenu({ kind: 'edge', x, y, flowPos, edgeId: edge.id });
+    },
+    [
+      cancelPendingConnection,
+      getMenuCoords,
+      setContextMenu,
+      setEditingEdgeId,
+      setEditingNodeId,
+      setModelPickerNodeId,
+      setSelection,
+    ]
+  );
+
+  const handleFitView = useCallback(() => {
+    rfInstance.current?.fitView({ padding: 0.16, duration: 240, maxZoom: 1.1 });
+  }, []);
+
   const selectedServiceCount = useMemo(
     () => nodes.filter((n) => n.selected && n.data.nodeType !== 'note').length,
     [nodes]
@@ -348,8 +497,10 @@ export function StudioCanvas() {
 
   return (
     <div
+      id="studio-canvas-container"
       ref={containerRef}
       onPointerMove={handleContainerPointerMove}
+      onContextMenu={handleContainerContextMenu}
       className={`relative h-full w-full flex-1 bg-[#FAFAFA] ${
         isArrowMode ? 'arrow-mode' : ''
       }`}
@@ -381,7 +532,13 @@ export function StudioCanvas() {
         onConnect={onConnect}
         onNodeDrag={handleNodeDrag}
         onNodeDragStop={handleNodeDragStop}
+        onMoveStart={() => setContextMenu(null)}
+        onPaneContextMenu={handlePaneContextMenu}
+        onNodeContextMenu={handleNodeContextMenu}
+        onSelectionContextMenu={handleSelectionContextMenu}
+        onEdgeContextMenu={handleEdgeContextMenu}
         onNodeClick={(_, node) => {
+          setContextMenu(null);
           if (pendingConnection) {
             completePendingConnection(node.id);
             return;
@@ -393,10 +550,14 @@ export function StudioCanvas() {
           setSelection(node.id, null);
         }}
         onEdgeClick={(_, edge) => {
+          setContextMenu(null);
           cancelPendingConnection();
           setSelection(null, edge.id, true);
         }}
         onPaneClick={() => {
+          setContextMenu(null);
+          setEditingNodeId(null);
+          setEditingEdgeId(null);
           if (pendingConnection) {
             cancelPendingConnection();
             return;
@@ -405,12 +566,19 @@ export function StudioCanvas() {
           setModelPickerNodeId(null);
         }}
         onNodeDoubleClick={(_, node) => {
+          setContextMenu(null);
           if (isArrowMode) return;
           if (node.data.isPlaceholder) {
             setModelPickerNodeId(node.id);
           } else if (node.data.childDiagramId) {
             void openDiagram(node.data.childDiagramId);
+          } else {
+            setEditingNodeId(node.id);
           }
+        }}
+        onEdgeDoubleClick={(_, edge) => {
+          setContextMenu(null);
+          setEditingEdgeId(edge.id);
         }}
         multiSelectionKeyCode="Shift"
         selectionKeyCode="Shift"
@@ -448,6 +616,9 @@ export function StudioCanvas() {
         </svg>
       )}
 
+      {/* Custom Canvas Right-Click Context Menu */}
+      <CanvasContextMenu containerRef={containerRef} onFitView={handleFitView} />
+
       {/* Revision.app Floating Left Tool Rail */}
       <CanvasToolRail />
 
@@ -458,6 +629,13 @@ export function StudioCanvas() {
           onPointerDown={handleDrawPointerDown}
           onPointerMove={handleDrawPointerMove}
           onPointerUp={(e) => void handleDrawPointerUp(e)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setDrawDraft(null);
+            setHoveredGroupId(null);
+            setActiveTool('select');
+          }}
           className="absolute inset-0 z-20 cursor-crosshair"
         >
           {drawDraft && (

@@ -1,6 +1,6 @@
 import { type NodeProps, NodeResizer } from '@xyflow/react';
 import { ArrowDownRight, Pin } from 'lucide-react';
-import { memo } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { parseMetadata } from '../../../shared/types';
 import { useStudioStore } from '../../store/useStudioStore';
 import type { StudioNode } from '../../types/canvas';
@@ -24,6 +24,9 @@ function GroupNodeComponent({ id, data, selected, width, height, parentId }: Nod
   const activeTool = useStudioStore((s) => s.activeTool);
   const hoveredGroupId = useStudioStore((s) => s.hoveredGroupId);
   const setModelPickerNodeId = useStudioStore((s) => s.setModelPickerNodeId);
+  const isEditing = useStudioStore((s) => s.editingNodeId === id);
+  const setEditingNodeId = useStudioStore((s) => s.setEditingNodeId);
+  const updateComponent = useStudioStore((s) => s.updateComponent);
 
   const comp = data.component;
   const isPlaceholder = Boolean(data.isPlaceholder || !comp);
@@ -31,6 +34,32 @@ function GroupNodeComponent({ id, data, selected, width, height, parentId }: Nod
   const isDropTarget = hoveredGroupId === id;
   const resolvedW = width ?? 460;
   const resolvedH = height ?? 280;
+
+  const [draftName, setDraftName] = useState(comp?.name || '');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isEditing && comp) {
+      setDraftName(comp.name || '');
+      const t = setTimeout(() => {
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }, 10);
+      return () => clearTimeout(t);
+    }
+  }, [isEditing, comp?.id]);
+
+  const commitInlineName = () => {
+    if (!comp) {
+      setEditingNodeId(null);
+      return;
+    }
+    const trimmed = draftName.trim();
+    if (trimmed && trimmed !== comp.name) {
+      void updateComponent(comp.id, { name: trimmed });
+    }
+    setEditingNodeId(null);
+  };
 
   const meta = parseMetadata(comp?.metadata_json);
   const icon = comp
@@ -87,17 +116,42 @@ function GroupNodeComponent({ id, data, selected, width, height, parentId }: Nod
             Placeholder group — select or create a component
           </span>
         ) : (
-          <div className="flex items-start gap-2 min-w-0">
+          <div className="flex items-start gap-2 min-w-0 flex-1">
             <img
               src={iconSrc}
               alt={comp?.name || 'Group'}
               className="mt-0.5 h-5 w-5 shrink-0 object-contain pointer-events-none select-none"
               draggable={false}
             />
-            <div className="min-w-0">
-              <div className="truncate text-[12px] font-semibold leading-tight tracking-[-0.01em] text-[#0F172A]">
-                {comp?.name || 'Azure Group'}
-              </div>
+            <div className="min-w-0 flex-1">
+              {isEditing ? (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={draftName}
+                  onChange={(e) => setDraftName(e.target.value)}
+                  onBlur={commitInlineName}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      commitInlineName();
+                    } else if (e.key === 'Escape') {
+                      e.preventDefault();
+                      setEditingNodeId(null);
+                    }
+                  }}
+                  aria-label="Rename Azure container"
+                  className="nodrag nopan w-full max-w-[260px] rounded border border-[#0078D4] bg-white px-1.5 py-0 text-[12px] font-semibold leading-tight text-[#0F172A] focus:outline-none"
+                />
+              ) : (
+                <div className="truncate text-[12px] font-semibold leading-tight tracking-[-0.01em] text-[#0F172A]">
+                  {comp?.name || 'Azure Group'}
+                </div>
+              )}
               <div className="mt-0.5 truncate text-[10.5px] leading-tight text-[#64748B]">
                 {subtitleParts.join(' · ')}
               </div>
