@@ -28,6 +28,7 @@ import { useStudioStore } from '../../store/useStudioStore';
 import type { StudioEdge, StudioNode } from '../../types/canvas';
 import { ArchitectureEdge } from './ArchitectureEdge';
 import { CanvasBottomHud } from './CanvasBottomHud';
+import { DiagramLegend } from './DiagramLegend';
 import { CanvasContextMenu } from './CanvasContextMenu';
 import { CanvasToolRail } from './CanvasToolRail';
 import { GroupNode } from './GroupNode';
@@ -596,6 +597,7 @@ export function StudioCanvas() {
       >
         <Background variant={BackgroundVariant.Dots} gap={20} size={1.15} color="#D5DAE2" />
         <CanvasBottomHud />
+        <DiagramLegend />
       </ReactFlow>
 
       {/* Live rubber-band preview line during click-to-connect */}
