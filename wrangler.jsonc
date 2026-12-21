@@ -4,11 +4,22 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2025-10-01",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "www.ipthings.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "ipthings.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/azure-icons/*"]
   },
   "d1_databases": [
     {

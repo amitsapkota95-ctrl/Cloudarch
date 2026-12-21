@@ -20,6 +20,17 @@ import type { Env } from './types';
 
 const app = new Hono<{ Bindings: Env }>();
 
+// Canonical 301 redirect: ipthings.com -> https://www.ipthings.com
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname === 'ipthings.com') {
+    url.protocol = 'https:';
+    url.hostname = 'www.ipthings.com';
+    return c.redirect(url.toString(), 301);
+  }
+  await next();
+});
+
 // Health check
 app.get('/api/health', async (c) => {
   try {
